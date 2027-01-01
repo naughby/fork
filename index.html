@@ -843,54 +843,82 @@ body.dark .nav-btn.active { background: var(--primary); }
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: var(--bg);
-  align-items: center;
-  justify-content: center;
-  padding: 20px 16px;
+  background: rgba(15, 23, 42, 0.22);
+  pointer-events: none;
 }
-.auth-overlay.open { display: flex; }
+.auth-overlay.open {
+  display: block;
+  pointer-events: auto;
+}
 .auth-card {
-  width: 100%;
-  max-width: 360px;
+  position: fixed;
+  top: calc(56px + var(--safe-top));
+  right: 12px;
+  width: min(320px, calc(100vw - 24px));
   background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 24px 20px;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 15px 14px;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.24);
+}
+.auth-card::before {
+  content: "";
+  position: fixed;
+  top: calc(48px + var(--safe-top));
+  right: 76px;
+  width: 12px;
+  height: 12px;
+  background: var(--card);
+  border-left: 1.5px solid var(--border);
+  border-top: 1.5px solid var(--border);
+  transform: rotate(45deg);
+}
+.auth-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
 }
 .auth-title {
-  margin: 0 0 6px;
-  font-size: 19px;
+  margin: 0;
+  font-size: 15px;
   font-weight: 900;
-  text-align: center;
   color: var(--text);
 }
+.auth-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--primary);
+}
 .auth-sub {
-  margin: 0 0 18px;
-  font-size: 12px;
+  margin: 0 0 12px;
+  font-size: 11.5px;
   color: var(--muted);
-  text-align: center;
-  line-height: 1.45;
+  line-height: 1.4;
 }
 .auth-field {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 .auth-label {
   display: block;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
   color: var(--muted);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 .auth-input {
   width: 100%;
-  height: 44px;
-  padding: 0 12px;
+  height: 38px;
+  padding: 0 10px;
   border: 1.5px solid var(--border);
-  border-radius: 11px;
+  border-radius: 10px;
   background: var(--card-sub);
   color: var(--text);
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 700;
   outline: none;
 }
@@ -899,25 +927,40 @@ body.dark .nav-btn.active { background: var(--primary); }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 8px 0 14px;
-  font-size: 12px;
+  margin: 6px 0 10px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--muted);
 }
+.auth-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+}
 .auth-btn {
-  width: 100%;
-  height: 48px;
-  font-size: 15px;
+  height: 38px;
+  padding: 0 12px;
+  font-size: 13px;
   font-weight: 800;
   background: var(--navy);
   color: #ffffff;
-  border-radius: 12px;
+  border-radius: 10px;
 }
 body.dark .auth-btn { background: var(--primary); }
-.auth-err {
-  min-height: 18px;
-  margin-top: 8px;
+.auth-close-btn {
+  height: 38px;
+  padding: 0 10px;
   font-size: 12px;
+  font-weight: 800;
+  background: var(--card-sub);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.auth-err {
+  min-height: 16px;
+  margin-top: 6px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--danger);
   text-align: center;
@@ -925,26 +968,32 @@ body.dark .auth-btn { background: var(--primary); }
 </style>
 </head>
 <body>
-<div class="auth-overlay" id="auth-overlay">
-  <div class="auth-card">
-    <h2 class="auth-title" id="auth-title">지게차 작업 계산기</h2>
-    <p class="auth-sub" id="auth-sub">회원가입 없이 원하는 아이디와 비밀번호를 입력하면 바로 저장되고 잠금 설정됩니다.</p>
+<div class="auth-overlay" id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+  <div class="auth-card" id="auth-card">
+    <div class="auth-top-row">
+      <h2 class="auth-title" id="auth-title">로그인</h2>
+      <span class="auth-badge" id="auth-status-badge">미설정</span>
+    </div>
+    <p class="auth-sub" id="auth-sub">회원가입 없이 원하는 아이디·비밀번호를 입력하면 저장됩니다.</p>
     <div class="auth-field">
       <label class="auth-label" for="auth-id">아이디</label>
-      <input type="text" id="auth-id" class="auth-input" placeholder="원하는 아이디 입력" autocomplete="username">
+      <input type="text" id="auth-id" class="auth-input" placeholder="아이디 입력" autocomplete="username">
     </div>
     <div class="auth-field">
       <label class="auth-label" for="auth-pw">비밀번호</label>
-      <input type="password" id="auth-pw" class="auth-input" placeholder="원하는 비밀번호 입력" autocomplete="current-password">
+      <input type="password" id="auth-pw" class="auth-input" placeholder="비밀번호 입력" autocomplete="current-password">
     </div>
     <div class="auth-check-row">
-      <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-        <input type="checkbox" id="auth-auto" checked style="width:16px; height:16px;">
-        <span>이 기기 자동 로그인</span>
+      <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+        <input type="checkbox" id="auth-auto" checked style="width:15px; height:15px;">
+        <span>자동 로그인</span>
       </label>
       <button type="button" id="btn-auth-reset" style="background:transparent; color:var(--muted); font-size:11px; font-weight:700; padding:2px 4px; display:none;">계정 재설정</button>
     </div>
-    <button type="button" class="auth-btn" id="btn-auth-submit">저장하고 시작</button>
+    <div class="auth-actions">
+      <button type="button" class="auth-btn" id="btn-auth-submit">저장하고 로그인</button>
+      <button type="button" class="auth-close-btn" id="btn-auth-close">닫기</button>
+    </div>
     <div class="auth-err" id="auth-err"></div>
   </div>
 </div>
@@ -960,7 +1009,7 @@ body.dark .auth-btn { background: var(--primary); }
       <button type="button" class="mode-btn" data-mode="biz" id="btn-mode-biz">사업자용</button>
     </div>
     <button type="button" class="hdr-btn" id="btn-open-backup">백업</button>
-    <button type="button" class="hdr-btn" id="btn-lock-app">잠금</button>
+    <button type="button" class="hdr-btn" id="btn-lock-app">로그인</button>
     <button type="button" class="hdr-btn" id="btn-toggle-dark">다크</button>
   </div>
 </header>
@@ -1942,14 +1991,18 @@ body.dark .auth-btn { background: var(--primary); }
     
     var AUTH_KEY = "worktime_calc_auth_v1";
     var authOverlay = document.getElementById("auth-overlay");
+    var authCard = document.getElementById("auth-card");
     var authIdInp = document.getElementById("auth-id");
     var authPwInp = document.getElementById("auth-pw");
     var authAutoChk = document.getElementById("auth-auto");
     var authErr = document.getElementById("auth-err");
     var authTitle = document.getElementById("auth-title");
+    var authBadge = document.getElementById("auth-status-badge");
     var authSub = document.getElementById("auth-sub");
     var authSubmitBtn = document.getElementById("btn-auth-submit");
+    var authCloseBtn = document.getElementById("btn-auth-close");
     var authResetBtn = document.getElementById("btn-auth-reset");
+    var lockBtn = document.getElementById("btn-lock-app");
 
     function loadAuth() {
       try {
@@ -1962,69 +2015,113 @@ body.dark .auth-btn { background: var(--primary); }
     function saveAuth(obj) {
       try { localStorage.setItem(AUTH_KEY, JSON.stringify(obj)); } catch (e) {}
     }
-    function showAuthOverlay() {
+    function syncLockButtonLabel() {
+      if (!lockBtn) return;
+      var saved = loadAuth();
+      if (!saved) lockBtn.textContent = "로그인";
+      else lockBtn.textContent = saved.unlocked ? "잠금" : "로그인";
+    }
+    function showAuthOverlay(focusInput) {
       var saved = loadAuth();
       authErr.textContent = "";
       if (!saved) {
-        authTitle.textContent = "지게차 작업 계산기";
-        authSub.textContent = "회원가입 없이 원하는 아이디와 비밀번호를 입력하면 바로 저장되고 잠금 설정됩니다.";
-        authSubmitBtn.textContent = "저장하고 시작";
+        authTitle.textContent = "로그인 설정";
+        authBadge.textContent = "미설정";
+        authSub.textContent = "회원가입 없이 원하는 아이디·비번을 입력하면 저장됩니다.";
+        authSubmitBtn.textContent = "저장하고 로그인";
         authResetBtn.style.display = "none";
         authIdInp.value = "";
         authPwInp.value = "";
         authAutoChk.checked = true;
       } else {
-        authTitle.textContent = "잠금 해제";
-        authSub.textContent = "저장된 아이디와 비밀번호를 입력하세요.";
-        authSubmitBtn.textContent = "로그인";
+        authTitle.textContent = saved.unlocked ? "계정 관리" : "로그인";
+        authBadge.textContent = saved.unlocked ? "로그인됨" : "잠김";
+        authSub.textContent = saved.unlocked
+          ? ("현재 아이디: " + saved.id + " · 잠그려면 아래 버튼을 누르세요.")
+          : "저장된 아이디와 비밀번호를 입력하세요.";
+        authSubmitBtn.textContent = saved.unlocked ? "잠금 전환" : "로그인";
         authResetBtn.style.display = "inline-block";
         authIdInp.value = saved.id || "";
         authPwInp.value = "";
         authAutoChk.checked = !!saved.auto;
       }
       authOverlay.classList.add("open");
+      syncLockButtonLabel();
+      if (focusInput !== false) {
+        setTimeout(function () {
+          if (saved && saved.unlocked) authPwInp.focus();
+          else authIdInp.focus();
+        }, 30);
+      }
+    }
+    function hideAuthOverlay() {
+      authOverlay.classList.remove("open");
+      authErr.textContent = "";
     }
     function doAuthSubmit() {
+      var saved = loadAuth();
+      if (saved && saved.unlocked) {
+        saved.unlocked = false;
+        saveAuth(saved);
+        showAuthOverlay(true);
+        return;
+      }
       var idVal = (authIdInp.value || "").trim();
       var pwVal = (authPwInp.value || "").trim();
       if (!idVal || !pwVal) {
         authErr.textContent = "아이디와 비밀번호를 모두 입력해주세요.";
         return;
       }
-      var saved = loadAuth();
       if (!saved) {
         saveAuth({ id: idVal, pw: pwVal, auto: !!authAutoChk.checked, unlocked: true });
-        authOverlay.classList.remove("open");
+        hideAuthOverlay();
+        syncLockButtonLabel();
       } else {
         if (saved.id === idVal && saved.pw === pwVal) {
           saved.auto = !!authAutoChk.checked;
           saved.unlocked = true;
           saveAuth(saved);
-          authOverlay.classList.remove("open");
+          hideAuthOverlay();
+          syncLockButtonLabel();
         } else {
           authErr.textContent = "아이디 또는 비밀번호가 일치하지 않습니다.";
         }
       }
     }
     authSubmitBtn.addEventListener("click", doAuthSubmit);
+    authCloseBtn.addEventListener("click", hideAuthOverlay);
+    authOverlay.addEventListener("click", function (e) {
+      if (e.target === authOverlay) hideAuthOverlay();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && authOverlay.classList.contains("open")) hideAuthOverlay();
+    });
     authIdInp.addEventListener("keydown", function (e) { if (e.key === "Enter") authPwInp.focus(); });
     authPwInp.addEventListener("keydown", function (e) { if (e.key === "Enter") doAuthSubmit(); });
     authResetBtn.addEventListener("click", function () {
       if (!confirm("저장된 아이디/비밀번호를 재설정하시겠습니까?\n(작업 기록은 그대로 유지됩니다)")) return;
       try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
-      showAuthOverlay();
+      syncLockButtonLabel();
+      showAuthOverlay(true);
     });
-    var lockBtn = document.getElementById("btn-lock-app");
     if (lockBtn) {
       lockBtn.addEventListener("click", function () {
+        if (authOverlay.classList.contains("open")) {
+          hideAuthOverlay();
+          return;
+        }
         var saved = loadAuth();
-        if (saved) { saved.unlocked = false; saveAuth(saved); }
-        showAuthOverlay();
+        if (saved && saved.unlocked) {
+          saved.unlocked = false;
+          saveAuth(saved);
+        }
+        showAuthOverlay(true);
       });
     }
+    syncLockButtonLabel();
     var curAuth = loadAuth();
     if (!curAuth || (!curAuth.auto && !curAuth.unlocked)) {
-      showAuthOverlay();
+      showAuthOverlay(false);
     }
 
     updateCalcUI();
