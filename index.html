@@ -968,6 +968,151 @@ body.dark .auth-btn { background: var(--primary); }
   border: 1px solid var(--border);
   border-radius: 10px;
 }
+.notice-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: rgba(15, 23, 42, 0.58);
+  padding: 18px 14px;
+  align-items: center;
+  justify-content: center;
+}
+.notice-modal-backdrop.open { display: flex; }
+.notice-modal-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 18px 16px 15px;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.32);
+}
+.notice-crown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.18);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+body.dark .notice-crown-pill {
+  background: rgba(245, 158, 11, 0.25);
+  color: #fde68a;
+}
+.notice-body-box {
+  margin: 12px 0 14px;
+  padding: 14px;
+  border-radius: 13px;
+  background: var(--card-sub);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 52vh;
+  overflow-y: auto;
+}
+.notice-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.notice-footer-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.notice-field {
+  margin-bottom: 10px;
+}
+.notice-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.notice-textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--card-sub);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+  resize: vertical;
+  outline: none;
+}
+.notice-textarea:focus { border-color: var(--primary); }
+
+.admin-hub-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin: 10px 0 12px;
+}
+.admin-hub-tab {
+  padding: 7px 4px;
+  font-size: 11.5px;
+  font-weight: 800;
+  border-radius: 9px;
+  background: var(--card-sub);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.admin-hub-tab.active {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+}
+body.dark .admin-hub-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.admin-hub-panel { display: none; max-height: 54vh; overflow-y: auto; }
+.admin-hub-panel.active { display: block; }
+.admin-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-sub);
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+.admin-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.admin-stat-box {
+  background: var(--card-sub);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 6px;
+  text-align: center;
+}
+.admin-stat-box .lbl { font-size: 10.5px; color: var(--muted); font-weight: 700; display: block; }
+.admin-stat-box .val { font-size: 15px; font-weight: 900; color: var(--text); }
 .auth-err {
   min-height: 16px;
   margin-top: 6px;
@@ -1128,7 +1273,7 @@ body.dark .capture-modal {
     transform: none !important;
   }
 }
-
+#hdr-admin-pill { cursor: pointer; }
 </style>
 </head>
 <body>
@@ -1160,6 +1305,8 @@ body.dark .capture-modal {
     </div>
     <button type="button" class="auth-close-btn" id="btn-auth-fork" style="display:none; width:100%; margin-top:6px; background:rgba(22,163,74,0.12); color:var(--green); border-color:rgba(22,163,74,0.35);">현재 기록을 새 아이디로 분리 저장</button>
     <button type="button" class="auth-close-btn" id="btn-auth-admin-switch" style="display:none; width:100%; margin-top:6px; background:rgba(245,158,11,0.16); color:#b45309; border-color:rgba(245,158,11,0.5);">관리자: 다른 아이디 데이터 불러오기</button>
+    <button type="button" class="auth-close-btn" id="btn-auth-admin-notice" style="display:none; width:100%; margin-top:6px; background:rgba(37,99,235,0.14); color:var(--primary); border-color:rgba(37,99,235,0.4);">👑 관리자: 전체공지 설정 (기간/팝업)</button>
+    <button type="button" class="auth-close-btn" id="btn-auth-admin-hub" style="display:none; width:100%; margin-top:6px; background:rgba(15,23,42,0.08); color:var(--text); border-color:var(--border);">🛠 관리자: 통합 관리 (계정·정산·단가·백업)</button>
     <div class="auth-err" id="auth-err"></div>
   </div>
 </div>
@@ -1168,7 +1315,7 @@ body.dark .capture-modal {
   <div class="hdr-top-row">
     <div class="hdr-left">
       <h1 class="app-title" id="hdr-title">지게차 작업 계산기</h1>
-      <span class="hdr-ver-pill" id="hdr-ver-pill">v20</span>
+      <span class="hdr-ver-pill" id="hdr-ver-pill">v22</span>
       <span class="hdr-ver-pill" id="hdr-admin-pill" style="display:none; background:rgba(245,158,11,0.35); color:#fef3c7; border-color:rgba(252,211,77,0.75);">관리자 모드</span>
       <span class="hdr-ver-pill" id="hdr-sync-pill" style="background:rgba(148,163,184,0.28); color:#f1f5f9; border-color:rgba(148,163,184,0.45);">동기화 대기</span>
       <span class="hdr-date-pill" id="hdr-date-pill">2027-01-01</span>
@@ -1718,7 +1865,6 @@ body.dark .capture-modal {
     </div>
   </div>
 </div>
-
 <div class="capture-modal" id="capture-modal">
   <button type="button" class="capture-close-btn" id="btn-capture-close">닫기</button>
   <div class="capture-stage" id="capture-stage"></div>
@@ -3916,6 +4062,350 @@ body.dark .capture-modal {
         alert("현재 기록을 새 아이디(" + newId + ")로 분리 저장했습니다.");
       });
     }
+    var NOTICE_KEY = "worktime_calc_global_notice_v1";
+    var NOTICE_HIDE_KEY = "worktime_calc_notice_hide_day_v1";
+
+    function loadGlobalNotice() {
+      try {
+        var raw = localStorage.getItem(NOTICE_KEY);
+        if (!raw) return null;
+        var p = JSON.parse(raw);
+        return (p && typeof p === "object" && p.body) ? p : null;
+      } catch (e) { return null; }
+    }
+    function saveGlobalNotice(obj) {
+      try {
+        if (!obj) localStorage.removeItem(NOTICE_KEY);
+        else localStorage.setItem(NOTICE_KEY, JSON.stringify(obj));
+      } catch (e) {}
+    }
+    function isNoticeActive(n) {
+      if (!n || !n.body || !n.expiresAt) return false;
+      return Date.now() <= Number(n.expiresAt);
+    }
+    function isNoticeHiddenToday(n) {
+      if (!n) return false;
+      try {
+        var raw = localStorage.getItem(NOTICE_HIDE_KEY);
+        if (!raw) return false;
+        var p = JSON.parse(raw);
+        return p && p.day === todayStr() && String(p.noticeId || "") === String(n.id || "");
+      } catch (e) { return false; }
+    }
+    function openNoticePopup(forceShow) {
+      var n = loadGlobalNotice();
+      if (!isNoticeActive(n)) return;
+      if (!forceShow && isNoticeHiddenToday(n)) return;
+      var modal = document.getElementById("notice-popup-modal");
+      if (!modal) return;
+      var authorText = n.author || "관리자";
+      document.getElementById("notice-popup-author").textContent = "👑 " + authorText;
+      document.getElementById("notice-popup-title").textContent = n.title || "전체 공지";
+      document.getElementById("notice-popup-body").textContent = n.body || "";
+      document.getElementById("notice-popup-date").textContent = "등록: " + (n.createdDate || todayStr());
+      var expDate = new Date(Number(n.expiresAt));
+      var expStr = expDate.getFullYear() + "-" + String(expDate.getMonth() + 1).padStart(2, "0") + "-" + String(expDate.getDate()).padStart(2, "0");
+      document.getElementById("notice-popup-until").textContent = "만료: " + expStr;
+      document.getElementById("notice-popup-days").textContent = (n.days || 3) + "일간 공지";
+      modal.classList.add("open");
+    }
+    window.__openGlobalNoticePopup = openNoticePopup;
+    window.__applyRemoteNotice = function (remoteNotice) {
+      if (!remoteNotice || typeof remoteNotice !== "object") return;
+      var cur = loadGlobalNotice();
+      var rTs = Number(remoteNotice.updatedAt || 0);
+      var cTs = cur ? Number(cur.updatedAt || 0) : 0;
+      if (remoteNotice.deleted && rTs > cTs) {
+        saveGlobalNotice(null);
+        return;
+      }
+      if (remoteNotice.body && rTs > cTs) {
+        saveGlobalNotice(remoteNotice);
+      }
+    };
+    window.__getGlobalNoticeForSync = function () {
+      return loadGlobalNotice();
+    };
+
+    var noticeHideBtn = document.getElementById("btn-notice-hide-today");
+    if (noticeHideBtn) {
+      noticeHideBtn.addEventListener("click", function () {
+        var n = loadGlobalNotice();
+        if (n) {
+          try {
+            localStorage.setItem(NOTICE_HIDE_KEY, JSON.stringify({ day: todayStr(), noticeId: n.id || "" }));
+          } catch (e) {}
+        }
+        document.getElementById("notice-popup-modal").classList.remove("open");
+      });
+    }
+    var noticeCloseBtn = document.getElementById("btn-notice-close");
+    if (noticeCloseBtn) {
+      noticeCloseBtn.addEventListener("click", function () {
+        document.getElementById("notice-popup-modal").classList.remove("open");
+      });
+    }
+
+    var adminNoticeBtn = document.getElementById("btn-auth-admin-notice");
+    var noticeAdminModal = document.getElementById("notice-admin-modal");
+    if (adminNoticeBtn && noticeAdminModal) {
+      adminNoticeBtn.addEventListener("click", function () {
+        if (!isAdminSession()) return;
+        var cur = loadGlobalNotice();
+        document.getElementById("notice-inp-title").value = (cur && cur.title) || "";
+        document.getElementById("notice-inp-days").value = (cur && cur.days) || 3;
+        document.getElementById("notice-inp-body").value = (cur && cur.body) || "";
+        hideAuthOverlay();
+        noticeAdminModal.classList.add("open");
+      });
+    }
+    document.querySelectorAll("[data-notice-days]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var d = parseInt(this.getAttribute("data-notice-days"), 10) || 3;
+        document.getElementById("notice-inp-days").value = d;
+      });
+    });
+    var noticeAdminClose = document.getElementById("btn-notice-admin-close");
+    if (noticeAdminClose) {
+      noticeAdminClose.addEventListener("click", function () {
+        noticeAdminModal.classList.remove("open");
+      });
+    }
+    var noticeSaveBtn = document.getElementById("btn-notice-save");
+    if (noticeSaveBtn) {
+      noticeSaveBtn.addEventListener("click", function () {
+        var titleVal = (document.getElementById("notice-inp-title").value || "").trim() || "전체 공지";
+        var bodyVal = (document.getElementById("notice-inp-body").value || "").trim();
+        var daysVal = Math.max(1, Math.min(365, parseInt(document.getElementById("notice-inp-days").value, 10) || 3));
+        if (!bodyVal) {
+          alert("공지 내용을 입력해주세요.");
+          return;
+        }
+        var nowTs = Date.now();
+        var savedAuth = loadAuth();
+        var authorName = (savedAuth && savedAuth.id) ? (savedAuth.id + " (관리자)") : "관리자";
+        var noticeObj = {
+          id: (document.getElementById("notice-inp-force") && document.getElementById("notice-inp-force").checked) ? ("notice_force_" + nowTs) : ((loadGlobalNotice() && loadGlobalNotice().id) || ("notice_" + nowTs)),
+          title: titleVal,
+          body: bodyVal,
+          days: daysVal,
+          author: authorName,
+          createdDate: todayStr(),
+          updatedAt: nowTs,
+          expiresAt: nowTs + daysVal * 24 * 60 * 60 * 1000,
+          deleted: false
+        };
+        saveGlobalNotice(noticeObj);
+        try { localStorage.removeItem(NOTICE_HIDE_KEY); } catch (e) {}
+        noticeAdminModal.classList.remove("open");
+        if (typeof window.__gasPushNoticeNow === "function") window.__gasPushNoticeNow(noticeObj);
+        alert(daysVal + "일간 노출되는 전체공지가 등록되었습니다.");
+        openNoticePopup(true);
+      });
+    }
+    var noticeClearBtn = document.getElementById("btn-notice-clear");
+    if (noticeClearBtn) {
+      noticeClearBtn.addEventListener("click", function () {
+        if (!confirm("등록된 전체공지를 삭제하시겠습니까?")) return;
+        var delObj = { deleted: true, updatedAt: Date.now() };
+        saveGlobalNotice(delObj);
+        noticeAdminModal.classList.remove("open");
+        if (typeof window.__gasPushNoticeNow === "function") window.__gasPushNoticeNow(delObj);
+        alert("전체공지가 삭제되었습니다.");
+      });
+    }
+
+    var origSyncAdminUI = syncAdminUI;
+    syncAdminUI = function () {
+      origSyncAdminUI();
+      var nBtn = document.getElementById("btn-auth-admin-notice");
+      if (nBtn) nBtn.style.display = isAdminSession() ? "block" : "none";
+      var hBtn = document.getElementById("btn-auth-admin-hub");
+      if (hBtn) hBtn.style.display = isAdminSession() ? "block" : "none";
+    };
+
+    var noticePreviewBtn = document.getElementById("btn-notice-preview");
+    if (noticePreviewBtn) {
+      noticePreviewBtn.addEventListener("click", function () {
+        var titleVal = (document.getElementById("notice-inp-title").value || "").trim() || "전체 공지";
+        var bodyVal = (document.getElementById("notice-inp-body").value || "").trim() || "(미리보기 내용)";
+        var daysVal = Math.max(1, Math.min(365, parseInt(document.getElementById("notice-inp-days").value, 10) || 3));
+        var savedAuth = loadAuth();
+        var authorName = (savedAuth && savedAuth.id) ? (savedAuth.id + " (관리자)") : "관리자";
+        document.getElementById("notice-popup-author").textContent = "👑 " + authorName;
+        document.getElementById("notice-popup-title").textContent = "[미리보기] " + titleVal;
+        document.getElementById("notice-popup-body").textContent = bodyVal;
+        document.getElementById("notice-popup-date").textContent = "등록: " + todayStr();
+        document.getElementById("notice-popup-until").textContent = daysVal + "일 노출 예정";
+        document.getElementById("notice-popup-days").textContent = daysVal + "일간 공지";
+        document.getElementById("notice-popup-modal").classList.add("open");
+      });
+    }
+
+    var ADMIN_SNAP_KEY = "worktime_calc_admin_snapshot_v1";
+    var adminHubModal = document.getElementById("admin-hub-modal");
+    var adminHubBtn = document.getElementById("btn-auth-admin-hub");
+    var hdrAdminPill = document.getElementById("hdr-admin-pill");
+    if (hdrAdminPill && adminHubModal) {
+      hdrAdminPill.title = "클릭하여 관리자 통합 관리 열기";
+      hdrAdminPill.addEventListener("click", function () {
+        if (!isAdminSession()) return;
+        renderAdminHubAccounts();
+        renderAdminHubSettle();
+        renderAdminHubRates();
+        renderAdminHubSnapInfo();
+        adminHubModal.classList.add("open");
+      });
+    }
+
+    function renderAdminHubAccounts() {
+      var wrap = document.getElementById("ah-accounts-list");
+      if (!wrap) return;
+      var map = {};
+      allRecords().forEach(function (r) {
+        var name = (r.worker || "").trim() || "(미입력)";
+        if (!map[name]) map[name] = { count: 0, lastDate: "" };
+        map[name].count += 1;
+        if (r.date && r.date > map[name].lastDate) map[name].lastDate = r.date;
+      });
+      var names = Object.keys(map).sort();
+      if (!names.length) {
+        wrap.innerHTML = '<div style="text-align:center; padding:16px; color:var(--muted); font-size:12px;">저장된 작업자/기사 기록이 없습니다.</div>';
+        return;
+      }
+      wrap.innerHTML = names.map(function (n) {
+        var info = map[n];
+        return '<div class="admin-list-row">' +
+          '<div><strong>' + n + '</strong><br><span style="font-size:11px; color:var(--muted);">총 ' + info.count + '건 · 최근: ' + (info.lastDate || "-") + '</span></div>' +
+          '<button type="button" class="btn-sm btn-outline" data-ah-load-driver="' + n.replace(/"/g, "&quot;") + '">조회</button>' +
+        '</div>';
+      }).join("");
+      wrap.querySelectorAll("[data-ah-load-driver]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var drv = this.getAttribute("data-ah-load-driver");
+          selectedRecDriver = drv === "(미입력)" ? "__EMPTY__" : drv;
+          selectedSheetDriver = selectedRecDriver;
+          selectedCalDriver = selectedRecDriver;
+          adminHubModal.classList.remove("open");
+          switchTab("records");
+        });
+      });
+    }
+
+    function renderAdminHubSettle() {
+      var mInp = document.getElementById("ah-settle-month");
+      if (!mInp.value) mInp.value = todayStr().slice(0, 7);
+      var ym = mInp.value;
+      var stMap = state.settlementStatus || {};
+      var counts = { unpaid: 0, billed: 0, paid: 0 };
+      var drivers = state.drivers.length ? state.drivers.slice() : ["ALL"];
+      if (drivers.indexOf("ALL") === -1) drivers.unshift("ALL");
+      var rowsHtml = drivers.map(function (d) {
+        var k = ym + "__" + d;
+        var st = stMap[k] || "unpaid";
+        counts[st] += 1;
+        var label = d === "ALL" ? "전체(기본)" : d;
+        var stKor = st === "paid" ? "입금완료" : (st === "billed" ? "청구완료" : "미정산");
+        var stColor = st === "paid" ? "#16a34a" : (st === "billed" ? "#d97706" : "var(--muted)");
+        return '<div class="admin-list-row"><strong>' + label + '</strong><span style="font-weight:800; color:' + stColor + ';">' + stKor + '</span></div>';
+      }).join("");
+      document.getElementById("ah-st-unpaid").textContent = counts.unpaid;
+      document.getElementById("ah-st-billed").textContent = counts.billed;
+      document.getElementById("ah-st-paid").textContent = counts.paid;
+      document.getElementById("ah-settle-list").innerHTML = rowsHtml;
+    }
+
+    function renderAdminHubRates() {
+      var wrap = document.getElementById("ah-rates-summary");
+      if (!wrap) return;
+      var dr = state.driverRates || {};
+      var d = state.deduction || { mode: "none", insRate: 9.4 };
+      var dedTxt = d.mode === "3.3" ? "3.3% 공제" : (d.mode === "4ins" ? ("4대보험 " + d.insRate + "%") : "미적용");
+      wrap.innerHTML =
+        '<div><strong>기사용 단가:</strong> OT ' + fmtMoney(dr.ot) + ' / 연장 ' + fmtMoney(dr.ext) + ' / 조출 ' + fmtMoney(dr.early) + ' / 철야 ' + fmtMoney(dr.night) + ' / 휴일 ' + fmtMoney(dr.holiday) + '</div>' +
+        '<div><strong>공제 기본값:</strong> ' + dedTxt + '</div>';
+    }
+
+    function renderAdminHubSnapInfo() {
+      var el = document.getElementById("ah-snapshot-info");
+      if (!el) return;
+      try {
+        var raw = localStorage.getItem(ADMIN_SNAP_KEY);
+        if (!raw) { el.textContent = "저장된 관리자 스냅샷이 없습니다."; return; }
+        var p = JSON.parse(raw);
+        el.textContent = "최근 스냅샷: " + (p.savedAt || "알 수 없음") + " (기록 " + ((p.state && p.state.records ? p.state.records.length : 0) + (p.state && p.state.archive ? p.state.archive.length : 0)) + "건)";
+      } catch (e) { el.textContent = "스냅샷 정보 읽기 오류"; }
+    }
+
+    if (adminHubBtn && adminHubModal) {
+      adminHubBtn.addEventListener("click", function () {
+        if (!isAdminSession()) return;
+        hideAuthOverlay();
+        renderAdminHubAccounts();
+        renderAdminHubSettle();
+        renderAdminHubRates();
+        renderAdminHubSnapInfo();
+        adminHubModal.classList.add("open");
+      });
+    }
+    var ahClose = document.getElementById("btn-admin-hub-close");
+    if (ahClose) ahClose.addEventListener("click", function () { adminHubModal.classList.remove("open"); });
+    document.querySelectorAll(".admin-hub-tab").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var target = this.getAttribute("data-ah-tab");
+        document.querySelectorAll(".admin-hub-tab").forEach(function (t) { t.classList.toggle("active", t === tab); });
+        document.querySelectorAll(".admin-hub-panel").forEach(function (p) { p.classList.toggle("active", p.id === "ah-panel-" + target); });
+      });
+    });
+    var ahSettleMonth = document.getElementById("ah-settle-month");
+    if (ahSettleMonth) ahSettleMonth.addEventListener("change", renderAdminHubSettle);
+    var ahPushRates = document.getElementById("btn-ah-push-rates");
+    if (ahPushRates) {
+      ahPushRates.addEventListener("click", function () {
+        var payload = { driverRates: state.driverRates, bizRates: state.bizRates, deduction: state.deduction, updatedAt: Date.now() };
+        try { localStorage.setItem("worktime_calc_global_rates_v1", JSON.stringify(payload)); } catch (e) {}
+        if (typeof window.__gasPushRatesNow === "function") window.__gasPushRatesNow(payload);
+        alert("현재 단가·공제 기본값을 전역 기본값으로 배포했습니다.");
+      });
+    }
+    var ahSaveSnap = document.getElementById("btn-ah-save-snapshot");
+    if (ahSaveSnap) {
+      ahSaveSnap.addEventListener("click", function () {
+        try {
+          var now = new Date();
+          var ts = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0") + " " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+          localStorage.setItem(ADMIN_SNAP_KEY, JSON.stringify({ savedAt: ts, state: state }));
+          renderAdminHubSnapInfo();
+          alert("관리자 스냅샷이 저장되었습니다.");
+        } catch (e) { alert("스냅샷 저장 중 오류가 발생했습니다."); }
+      });
+    }
+    var ahRestoreSnap = document.getElementById("btn-ah-restore-snapshot");
+    if (ahRestoreSnap) {
+      ahRestoreSnap.addEventListener("click", function () {
+        try {
+          var raw = localStorage.getItem(ADMIN_SNAP_KEY);
+          if (!raw) { alert("저장된 스냅샷이 없습니다."); return; }
+          if (!confirm("최근 관리자 스냅샷으로 현재 데이터를 병합 복구할까요?")) return;
+          var p = JSON.parse(raw);
+          if (p && p.state) {
+            applySnapshot(p.state, false);
+            syncDriversFromRecords();
+            saveState(true);
+            renderMiniLists(); renderRecords(); renderSheet(); renderCalendar();
+            alert("스냅샷 복구가 완료되었습니다.");
+          }
+        } catch (e) { alert("스냅샷 복구 중 오류가 발생했습니다."); }
+      });
+    }
+    var ahDlJson = document.getElementById("btn-ah-download-json");
+    if (ahDlJson) {
+      ahDlJson.addEventListener("click", function () {
+        var dl = document.getElementById("btn-backup-download");
+        if (dl) dl.click();
+      });
+    }
+
     var adminSwitchBtn = document.getElementById("btn-auth-admin-switch");
     if (adminSwitchBtn) {
       adminSwitchBtn.addEventListener("click", function () {
@@ -4130,6 +4620,12 @@ body.dark .capture-modal {
           setMeta({ updatedAt: Math.max(remoteTs, localTs), lastSync: Date.now() });
           if (forceRender) renderAllViews();
         }
+        if (res.notice && typeof window.__applyRemoteNotice === "function") {
+          window.__applyRemoteNotice(res.notice);
+        }
+        if (typeof window.__openGlobalNoticePopup === "function") {
+          window.__openGlobalNoticePopup(false);
+        }
         setSyncPill("동기화됨", "ok");
       })
       .catch(function (err) {
@@ -4193,10 +4689,43 @@ body.dark .capture-modal {
   document.addEventListener("DOMContentLoaded", function () {
     var localEmpty = (!state.records || state.records.length === 0) && (!state.archive || state.archive.length === 0);
     if (!getGasUserKey()) setSyncPill("로그인필요", "idle");
+    if (typeof window.__openGlobalNoticePopup === "function") {
+      setTimeout(function () { window.__openGlobalNoticePopup(false); }, 150);
+    }
     setTimeout(function () { pullFromGas(true, localEmpty); }, 350);
   });
   window.__gasPullNow = pullFromGas;
   window.__gasPushNow = pushToGas;
+  window.__gasPushRatesNow = function (ratesPayload) {
+    if (!hasGasConfig()) return;
+    fetch(GAS_URL, {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        pin: GAS_PIN,
+        userKey: "global_rates",
+        type: "rates",
+        updatedAt: Date.now(),
+        rates: ratesPayload
+      })
+    }).catch(function () {});
+  };
+  window.__gasPushNoticeNow = function (noticeObj) {
+    if (!hasGasConfig()) return;
+    fetch(GAS_URL, {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        pin: GAS_PIN,
+        userKey: "global_notice",
+        type: "notice",
+        updatedAt: Date.now(),
+        notice: noticeObj
+      })
+    }).catch(function () {});
+  };
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden) pullFromGas(true);
     else if (hasUserEdited) pushToGas(false);
@@ -4213,9 +4742,122 @@ body.dark .capture-modal {
   window.addEventListener("input", function () { hasUserEdited = true; }, true);
 })();
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", safeInit);
+  
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", safeInit);
   else safeInit();
 })();
 </script>
+
+<div class="notice-modal-backdrop" id="notice-popup-modal" role="dialog" aria-modal="true" aria-labelledby="notice-popup-title">
+  <div class="notice-modal-card">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+      <span class="notice-crown-pill" id="notice-popup-author">👑 관리자</span>
+      <span style="font-size:11px; font-weight:800; color:var(--muted);" id="notice-popup-until"></span>
+    </div>
+    <h3 style="margin:0; font-size:17px; font-weight:900;" id="notice-popup-title">전체 공지</h3>
+    <div class="notice-body-box" id="notice-popup-body"></div>
+    <div class="notice-meta-row">
+      <span id="notice-popup-date"></span>
+      <span id="notice-popup-days"></span>
+    </div>
+    <div class="notice-footer-actions">
+      <button type="button" class="btn-sm btn-outline" id="btn-notice-hide-today">오늘 하루동안 안보기</button>
+      <button type="button" class="btn-sm btn-primary" id="btn-notice-close">창닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="notice-modal-backdrop" id="notice-admin-modal" role="dialog" aria-modal="true" aria-labelledby="notice-admin-title">
+  <div class="notice-modal-card">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+      <h3 style="margin:0; font-size:16px; font-weight:900;" id="notice-admin-title">전체공지 팝업 설정</h3>
+      <span class="notice-crown-pill">👑 관리자</span>
+    </div>
+    <div class="notice-field">
+      <label for="notice-inp-title">공지 제목</label>
+      <input type="text" id="notice-inp-title" class="input-box" placeholder="예: 설 연휴 근무 정산 안내">
+    </div>
+    <div class="notice-field">
+      <label for="notice-inp-days">노출 기간 (며칠 동안 띄울지)</label>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <input type="number" id="notice-inp-days" class="input-box" min="1" max="365" value="3" style="width:110px; text-align:center; font-weight:800;">
+        <button type="button" class="btn-sm btn-outline" data-notice-days="1">1일</button>
+        <button type="button" class="btn-sm btn-outline" data-notice-days="3">3일</button>
+        <button type="button" class="btn-sm btn-outline" data-notice-days="7">7일</button>
+      </div>
+    </div>
+    <div class="notice-field">
+      <label for="notice-inp-body">공지 내용</label>
+      <textarea id="notice-inp-body" class="notice-textarea" placeholder="전체 사용자에게 팝업으로 띄울 공지 내용을 입력하세요."></textarea>
+    </div>
+    <label style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--text); margin:6px 0 4px; cursor:pointer;">
+      <input type="checkbox" id="notice-inp-force" checked style="width:15px; height:15px;">
+      <span>강제 재노출 ('오늘 하루동안 안보기' 누른 사람에게도 다시 띄우기)</span>
+    </label>
+    <div style="display:flex; gap:6px; justify-content:space-between; flex-wrap:wrap; margin-top:12px;">
+      <button type="button" class="btn-sm btn-danger" id="btn-notice-clear">공지 삭제</button>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn-sm btn-outline" id="btn-notice-preview">미리보기</button>
+        <button type="button" class="btn-sm btn-outline" id="btn-notice-admin-close">닫기</button>
+        <button type="button" class="btn-sm btn-primary" id="btn-notice-save">공지 등록·저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="notice-modal-backdrop" id="admin-hub-modal" role="dialog" aria-modal="true" aria-labelledby="admin-hub-title">
+  <div class="notice-modal-card" style="max-width:460px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+      <h3 style="margin:0; font-size:16px; font-weight:900;" id="admin-hub-title">관리자 통합 관리</h3>
+      <span class="notice-crown-pill">👑 관리자</span>
+    </div>
+    <div class="admin-hub-tabs">
+      <button type="button" class="admin-hub-tab active" data-ah-tab="accounts">계정/기사</button>
+      <button type="button" class="admin-hub-tab" data-ah-tab="settle">정산현황</button>
+      <button type="button" class="admin-hub-tab" data-ah-tab="rates">단가배포</button>
+      <button type="button" class="admin-hub-tab" data-ah-tab="backup">스냅샷</button>
+    </div>
+
+    <div class="admin-hub-panel active" id="ah-panel-accounts">
+      <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">현재 기기에 저장된 기록 기준으로 기사별 건수와 최근 작업일을 표시합니다.</div>
+      <div id="ah-accounts-list"></div>
+    </div>
+
+    <div class="admin-hub-panel" id="ah-panel-settle">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+        <label style="font-size:12px; font-weight:800; color:var(--muted);">조회 월</label>
+        <input type="month" id="ah-settle-month" class="input-box" style="width:160px; height:34px;">
+      </div>
+      <div class="admin-stat-grid">
+        <div class="admin-stat-box"><span class="lbl">미정산</span><span class="val" id="ah-st-unpaid">0</span></div>
+        <div class="admin-stat-box"><span class="lbl">청구완료</span><span class="val" id="ah-st-billed" style="color:#d97706;">0</span></div>
+        <div class="admin-stat-box"><span class="lbl">입금완료</span><span class="val" id="ah-st-paid" style="color:#16a34a;">0</span></div>
+      </div>
+      <div id="ah-settle-list"></div>
+    </div>
+
+    <div class="admin-hub-panel" id="ah-panel-rates">
+      <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">현재 설정된 기사용/사업자용 단가표와 공제 기본값을 전역 기본값으로 배포합니다. (GAS 연동 시 다른 기기에도 적용)</div>
+      <div class="admin-list-row" style="flex-direction:column; align-items:flex-start; gap:4px;" id="ah-rates-summary"></div>
+      <button type="button" class="btn-sm btn-primary" id="btn-ah-push-rates" style="width:100%; height:40px; margin-top:6px;">현재 단가·공제 기본값 일괄 배포</button>
+    </div>
+
+    <div class="admin-hub-panel" id="ah-panel-backup">
+      <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">실수로 기록이 삭제되었을 때를 대비해 관리자 백업 스냅샷을 저장·복구합니다.</div>
+      <div style="display:grid; gap:8px;">
+        <button type="button" class="btn-sm btn-accent" id="btn-ah-save-snapshot" style="height:40px;">현재 상태 스냅샷 저장 (로컬)</button>
+        <button type="button" class="btn-sm btn-outline" id="btn-ah-restore-snapshot" style="height:40px;">최근 스냅샷으로 복구</button>
+        <button type="button" class="btn-sm btn-primary" id="btn-ah-download-json" style="height:40px;">전체 백업 JSON 다운로드</button>
+      </div>
+      <div id="ah-snapshot-info" style="font-size:11.5px; color:var(--muted); margin-top:10px; text-align:center;"></div>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+      <button type="button" class="btn-sm btn-outline" id="btn-admin-hub-close">닫기</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
