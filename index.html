@@ -1040,7 +1040,7 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
   <div class="hdr-top-row">
     <div class="hdr-left">
       <h1 class="app-title" id="hdr-title">지게차 작업 계산기</h1>
-      <span class="hdr-ver-pill" id="hdr-ver-pill">v17</span>
+      <span class="hdr-ver-pill" id="hdr-ver-pill">v18</span>
       <span class="hdr-date-pill" id="hdr-date-pill">2027-01-01</span>
     </div>
     <div class="mode-switch" id="mode-switch" role="group" aria-label="기사용 사업자용 전환">
@@ -3682,9 +3682,6 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
     function hideAuthOverlay() {
       authOverlay.classList.remove("open");
       authErr.textContent = "";
-      if (typeof window.__gasPullNow === "function") {
-        setTimeout(function () { window.__gasPullNow(true); }, 200);
-      }
     }
     function doAuthSubmit() {
       var saved = loadAuth();
@@ -3704,6 +3701,7 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
         saveAuth({ id: idVal, pw: pwVal, auto: !!authAutoChk.checked, unlocked: true });
         hideAuthOverlay();
         syncLockButtonLabel();
+        if (typeof window.__gasPullNow === "function") window.__gasPullNow(true, true);
       } else {
         if (saved.id === idVal && saved.pw === pwVal) {
           saved.auto = !!authAutoChk.checked;
@@ -3711,6 +3709,7 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
           saveAuth(saved);
           hideAuthOverlay();
           syncLockButtonLabel();
+          if (typeof window.__gasPullNow === "function") window.__gasPullNow(true, true);
         } else {
           authErr.textContent = "아이디 또는 비밀번호가 일치하지 않습니다.";
         }
@@ -3867,7 +3866,7 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
     if (typeof renderSheet === "function") renderSheet();
     if (typeof renderCalendar === "function") renderCalendar();
   }
-  function pullFromGas(forceRender) {
+  function pullFromGas(forceRender, forceMerge) {
     if (!hasGasConfig() || isPulling) return Promise.resolve();
     isPulling = true;
     return fetch(buildGetUrl(), { method: "GET" })
@@ -3877,11 +3876,17 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
         var meta = getMeta();
         var localTs = Number(meta.updatedAt || 0);
         var remoteTs = Number(res.updatedAt || 0);
-        if (remoteTs > localTs && typeof applySnapshot === "function") {
+        var localEmpty = (!state.records || state.records.length === 0) && (!state.archive || state.archive.length === 0);
+        if ((forceMerge || localEmpty || remoteTs > localTs) && typeof applySnapshot === "function") {
           applySnapshot(res.state, false);
           if (typeof syncDriversFromRecords === "function") syncDriversFromRecords();
-          if (typeof saveState === "function") saveState(true);
-          setMeta({ updatedAt: remoteTs, lastSync: Date.now() });
+          if (typeof saveState === "function") {
+            var prevEdited = hasUserEdited;
+            hasUserEdited = false;
+            saveState(true);
+            hasUserEdited = prevEdited;
+          }
+          setMeta({ updatedAt: Math.max(remoteTs, localTs), lastSync: Date.now() });
           if (forceRender) renderAllViews();
         }
       })
