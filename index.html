@@ -1994,29 +1994,6 @@ body.dark .admin-notice-badge { color: #fcd34d; }
 </div>
 
 
-<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-        <span style="font-size:12.5px; font-weight:800;">등록된 공지 목록</span>
-        <button type="button" class="btn-mini-del" id="btn-admin-notice-clear">전체 삭제</button>
-      </div>
-      <div id="admin-notice-list"></div>
-    </div>
-
-    <div class="admin-section" id="admin-sec-users">
-      <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">
-        원하는 아이디를 입력해 서버(구글 시트) 데이터를 바로 불러오거나, 최근 접속 아이디로 원클릭 전환할 수 있습니다.
-      </div>
-      <div style="display:flex; gap:6px; margin-bottom:10px;">
-        <input type="text" id="admin-target-id" class="input-box" placeholder="불러올 아이디 입력">
-        <button type="button" class="btn-sm btn-primary" id="btn-admin-load-user" style="white-space:nowrap;">불러오기</button>
-      </div>
-      <div style="font-size:12.5px; font-weight:800; margin-bottom:6px;">최근 전환한 아이디</div>
-      <div id="admin-recent-users"></div>
-    </div>
-  </div>
-</div>
-
-</div>
-
 <div class="capture-modal" id="capture-modal">
   <button type="button" class="capture-close-btn" id="btn-capture-close">닫기</button>
   <div class="capture-stage" id="capture-stage"></div>
@@ -5021,79 +4998,12 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 })();
 </script>
 
-<div class="notice-modal-backdrop" id="notice-popup-modal" role="dialog" aria-modal="true" aria-labelledby="notice-popup-title">
-  <div class="notice-modal-card">
-    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
-      <span class="notice-crown-pill" id="notice-popup-author">👑 관리자</span>
-      <span style="font-size:11px; font-weight:800; color:var(--muted);" id="notice-popup-until"></span>
-    </div>
-    <h3 style="margin:0; font-size:17px; font-weight:900;" id="notice-popup-title">전체 공지</h3>
-    <div class="notice-body-box" id="notice-popup-body"></div>
-    <div class="notice-meta-row">
-      <span id="notice-popup-date"></span>
-      <span id="notice-popup-days"></span>
-    </div>
-    <div class="notice-footer-actions">
-      <button type="button" class="btn-sm btn-outline" id="btn-notice-hide-today">오늘 하루동안 안보기</button>
-      <button type="button" class="btn-sm btn-primary" id="btn-notice-close">창닫기</button>
-    </div>
-  </div>
-</div>
-
-<div class="notice-field">
-      <label for="notice-inp-body">공지 내용</label>
-      <textarea id="notice-inp-body" class="notice-textarea" placeholder="전체 사용자에게 팝업으로 띄울 공지 내용을 입력하세요."></textarea>
-    </div>
-    <label style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--text); margin:6px 0 4px; cursor:pointer;">
-      <input type="checkbox" id="notice-inp-force" checked style="width:15px; height:15px;">
-      <span>강제 재노출 ('오늘 하루동안 안보기' 누른 사람에게도 다시 띄우기)</span>
-    </label>
-    <div style="display:flex; gap:6px; justify-content:space-between; flex-wrap:wrap; margin-top:12px;">
-      <button type="button" class="btn-sm btn-danger" id="btn-notice-clear">공지 삭제</button>
-      <div style="display:flex; gap:6px;">
-        <button type="button" class="btn-sm btn-outline" id="btn-notice-preview">미리보기</button>
-        <button type="button" class="btn-sm btn-outline" id="btn-notice-admin-close">닫기</button>
-        <button type="button" class="btn-sm btn-primary" id="btn-notice-save">공지 등록·저장</button>
-      </div>
-    </div>
-  </div>
-</div>
 
 
-<div class="admin-hub-panel" id="ah-panel-settle">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
-        <label style="font-size:12px; font-weight:800; color:var(--muted);">조회 월</label>
-        <input type="month" id="ah-settle-month" class="input-box" style="width:160px; height:34px;">
-      </div>
-      <div class="admin-stat-grid">
-        <div class="admin-stat-box"><span class="lbl">미정산</span><span class="val" id="ah-st-unpaid">0</span></div>
-        <div class="admin-stat-box"><span class="lbl">청구완료</span><span class="val" id="ah-st-billed" style="color:#d97706;">0</span></div>
-        <div class="admin-stat-box"><span class="lbl">입금완료</span><span class="val" id="ah-st-paid" style="color:#16a34a;">0</span></div>
-      </div>
-      <div id="ah-settle-list"></div>
-    </div>
 
-    <div class="admin-hub-panel" id="ah-panel-rates">
-      <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">현재 설정된 기사용/사업자용 단가표와 공제 기본값을 전역 기본값으로 배포합니다. (GAS 연동 시 다른 기기에도 적용)</div>
-      <div class="admin-list-row" style="flex-direction:column; align-items:flex-start; gap:4px;" id="ah-rates-summary"></div>
-      <button type="button" class="btn-sm btn-primary" id="btn-ah-push-rates" style="width:100%; height:40px; margin-top:6px;">현재 단가·공제 기본값 일괄 배포</button>
-    </div>
 
-    <div class="admin-hub-panel" id="ah-panel-backup">
-      <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">실수로 기록이 삭제되었을 때를 대비해 관리자 백업 스냅샷을 저장·복구합니다.</div>
-      <div style="display:grid; gap:8px;">
-        <button type="button" class="btn-sm btn-accent" id="btn-ah-save-snapshot" style="height:40px;">현재 상태 스냅샷 저장 (로컬)</button>
-        <button type="button" class="btn-sm btn-outline" id="btn-ah-restore-snapshot" style="height:40px;">최근 스냅샷으로 복구</button>
-        <button type="button" class="btn-sm btn-primary" id="btn-ah-download-json" style="height:40px;">전체 백업 JSON 다운로드</button>
-      </div>
-      <div id="ah-snapshot-info" style="font-size:11.5px; color:var(--muted); margin-top:10px; text-align:center;"></div>
-    </div>
 
-    <div style="display:flex; justify-content:flex-end; margin-top:12px;">
-      <button type="button" class="btn-sm btn-outline" id="btn-admin-hub-close">닫기</button>
-    </div>
-  </div>
-</div>
+
 
 
 
@@ -5434,6 +5344,13 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
     var adminSwitch = document.getElementById("btn-auth-admin-switch");
     if (adminSwitch) adminSwitch.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); openV26Admin("users"); }, true);
 
+    var v26Modal = document.getElementById("v26-admin-modal");
+    if (v26Modal) {
+      v26Modal.classList.remove("open");
+      v26Modal.addEventListener("click", function (e) {
+        if (e.target === v26Modal) v26Modal.classList.remove("open");
+      });
+    }
     document.getElementById("v26-adm-close").addEventListener("click", function () {
       document.getElementById("v26-admin-modal").classList.remove("open");
     });
