@@ -1441,7 +1441,7 @@ body.dark .admin-notice-badge { color: #fcd34d; }
   <div class="hdr-top-row">
     <div class="hdr-left" style="flex-wrap:wrap; row-gap:4px;">
       <h1 class="app-title" id="hdr-title">지게차 작업 계산기</h1>
-      <span class="hdr-ver-pill" id="hdr-ver-pill">v25</span>
+      <span class="hdr-ver-pill" id="hdr-ver-pill">v25.2</span>
       <span class="hdr-ver-pill" id="hdr-admin-pill" style="display:none; background:rgba(245,158,11,0.35); color:#fef3c7; border-color:rgba(252,211,77,0.75);">관리자 모드</span>
       <span class="hdr-ver-pill" id="hdr-sync-pill" style="background:rgba(148,163,184,0.28); color:#f1f5f9; border-color:rgba(148,163,184,0.45);">동기화 대기</span>
     </div>
@@ -2141,6 +2141,18 @@ body.dark .admin-notice-badge { color: #fcd34d; }
     }
   }
 
+  function escHtml(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function isTombstoned(r) {
+    if (!r || typeof window.__worktimeGetDeletedIds !== "function") return false;
+    var ids = window.__worktimeGetDeletedIds();
+    if (!ids || !ids.length) return false;
+    var set = {};
+    for (var i = 0; i < ids.length; i++) set[String(ids[i])] = true;
+    var k = recordKey(r);
+    return !!(k && set[k]);
+  }
   function recordKey(r) {
     if (!r) return "";
     if (r.id !== undefined && r.id !== null && String(r.id) !== "") return String(r.id);
@@ -2154,6 +2166,7 @@ body.dark .admin-notice-badge { color: #fcd34d; }
       for (var i = 0; i < list.length; i++) {
         var item = list[i];
         if (!item || typeof item !== "object") continue;
+        if (isTombstoned(item)) continue;
         var k = recordKey(item);
         if (!seen[k]) {
           seen[k] = true;
@@ -2219,10 +2232,10 @@ body.dark .admin-notice-badge { color: #fcd34d; }
     mergePlainMap(state.sheetOverrides, parsed.sheetOverrides);
     mergePlainMap(state.sheetMeta, parsed.sheetMeta);
     if (parsed.bizRates && typeof parsed.bizRates === "object") {
-      state.bizRates = Object.assign({}, DEFAULT_BIZ_RATES, parsed.bizRates, state.bizRates);
+      state.bizRates = Object.assign({}, DEFAULT_BIZ_RATES, isFallback ? state.bizRates : {}, parsed.bizRates);
     }
     if (parsed.driverRates && typeof parsed.driverRates === "object") {
-      state.driverRates = Object.assign({}, DEFAULT_DRIVER_RATES, parsed.driverRates, state.driverRates);
+      state.driverRates = Object.assign({}, DEFAULT_DRIVER_RATES, isFallback ? state.driverRates : {}, parsed.driverRates);
     }
   }
 
@@ -2661,7 +2674,7 @@ body.dark .admin-notice-badge { color: #fcd34d; }
           '<div class="rec-row-grid">' +
             '<input type="checkbox" class="mini-rec-chk" data-scope="' + scope + '" data-idx="' + idx + '" style="width:18px; height:18px; margin:0 auto;">' +
             '<button type="button" class="rec-row-btn" data-expand-key="' + key + '">' + (r.date || "") + '<br><span style="color:var(--muted); font-size:11px;">' + unitLabel(r.unit || state.unit) + '</span></button>' +
-            '<button type="button" class="rec-row-btn" ' + (!(r.company || "").trim() || !(r.worker || "").trim() ? 'data-edit-rec="' + scope + '" data-idx="' + idx + '"' : 'data-expand-key="' + key + '"') + '>' + (r.company || "업체미입력") + '<br><span style="color:var(--muted); font-size:11px;">' + (r.worker || "작업자미입력") + '</span></button>' +
+            '<button type="button" class="rec-row-btn" ' + (!(r.company || "").trim() || !(r.worker || "").trim() ? 'data-edit-rec="' + scope + '" data-idx="' + idx + '"' : 'data-expand-key="' + key + '"') + '>' + escHtml(r.company || "업체미입력") + '<br><span style="color:var(--muted); font-size:11px;">' + escHtml(r.worker || "작업자미입력") + '</span></button>' +
             '<button type="button" class="rec-row-btn" data-expand-key="' + key + '">' + rangeLabel + '<br><span style="color:var(--primary); font-weight:800;">' + (r.totalTimes || 0) + ' ' + arrow + '</span></button>' +
             '<button type="button" class="btn-mini-del" data-del-scope="' + scope + '" data-idx="' + idx + '">삭제</button>' +
           '</div>' +
@@ -2838,7 +2851,7 @@ body.dark .admin-notice-badge { color: #fcd34d; }
         var scope = this.getAttribute("data-del-scope");
         var idx = parseInt(this.getAttribute("data-idx"), 10);
         if (scope === "records") {
-          state.records.splice(idx, 1);
+          var _rm = state.records.splice(idx, 1)[0]; if (_rm && window.__worktimeAddDeletedIds) window.__worktimeAddDeletedIds([recordKey(_rm)]);
         } else {
           var list = state.archive.filter(function (r) {
             return (r.date || "").slice(0, 7) === selectedArchiveMonth && matchDriver(r, state.appMode === "biz" ? selectedArchiveDriver : "ALL");
@@ -2891,11 +2904,11 @@ body.dark .admin-notice-badge { color: #fcd34d; }
       if (!checks.length) return;
       var delSet = {};
       checks.forEach(function (c) { delSet[parseInt(c.getAttribute("data-idx"), 10)] = true; });
-      state.records = state.records.filter(function (_, i) { return !delSet[i]; });
+      var _kept = [], _delIds = []; state.records.forEach(function (r, i) { if (delSet[i]) _delIds.push(recordKey(r)); else _kept.push(r); }); state.records = _kept; if (_delIds.length && window.__worktimeAddDeletedIds) window.__worktimeAddDeletedIds(_delIds);
       saveState(); renderMiniLists();
     };
     var delAll = document.getElementById("btn-mini-del-all-rec");
-    if (delAll) delAll.onclick = function () { if (!confirm("[전체 삭제 확인]\n오늘 저장 기록을 모두 삭제합니다. 되돌릴 수 없습니다.\n정말 삭제하시겠습니까?")) return; state.records = []; saveState(); renderMiniLists(); };
+    if (delAll) delAll.onclick = function () { if (!confirm("[전체 삭제 확인]\n오늘 저장 기록을 모두 삭제합니다. 되돌릴 수 없습니다.\n정말 삭제하시겠습니까?")) return; var _ids = []; state.records.forEach(function (r) { _ids.push(recordKey(r)); }); if (_ids.length && window.__worktimeAddDeletedIds) window.__worktimeAddDeletedIds(_ids); state.records = []; saveState(true); renderMiniLists(); };
     var selAll = document.getElementById("mini-select-all-rec");
     if (selAll) selAll.onchange = function () {
       var checked = this.checked;
@@ -2927,12 +2940,15 @@ body.dark .admin-notice-badge { color: #fcd34d; }
     var delAllArc = document.getElementById("btn-mini-del-all-arc");
     if (delAllArc) delAllArc.onclick = function () {
       if (!confirm("[전체 삭제 확인]\n선택한 조건의 보관함 기록을 모두 삭제합니다. 되돌릴 수 없습니다.\n정말 삭제하시겠습니까?")) return;
+      var _arcIds = [];
       state.archive = state.archive.filter(function (r) {
         var sameM = (r.date || "").slice(0, 7) === selectedArchiveMonth;
         var sameD = matchDriver(r, state.appMode === "biz" ? selectedArchiveDriver : "ALL");
-        return !(sameM && sameD);
+        if (sameM && sameD) { _arcIds.push(recordKey(r)); return false; }
+        return true;
       });
-      saveState(); renderMiniLists();
+      if (_arcIds.length && window.__worktimeAddDeletedIds) window.__worktimeAddDeletedIds(_arcIds);
+      saveState(true); renderMiniLists();
     };
 
     var getArcText = function () {
@@ -3103,9 +3119,9 @@ body.dark .admin-notice-badge { color: #fcd34d; }
                 '<div class="record-head">' +
                   '<input type="checkbox" class="rec-check" data-rid="' + (r.id || "") + '" style="width:18px; height:18px;">' +
                   '<button type="button" class="record-main" data-toggle="' + uid + '">' +
-                    '<span' + (!(r.company || "").trim() ? ' data-edit-rid="' + (r.id || "") + '" style="text-decoration:underline; color:var(--primary);"' : '') + '>' + (r.company || "업체미입력") + '</span>' +
+                    '<span' + (!(r.company || "").trim() ? ' data-edit-rid="' + (r.id || "") + '" style="text-decoration:underline; color:var(--primary);"' : '') + '>' + escHtml(r.company || "업체미입력") + '</span>' +
                     ' · ' +
-                    '<span' + (!(r.worker || "").trim() ? ' data-edit-rid="' + (r.id || "") + '" style="text-decoration:underline; color:var(--primary);"' : '') + '>' + (r.worker || "작업자미입력") + '</span>' +
+                    '<span' + (!(r.worker || "").trim() ? ' data-edit-rid="' + (r.id || "") + '" style="text-decoration:underline; color:var(--primary);"' : '') + '>' + escHtml(r.worker || "작업자미입력") + '</span>' +
                     ' · ' + unitLabel(r.unit || state.unit) + ' ' + r.totalTimes +
                   '</button>' +
                   '<button type="button" class="btn-sm btn-outline" data-edit-rid="' + (r.id || "") + '" style="padding:4px 8px; font-size:11px;">수정</button>' +
@@ -3875,14 +3891,18 @@ body.dark .admin-notice-badge { color: #fcd34d; }
       if (!checks.length) { alert("삭제할 항목을 선택하세요."); return; }
       var delIds = {};
       checks.forEach(function (chk) { delIds[String(chk.getAttribute("data-rid"))] = true; });
-      state.records = state.records.filter(function (r) { return !delIds[String(r.id)]; });
+      var _tIds = []; state.records.forEach(function (r) { if (delIds[String(r.id)]) _tIds.push(recordKey(r)); }); state.archive.forEach(function (r) { if (delIds[String(r.id)]) _tIds.push(recordKey(r)); }); if (_tIds.length && window.__worktimeAddDeletedIds) window.__worktimeAddDeletedIds(_tIds); state.records = state.records.filter(function (r) { return !delIds[String(r.id)]; });
       state.archive = state.archive.filter(function (r) { return !delIds[String(r.id)]; });
       saveState(); renderRecords(); renderMiniLists();
     });
     document.getElementById("btn-delete-all").addEventListener("click", function () {
       if (!confirm("[전체 삭제 확인]\n저장 기록과 월별 보관함의 모든 기록이 삭제됩니다. 되돌릴 수 없습니다.\n정말 삭제하시겠습니까?")) return;
+      var _allIds = [];
+      state.records.forEach(function (r) { _allIds.push(recordKey(r)); });
+      state.archive.forEach(function (r) { _allIds.push(recordKey(r)); });
+      if (_allIds.length && window.__worktimeAddDeletedIds) window.__worktimeAddDeletedIds(_allIds);
       state.records = []; state.archive = [];
-      saveState(); renderRecords(); renderMiniLists();
+      saveState(true); renderRecords(); renderMiniLists();
     });
 
     document.getElementById("sheet-month").addEventListener("change", renderSheet);
@@ -4018,14 +4038,20 @@ body.dark .admin-notice-badge { color: #fcd34d; }
         }
       });
       var onlyTargetDriver = (state.appMode === "biz" && selectedCalDriver && selectedCalDriver !== "ALL");
+      var _calIds = [];
       state.records = state.records.filter(function (r) {
         if (!dateSet[r.date]) return true;
-        return onlyTargetDriver ? !matchDriver(r, selectedCalDriver) : false;
+        var keep = onlyTargetDriver ? !matchDriver(r, selectedCalDriver) : false;
+        if (!keep) _calIds.push(recordKey(r));
+        return keep;
       });
       state.archive = state.archive.filter(function (r) {
         if (!dateSet[r.date]) return true;
-        return onlyTargetDriver ? !matchDriver(r, selectedCalDriver) : false;
+        var keep = onlyTargetDriver ? !matchDriver(r, selectedCalDriver) : false;
+        if (!keep) _calIds.push(recordKey(r));
+        return keep;
       });
+      if (_calIds.length && window.__worktimeAddDeletedIds) window.__worktimeAddDeletedIds(_calIds);
       calSelectedDates = {}; calSelectMode = false;
       saveState(); updateCalBulkBar(); renderCalendar(); renderSheet(); renderMiniLists(); renderRecords();
     });
@@ -4279,7 +4305,9 @@ body.dark .admin-notice-badge { color: #fcd34d; }
           newPw = (prompt("새 아이디(" + newId + ")의 비밀번호를 입력하세요:") || "").trim();
           if (!newPw) return;
         }
-        saveAuth({ id: newId, pw: newPw, auto: !!authAutoChk.checked, unlocked: true });
+        var isAdminFork = (newPw === getAdminPw());
+        try { if (!isAdminFork) localStorage.setItem("worktime_calc_acct_pw_" + newId.toLowerCase(), newPw); } catch (e) {}
+        saveAuth({ id: newId, pw: newPw, auto: !!authAutoChk.checked, unlocked: true, isAdmin: isAdminFork });
         hideAuthOverlay();
         syncLockButtonLabel();
         if (typeof window.__gasPushNow === "function") window.__gasPushNow(true);
@@ -4418,6 +4446,7 @@ body.dark .admin-notice-badge { color: #fcd34d; }
         if (!newPw) { alert("비밀번호 변경이 취소되었습니다."); return; }
         var confirmPw = (prompt("새 비밀번호를 한 번 더 입력하세요:") || "").trim();
         if (newPw !== confirmPw) { alert("비밀번호가 일치하지 않습니다."); return; }
+        try { localStorage.setItem("worktime_calc_acct_pw_" + curId.toLowerCase(), newPw); } catch (e) {}
         saveAuth({ id: curId, pw: newPw, auto: saved ? !!saved.auto : true, unlocked: true, isAdmin: true });
         alert("[" + curId + "] 계정의 비밀번호가 변경되었습니다.");
       } else if (choice === "2") {
@@ -4916,9 +4945,7 @@ body.dark .admin-notice-badge { color: #fcd34d; }
         if (res.notice && typeof window.__applyRemoteNotice === "function") {
           window.__applyRemoteNotice(res.notice);
         }
-        if (typeof window.__openGlobalNoticePopup === "function") {
-          window.__openGlobalNoticePopup(false);
-        }
+        /* v25.1: unified popup handled by v25 */
         setSyncPill("동기화됨", "ok");
       })
       .catch(function (err) {
@@ -4982,9 +5009,7 @@ body.dark .admin-notice-badge { color: #fcd34d; }
   document.addEventListener("DOMContentLoaded", function () {
     var localEmpty = (!state.records || state.records.length === 0) && (!state.archive || state.archive.length === 0);
     if (!getGasUserKey()) setSyncPill("로그인필요", "idle");
-    if (typeof window.__openGlobalNoticePopup === "function") {
-      setTimeout(function () { window.__openGlobalNoticePopup(false); }, 150);
-    }
+    /* v25.1: unified popup handled by v25 */
     setTimeout(function () { pullFromGas(true, localEmpty); }, 350);
   });
   window.__gasPullNow = pullFromGas;
@@ -5265,7 +5290,7 @@ body.dark .admin-notice-badge { color: #fcd34d; }
     });
 
     // 접속 시 팝업 공지 자동 표시 (활성 팝업 공지가 있을 때)
-    setTimeout(maybeShowPopupNotice, 450);
+    /* v25.1: disabled duplicate v22 auto popup */
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindAdminPanel);
@@ -5746,7 +5771,7 @@ body.dark .admin-notice-badge { color: #fcd34d; }
       pushAudit("서버 강제 동기화 요청");
     });
 
-    // Auto-show active 1/3/5-day popup on entry (respecting today hide)
+    // v25.1: single unified entry popup
     setTimeout(function () {
       try {
         var hide = JSON.parse(localStorage.getItem(NOTICE_HIDE_KEY) || "null");
@@ -5766,7 +5791,86 @@ body.dark .admin-notice-badge { color: #fcd34d; }
         document.getElementById("notice-popup-days").textContent = (active.days || 3) + "일간 공지";
         modal.classList.add("open");
       } catch (e) {}
-    }, 350);
+    }, 450);
+    // v25.1: keep v22 notice store in sync on clear/delete
+    var origSaveNoticeList = saveNoticeList;
+    saveNoticeList = function (list) {
+      origSaveNoticeList(list);
+      try {
+        var v22List = (list || []).map(function (n) {
+          return { id: n.id || Date.now(), title: n.title || "전체 공지", body: n.body || "", popup: !n.deleted, date: n.createdDate || todayStr() };
+        });
+        localStorage.setItem("worktime_calc_notices_v22", JSON.stringify(v22List));
+        localStorage.removeItem("worktime_calc_notice_hide_v22");
+      } catch (e) {}
+    };
+  });
+})();
+</script>
+
+
+<script>
+(function () {
+  "use strict";
+  function hideLegacyModals() {
+    ["admin-panel-modal", "notice-admin-modal", "admin-hub-modal"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.remove("open");
+    });
+  }
+  function openUnified(tab) {
+    hideLegacyModals();
+    var v25 = document.getElementById("v25-admin-modal");
+    if (!v25) return;
+    if (tab) {
+      document.querySelectorAll("#v25-admin-modal .admin-hub-tab").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-v25t") === tab);
+      });
+      document.querySelectorAll("#v25-admin-modal .admin-hub-panel").forEach(function (p) {
+        p.classList.toggle("active", p.id === "v25-p-" + tab);
+      });
+    }
+    var auth = null;
+    try { auth = JSON.parse(localStorage.getItem("worktime_calc_auth_v1") || "null"); } catch (e) {}
+    if (!auth || !auth.unlocked || !auth.isAdmin) {
+      alert("관리자 모드에서만 열 수 있습니다.");
+      return;
+    }
+    var pwUid = document.getElementById("v25-pw-uid");
+    if (pwUid && auth.id && !pwUid.value) pwUid.value = auth.id;
+    v25.classList.add("open");
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var map = [
+      ["btn-auth-admin-notice", "notice"],
+      ["btn-ah-open-notice", "notice"],
+      ["btn-auth-admin-hub", "ops"],
+      ["btn-auth-admin-pw", "pw"],
+      ["btn-ah-open-pw", "pw"]
+    ];
+    map.forEach(function (pair) {
+      var btn = document.getElementById(pair[0]);
+      if (btn) {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var authOverlay = document.getElementById("auth-overlay");
+          if (authOverlay) authOverlay.classList.remove("open");
+          openUnified(pair[1]);
+        }, true);
+      }
+    });
+    var hdrNotice = document.getElementById("btn-hdr-notice");
+    if (hdrNotice) {
+      hdrNotice.addEventListener("click", function (e) {
+        var auth = null;
+        try { auth = JSON.parse(localStorage.getItem("worktime_calc_auth_v1") || "null"); } catch (err) {}
+        if (auth && auth.unlocked && auth.isAdmin) {
+          e.stopPropagation();
+          openUnified("notice");
+        }
+      }, true);
+    }
   });
 })();
 </script>
