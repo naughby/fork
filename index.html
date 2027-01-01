@@ -1040,7 +1040,7 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
   <div class="hdr-top-row">
     <div class="hdr-left">
       <h1 class="app-title" id="hdr-title">지게차 작업 계산기</h1>
-      <span class="hdr-ver-pill" id="hdr-ver-pill">v14</span>
+      <span class="hdr-ver-pill" id="hdr-ver-pill">v15</span>
       <span class="hdr-date-pill" id="hdr-date-pill">2027-01-01</span>
     </div>
     <div class="mode-switch" id="mode-switch" role="group" aria-label="기사용 사업자용 전환">
@@ -2829,7 +2829,7 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
     document.getElementById("settle-room").value = state.sheetMeta.room || "";
     document.getElementById("settle-etc").value = state.sheetMeta.etc || "";
     updateSheetSums();
-    setTimeout(fitSheetToView, 0);
+    setTimeout(function () { autoFitAllNoteInputs(); fitSheetToView(); }, 0);
   }
 
   function renderCalendar() {
@@ -2954,6 +2954,25 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
     document.getElementById("cbrt-amt-total").textContent = fmtMoney(sumAmt) + "원";
     document.getElementById("cal-biz-rate-total-hint").textContent = "합계 " + fmtMoney(sumAmt) + "원";
     if (state.appMode === "biz") document.getElementById("cal-sum-pay").textContent = "사업자 합계: " + fmtMoney(sumAmt) + "원";
+  }
+
+
+  function autoFitNoteInput(inp) {
+    if (!inp) return;
+    var maxFs = 10;
+    var minFs = 5.5;
+    inp.style.fontSize = maxFs + "px";
+    var w = inp.clientWidth;
+    if (!w || !inp.value) return;
+    var fs = maxFs;
+    while (inp.scrollWidth > w + 1 && fs > minFs) {
+      fs = Math.max(minFs, Math.round((fs - 0.5) * 10) / 10);
+      inp.style.fontSize = fs + "px";
+    }
+  }
+
+  function autoFitAllNoteInputs() {
+    document.querySelectorAll('#sheet-tbody td.note-cell input').forEach(autoFitNoteInput);
   }
 
   function fitSheetToView() {
@@ -3424,7 +3443,7 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
       clone.className = "capture-clone";
       clone.style.transform = "scale(1)";
       var oi = orig.querySelectorAll("input"), ci = clone.querySelectorAll("input");
-      for (var i = 0; i < oi.length; i++) { ci[i].value = oi[i].value; ci[i].setAttribute("readonly", "readonly"); }
+      for (var i = 0; i < oi.length; i++) { ci[i].value = oi[i].value; ci[i].style.fontSize = oi[i].style.fontSize || ""; ci[i].setAttribute("readonly", "readonly"); }
       captureStage.innerHTML = "";
       captureStage.appendChild(clone);
       captureModal.classList.add("open");
@@ -3442,6 +3461,7 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
       if (skey && scol) {
         if (!state.sheetOverrides[skey]) state.sheetOverrides[skey] = {};
         state.sheetOverrides[skey][scol] = e.target.value;
+        if (scol === "note") autoFitNoteInput(e.target);
         saveState(); updateSheetSums();
       }
     });
@@ -3797,6 +3817,120 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
   function safeInit() {
     try { init(); } catch (err) { console.error("init error:", err); }
   }
+
+(function () {
+  var GAS_URL = 'https://script.google.com/macros/s/AKfycbxKvQyZVgs-rizXbnkw436xg2TOHlkVltKlBsN1nVyz1ClarMK9KLC6_80zEtDyvQFP/exec';
+  var GAS_PIN = 'nabi123';
+  var GAS_USER_KEY = "park_chanil_forklift";
+  var SYNC_META_KEY = "worktime_calc_gas_meta_v1";
+  var syncTimer = null;
+  var isPulling = false;
+  var hasUserEdited = false;
+
+  function getMeta() {
+    try { return JSON.parse(localStorage.getItem(SYNC_META_KEY) || "{}"); } catch (e) { return {}; }
+  }
+  function setMeta(m) {
+    try { localStorage.setItem(SYNC_META_KEY, JSON.stringify(m)); } catch (e) {}
+  }
+  function hasGasConfig() {
+    return typeof GAS_URL === "string" && GAS_URL.indexOf("https://script.") === 0 && GAS_PIN.length > 0;
+  }
+  function buildGetUrl() {
+    var sep = GAS_URL.indexOf("?") === -1 ? "?" : "&";
+    return GAS_URL + sep + "pin=" + encodeURIComponent(GAS_PIN) + "&userKey=" + encodeURIComponent(GAS_USER_KEY) + "&t=" + Date.now();
+  }
+  function renderAllViews() {
+    if (typeof applyDark === "function") applyDark();
+    if (typeof applyAppMode === "function") applyAppMode();
+    if (typeof applyUnitUI === "function") applyUnitUI();
+    if (typeof renderCompanyDatalist === "function") renderCompanyDatalist();
+    if (typeof renderDriverDatalist === "function") renderDriverDatalist();
+    if (typeof renderMiniLists === "function") renderMiniLists();
+    if (typeof renderRecords === "function") renderRecords();
+    if (typeof renderSheet === "function") renderSheet();
+    if (typeof renderCalendar === "function") renderCalendar();
+  }
+  function pullFromGas(forceRender) {
+    if (!hasGasConfig() || isPulling) return Promise.resolve();
+    isPulling = true;
+    return fetch(buildGetUrl(), { method: "GET" })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok || !res.state) return;
+        var meta = getMeta();
+        var localTs = Number(meta.updatedAt || 0);
+        var remoteTs = Number(res.updatedAt || 0);
+        if (remoteTs > localTs && typeof applySnapshot === "function") {
+          applySnapshot(res.state, false);
+          if (typeof syncDriversFromRecords === "function") syncDriversFromRecords();
+          if (typeof saveState === "function") saveState(true);
+          setMeta({ updatedAt: remoteTs, lastSync: Date.now() });
+          if (forceRender) renderAllViews();
+        }
+      })
+      .catch(function () {})
+      .finally(function () { isPulling = false; });
+  }
+  function pushToGas(force) {
+    if (!hasGasConfig()) return;
+    var nowTs = Date.now();
+    var meta = getMeta();
+    var nextTs = Math.max(nowTs, Number(meta.updatedAt || 0) + 1);
+    setMeta({ updatedAt: nextTs, lastSync: nowTs });
+
+    fetch(GAS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        pin: GAS_PIN,
+        userKey: GAS_USER_KEY,
+        updatedAt: nextTs,
+        force: !!force,
+        state: state
+      })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res && res.ok && res.conflict && res.state && typeof applySnapshot === "function") {
+          applySnapshot(res.state, false);
+          if (typeof saveState === "function") saveState(true);
+          setMeta({ updatedAt: Number(res.updatedAt || nextTs), lastSync: Date.now() });
+          renderAllViews();
+        }
+      })
+      .catch(function () {});
+  }
+
+  var origSaveState = window.saveState;
+  if (typeof saveState === "function") {
+    var wrappedSaveState = function (immediate) {
+      origSaveState(immediate);
+      if (!hasUserEdited) return;
+      if (syncTimer) clearTimeout(syncTimer);
+      syncTimer = setTimeout(function () { pushToGas(false); }, immediate ? 200 : 1200);
+    };
+    try { window.saveState = wrappedSaveState; } catch (e) {}
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(function () { pullFromGas(true); }, 450);
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) pullFromGas(true);
+  });
+
+  window.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.id === "btn-save-record" || t.id === "btn-ce-save" || t.id === "btn-er-save" ||
+        t.id === "btn-backup-import" || t.id === "btn-deduct-apply" || t.closest("button")) {
+      hasUserEdited = true;
+    }
+  }, true);
+  window.addEventListener("input", function () { hasUserEdited = true; }, true);
+})();
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", safeInit);
   else safeInit();
 })();
