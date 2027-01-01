@@ -3664,7 +3664,7 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
         authBadge.textContent = saved.unlocked ? "로그인됨" : "잠김";
         authSub.innerHTML = saved.unlocked
           ? ("현재 아이디: <strong>" + saved.id + "</strong> · 작업 기록은 이 기기에 자동 저장되며, 잠그려면 아래 버튼을 누르세요.")
-          : "<strong>왜 로그인 창이 있나요?</strong> 회원가입 없는 개인 저장·잠금용입니다.<br>저장된 아이디와 비밀번호를 입력하면 잠금이 해제됩니다.";
+          : "<strong>다른 기기/브라우저에서도 바로 이어받기:</strong> 사용하던 아이디·비밀번호를 입력하면 서버(시트)에서 해당 기록을 즉시 불러옵니다.";
         authSubmitBtn.textContent = saved.unlocked ? "잠금 전환" : "로그인";
         authResetBtn.style.display = "inline-block";
         authIdInp.value = saved.id || "";
@@ -3698,23 +3698,16 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
         authErr.textContent = "아이디와 비밀번호를 모두 입력해주세요.";
         return;
       }
-      if (!saved) {
-        saveAuth({ id: idVal, pw: pwVal, auto: !!authAutoChk.checked, unlocked: true });
-        hideAuthOverlay();
-        syncLockButtonLabel();
-        if (typeof window.__gasPullNow === "function") window.__gasPullNow(true, true);
-      } else {
-        if (saved.id === idVal && saved.pw === pwVal) {
-          saved.auto = !!authAutoChk.checked;
-          saved.unlocked = true;
-          saveAuth(saved);
-          hideAuthOverlay();
-          syncLockButtonLabel();
-          if (typeof window.__gasPullNow === "function") window.__gasPullNow(true, true);
-        } else {
-          authErr.textContent = "아이디 또는 비밀번호가 일치하지 않습니다.";
-        }
+      // 다른 브라우저/기기에서도 계정 재설정 없이 바로 아이디로 전환·이어받기 가능하도록 처리
+      var isSameLocal = saved && String(saved.id || "").trim().toLowerCase() === idVal.toLowerCase();
+      if (isSameLocal && saved.pw !== pwVal) {
+        authErr.textContent = "이 기기에 저장된 비밀번호와 일치하지 않습니다. 다른 계정으로 전환하려면 아이디를 바꾸거나 계정 재설정을 눌러주세요.";
+        return;
       }
+      saveAuth({ id: idVal, pw: pwVal, auto: !!authAutoChk.checked, unlocked: true });
+      hideAuthOverlay();
+      syncLockButtonLabel();
+      if (typeof window.__gasPullNow === "function") window.__gasPullNow(true, true);
     }
     authSubmitBtn.addEventListener("click", doAuthSubmit);
     authCloseBtn.addEventListener("click", hideAuthOverlay);
