@@ -1041,7 +1041,7 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
   <div class="hdr-top-row">
     <div class="hdr-left">
       <h1 class="app-title" id="hdr-title">지게차 작업 계산기</h1>
-      <span class="hdr-ver-pill" id="hdr-ver-pill">v19</span>
+      <span class="hdr-ver-pill" id="hdr-ver-pill">v20</span>
       <span class="hdr-ver-pill" id="hdr-sync-pill" style="background:rgba(148,163,184,0.28); color:#f1f5f9; border-color:rgba(148,163,184,0.45);">동기화 대기</span>
       <span class="hdr-date-pill" id="hdr-date-pill">2027-01-01</span>
     </div>
@@ -1599,9 +1599,10 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
 (function () {
   "use strict";
 
-  var STORE_KEY = "worktime_calc_state_v19";
+  var STORE_KEY = "worktime_calc_state_v20";
   var SAFETY_KEY = "worktime_calc_state_safety_v1";
   var LEGACY_KEYS = [
+    "worktime_calc_state_v19",
     "worktime_calc_state_v18",
     "worktime_calc_state_v17",
     "worktime_calc_state_v16",
@@ -1783,12 +1784,14 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
     if (immediate) {
       if (_saveTimer) { clearTimeout(_saveTimer); _saveTimer = null; }
       writeStateNow(true);
+      if (typeof window.__gasSchedulePush === "function") window.__gasSchedulePush(true);
       return;
     }
     if (_saveTimer) clearTimeout(_saveTimer);
     _saveTimer = setTimeout(function () {
       _saveTimer = null;
       writeStateNow(false);
+      if (typeof window.__gasSchedulePush === "function") window.__gasSchedulePush(false);
     }, 250);
   }
   window.addEventListener("beforeunload", function () { writeStateNow(true); });
@@ -4001,16 +4004,11 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
       });
   }
 
-  var origSaveState = window.saveState;
-  if (typeof saveState === "function") {
-    var wrappedSaveState = function (immediate) {
-      origSaveState(immediate);
-      if (!hasUserEdited) return;
-      if (syncTimer) clearTimeout(syncTimer);
-      syncTimer = setTimeout(function () { pushToGas(false); }, immediate ? 200 : 800);
-    };
-    try { window.saveState = wrappedSaveState; } catch (e) {}
-  }
+  window.__gasSchedulePush = function (immediate) {
+    if (!hasUserEdited) return;
+    if (syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(function () { pushToGas(false); }, immediate ? 200 : 800);
+  };
 
   document.addEventListener("DOMContentLoaded", function () {
     var localEmpty = (!state.records || state.records.length === 0) && (!state.archive || state.archive.length === 0);
