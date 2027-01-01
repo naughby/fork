@@ -837,9 +837,117 @@ body.dark .nav-btn.active { background: var(--primary); }
   #tab-sheet { display: block !important; }
   .sheet-wrap { border: none; padding: 0; }
 }
+
+.auth-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--bg);
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+}
+.auth-overlay.open { display: flex; }
+.auth-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px 20px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+}
+.auth-title {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 900;
+  text-align: center;
+  color: var(--text);
+}
+.auth-sub {
+  margin: 0 0 18px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.45;
+}
+.auth-field {
+  margin-bottom: 10px;
+}
+.auth-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.auth-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  background: var(--card-sub);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  outline: none;
+}
+.auth-input:focus { border-color: var(--primary); }
+.auth-check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.auth-btn {
+  width: 100%;
+  height: 48px;
+  font-size: 15px;
+  font-weight: 800;
+  background: var(--navy);
+  color: #ffffff;
+  border-radius: 12px;
+}
+body.dark .auth-btn { background: var(--primary); }
+.auth-err {
+  min-height: 18px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--danger);
+  text-align: center;
+}
 </style>
 </head>
 <body>
+<div class="auth-overlay" id="auth-overlay">
+  <div class="auth-card">
+    <h2 class="auth-title" id="auth-title">지게차 작업 계산기</h2>
+    <p class="auth-sub" id="auth-sub">회원가입 없이 원하는 아이디와 비밀번호를 입력하면 바로 저장되고 잠금 설정됩니다.</p>
+    <div class="auth-field">
+      <label class="auth-label" for="auth-id">아이디</label>
+      <input type="text" id="auth-id" class="auth-input" placeholder="원하는 아이디 입력" autocomplete="username">
+    </div>
+    <div class="auth-field">
+      <label class="auth-label" for="auth-pw">비밀번호</label>
+      <input type="password" id="auth-pw" class="auth-input" placeholder="원하는 비밀번호 입력" autocomplete="current-password">
+    </div>
+    <div class="auth-check-row">
+      <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+        <input type="checkbox" id="auth-auto" checked style="width:16px; height:16px;">
+        <span>이 기기 자동 로그인</span>
+      </label>
+      <button type="button" id="btn-auth-reset" style="background:transparent; color:var(--muted); font-size:11px; font-weight:700; padding:2px 4px; display:none;">계정 재설정</button>
+    </div>
+    <button type="button" class="auth-btn" id="btn-auth-submit">저장하고 시작</button>
+    <div class="auth-err" id="auth-err"></div>
+  </div>
+</div>
 
 <header class="app-header">
   <div class="hdr-left">
@@ -852,6 +960,7 @@ body.dark .nav-btn.active { background: var(--primary); }
       <button type="button" class="mode-btn" data-mode="biz" id="btn-mode-biz">사업자용</button>
     </div>
     <button type="button" class="hdr-btn" id="btn-open-backup">백업</button>
+    <button type="button" class="hdr-btn" id="btn-lock-app">잠금</button>
     <button type="button" class="hdr-btn" id="btn-toggle-dark">다크</button>
   </div>
 </header>
@@ -878,6 +987,7 @@ body.dark .nav-btn.active { background: var(--primary); }
       <input type="text" id="new-driver-input-calc" placeholder="새 기사 이름 추가">
       <button type="button" class="btn-sm btn-primary" id="btn-add-driver-calc">기사 추가</button>
       <select id="calc-driver-select" class="input-box" style="width:130px; height:36px;"></select>
+      <button type="button" class="btn-mini-del" id="btn-del-driver-calc">기사 삭제</button>
     </div>
 
     <div class="unit-toggle">
@@ -978,6 +1088,8 @@ body.dark .nav-btn.active { background: var(--primary); }
       <div class="driver-bar biz-only">
         <input type="text" id="new-driver-input-rec" placeholder="새 기사 이름 추가">
         <button type="button" class="btn-sm btn-primary" id="btn-add-driver-rec">기사 추가</button>
+        <button type="button" class="btn-mini-del" id="btn-del-driver-rec">기사 삭제</button>
+        <button type="button" class="btn-sm btn-accent" id="btn-bulk-empty-rec">미입력 일괄지정</button>
       </div>
       <div class="sheet-controls" style="margin-bottom:10px;">
         <div style="display:flex; gap:6px; flex-wrap:wrap; flex:1;">
@@ -1000,6 +1112,7 @@ body.dark .nav-btn.active { background: var(--primary); }
       <input type="text" id="new-driver-input-sheet" placeholder="새 기사 이름 추가">
       <button type="button" class="btn-sm btn-primary" id="btn-add-driver-sheet">기사 추가</button>
       <select id="sheet-driver-filter" class="input-box" style="width:130px; height:36px;"></select>
+      <button type="button" class="btn-mini-del" id="btn-del-driver-sheet">기사 삭제</button>
     </div>
 
     <div class="sheet-controls no-print">
@@ -1036,7 +1149,7 @@ body.dark .nav-btn.active { background: var(--primary); }
           </tr>
         </table>
         <table class="ot-table">
-          <thead>
+          <thead id="sheet-thead">
             <tr>
               <th style="width:10%;">일자</th>
               <th style="width:10%;">주간</th>
@@ -1049,7 +1162,7 @@ body.dark .nav-btn.active { background: var(--primary); }
             </tr>
           </thead>
           <tbody id="sheet-tbody"></tbody>
-          <tfoot>
+          <tfoot id="sheet-tfoot">
             <tr style="font-weight:800;">
               <td>합계</td>
               <td id="sum-day">0</td>
@@ -1058,7 +1171,7 @@ body.dark .nav-btn.active { background: var(--primary); }
               <td id="sum-ext">0</td>
               <td id="sum-night">0</td>
               <td id="sum-holiday">0</td>
-              <td id="sum-dayunits" style="font-size:9px;">일대 0 / 반일대 0</td>
+              <td id="sum-note"></td>
             </tr>
           </tfoot>
         </table>
@@ -1105,6 +1218,7 @@ body.dark .nav-btn.active { background: var(--primary); }
       <input type="text" id="new-driver-input-cal" placeholder="새 기사 이름 추가">
       <button type="button" class="btn-sm btn-primary" id="btn-add-driver-cal">기사 추가</button>
       <select id="cal-driver-filter" class="input-box" style="width:130px; height:36px;"></select>
+      <button type="button" class="btn-mini-del" id="btn-del-driver-cal">기사 삭제</button>
     </div>
     <div class="cal-layout">
       <div class="card">
@@ -1571,6 +1685,56 @@ body.dark .nav-btn.active { background: var(--primary); }
     state.drivers = mergeStringArrays(state.drivers, fromRecs);
   }
 
+  function removeDriverName(rawName) {
+    var name = String(rawName || "").trim();
+    if (!name || name === "ALL" || name === "__EMPTY__") {
+      alert("삭제할 기사를 선택하거나 이름을 입력하세요.");
+      return false;
+    }
+    if (!confirm("'" + name + "' 기사와 해당 기사의 모든 기록(저장기록·보관함·수동입력)을 함께 삭제하시겠습니까?\n이 작업은 되돌릴 수 없습니다.")) return false;
+    state.drivers = state.drivers.filter(function (d) { return d !== name; });
+    state.records = state.records.filter(function (r) { return (r.worker || "").trim() !== name; });
+    state.archive = state.archive.filter(function (r) { return (r.worker || "").trim() !== name; });
+    var suffix = "__DRV__" + name;
+    Object.keys(state.sheetOverrides).forEach(function (k) {
+      if (k.slice(-suffix.length) === suffix) delete state.sheetOverrides[k];
+    });
+    if (state.worker === name) state.worker = "";
+    if (selectedRecDriver === name) selectedRecDriver = "ALL";
+    if (selectedSheetDriver === name) selectedSheetDriver = "ALL";
+    if (selectedCalDriver === name) selectedCalDriver = "ALL";
+    if (selectedArchiveDriver === name) selectedArchiveDriver = "ALL";
+    var wInp = document.getElementById("worker-name");
+    if (wInp && wInp.value.trim() === name) wInp.value = "";
+    saveState();
+    renderDriverDatalist();
+    return true;
+  }
+
+  function bulkAssignEmptyDrivers(targetName) {
+    var name = String(targetName || "").trim();
+    if (!name) {
+      alert("일괄 적용할 기사 이름을 선택하거나 입력하세요.");
+      return 0;
+    }
+    var count = 0;
+    state.records.forEach(function (r) {
+      if (!(r.worker || "").trim()) { r.worker = name; count++; }
+    });
+    state.archive.forEach(function (r) {
+      if (!(r.worker || "").trim()) { r.worker = name; count++; }
+    });
+    if (count === 0) {
+      alert("미입력(작업자 빈칸) 기록이 없습니다.");
+      return 0;
+    }
+    if (state.drivers.indexOf(name) === -1) state.drivers.push(name);
+    saveState();
+    renderDriverDatalist();
+    alert("미입력 기록 " + count + "건에 '" + name + "' 기사가 일괄 적용되었습니다.");
+    return count;
+  }
+
   function addDriverName(rawName) {
     var name = String(rawName || "").trim();
     if (!name) return false;
@@ -1775,7 +1939,95 @@ body.dark .nav-btn.active { background: var(--primary); }
         document.getElementById("start-time").value = "";
         document.getElementById("end-time").value = "";
         document.getElementById("company-name").value = "";
-        updateCalcUI();
+    
+    var AUTH_KEY = "worktime_calc_auth_v1";
+    var authOverlay = document.getElementById("auth-overlay");
+    var authIdInp = document.getElementById("auth-id");
+    var authPwInp = document.getElementById("auth-pw");
+    var authAutoChk = document.getElementById("auth-auto");
+    var authErr = document.getElementById("auth-err");
+    var authTitle = document.getElementById("auth-title");
+    var authSub = document.getElementById("auth-sub");
+    var authSubmitBtn = document.getElementById("btn-auth-submit");
+    var authResetBtn = document.getElementById("btn-auth-reset");
+
+    function loadAuth() {
+      try {
+        var raw = localStorage.getItem(AUTH_KEY);
+        if (!raw) return null;
+        var p = JSON.parse(raw);
+        return (p && p.id && p.pw) ? p : null;
+      } catch (e) { return null; }
+    }
+    function saveAuth(obj) {
+      try { localStorage.setItem(AUTH_KEY, JSON.stringify(obj)); } catch (e) {}
+    }
+    function showAuthOverlay() {
+      var saved = loadAuth();
+      authErr.textContent = "";
+      if (!saved) {
+        authTitle.textContent = "지게차 작업 계산기";
+        authSub.textContent = "회원가입 없이 원하는 아이디와 비밀번호를 입력하면 바로 저장되고 잠금 설정됩니다.";
+        authSubmitBtn.textContent = "저장하고 시작";
+        authResetBtn.style.display = "none";
+        authIdInp.value = "";
+        authPwInp.value = "";
+        authAutoChk.checked = true;
+      } else {
+        authTitle.textContent = "잠금 해제";
+        authSub.textContent = "저장된 아이디와 비밀번호를 입력하세요.";
+        authSubmitBtn.textContent = "로그인";
+        authResetBtn.style.display = "inline-block";
+        authIdInp.value = saved.id || "";
+        authPwInp.value = "";
+        authAutoChk.checked = !!saved.auto;
+      }
+      authOverlay.classList.add("open");
+    }
+    function doAuthSubmit() {
+      var idVal = (authIdInp.value || "").trim();
+      var pwVal = (authPwInp.value || "").trim();
+      if (!idVal || !pwVal) {
+        authErr.textContent = "아이디와 비밀번호를 모두 입력해주세요.";
+        return;
+      }
+      var saved = loadAuth();
+      if (!saved) {
+        saveAuth({ id: idVal, pw: pwVal, auto: !!authAutoChk.checked, unlocked: true });
+        authOverlay.classList.remove("open");
+      } else {
+        if (saved.id === idVal && saved.pw === pwVal) {
+          saved.auto = !!authAutoChk.checked;
+          saved.unlocked = true;
+          saveAuth(saved);
+          authOverlay.classList.remove("open");
+        } else {
+          authErr.textContent = "아이디 또는 비밀번호가 일치하지 않습니다.";
+        }
+      }
+    }
+    authSubmitBtn.addEventListener("click", doAuthSubmit);
+    authIdInp.addEventListener("keydown", function (e) { if (e.key === "Enter") authPwInp.focus(); });
+    authPwInp.addEventListener("keydown", function (e) { if (e.key === "Enter") doAuthSubmit(); });
+    authResetBtn.addEventListener("click", function () {
+      if (!confirm("저장된 아이디/비밀번호를 재설정하시겠습니까?\n(작업 기록은 그대로 유지됩니다)")) return;
+      try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+      showAuthOverlay();
+    });
+    var lockBtn = document.getElementById("btn-lock-app");
+    if (lockBtn) {
+      lockBtn.addEventListener("click", function () {
+        var saved = loadAuth();
+        if (saved) { saved.unlocked = false; saveAuth(saved); }
+        showAuthOverlay();
+      });
+    }
+    var curAuth = loadAuth();
+    if (!curAuth || (!curAuth.auto && !curAuth.unlocked)) {
+      showAuthOverlay();
+    }
+
+    updateCalcUI();
       };
     }
   }
@@ -1974,6 +2226,7 @@ body.dark .nav-btn.active { background: var(--primary); }
             '<input type="text" id="new-driver-input-arc" placeholder="새 기사 이름 추가">' +
             '<button type="button" class="btn-sm btn-primary" id="btn-add-driver-arc">추가</button>' +
             '<select id="arc-driver-select" class="input-box" style="width:125px; height:36px;">' + driverFilterOptionsHtml(selectedArchiveDriver) + '</select>' +
+            '<button type="button" class="btn-mini-del" id="btn-del-driver-arc">삭제</button>' +
           '</div>'
         : '';
 
@@ -2051,6 +2304,16 @@ body.dark .nav-btn.active { background: var(--primary); }
     if (arcDrv) arcDrv.onchange = function () {
       selectedArchiveDriver = this.value;
       renderMiniLists();
+    };
+    var delArc = document.getElementById("btn-del-driver-arc");
+    if (delArc) delArc.onclick = function () {
+      var sel = document.getElementById("arc-driver-select");
+      var inp = document.getElementById("new-driver-input-arc");
+      var target = (sel && sel.value && sel.value !== "ALL") ? sel.value : (inp ? inp.value : "");
+      if (removeDriverName(target)) {
+        if (inp) inp.value = "";
+        renderMiniLists(); renderRecords(); renderSheet(); renderCalendar();
+      }
     };
 
     document.querySelectorAll("[data-arc-toggle-day]").forEach(function (btn) {
@@ -2393,7 +2656,7 @@ body.dark .nav-btn.active { background: var(--primary); }
   var lastSheetDayUnits = { fullday: 0, halfday: 0 };
 
   function updateSheetSums() {
-    var sums = { day: 0, early: 0, ot: 0, ext: 0, night: 0, holiday: 0 };
+    var sums = { day: 0, early: 0, ot: 0, ext: 0, night: 0, fullday: 0, halfday: 0, holiday: 0 };
     document.querySelectorAll("#sheet-tbody input[data-scol]").forEach(function (inp) {
       var col = inp.getAttribute("data-scol");
       var val = inp.value.trim();
@@ -2405,14 +2668,18 @@ body.dark .nav-btn.active { background: var(--primary); }
     document.getElementById("sum-ext").textContent = sums.ext;
     document.getElementById("sum-night").textContent = sums.night;
     document.getElementById("sum-holiday").textContent = sums.holiday;
-    document.getElementById("sum-dayunits").textContent = "일대 " + lastSheetDayUnits.fullday + " / 반일대 " + lastSheetDayUnits.halfday;
+    var fdEl = document.getElementById("sum-fullday");
+    var hdEl = document.getElementById("sum-halfday");
+    if (fdEl) fdEl.textContent = sums.fullday;
+    if (hdEl) hdEl.textContent = sums.halfday;
+    lastSheetDayUnits = { fullday: sums.fullday, halfday: sums.halfday };
 
     var activeRates = (state.appMode === "biz") ? state.bizRates : state.driverRates;
     var extraPay = (sums.early * parseMoney(activeRates.early))
                    + (sums.ot * parseMoney(activeRates.ot))
                    + (sums.ext * parseMoney(activeRates.ext))
-                   + (lastSheetDayUnits.fullday * parseMoney(activeRates.fullday))
-                   + (lastSheetDayUnits.halfday * parseMoney(activeRates.halfday));
+                   + (sums.fullday * parseMoney(activeRates.fullday))
+                   + (sums.halfday * parseMoney(activeRates.halfday));
     var nightPay = sums.night * parseMoney(activeRates.night);
     var holidayPay = sums.holiday * parseMoney(activeRates.holiday);
     var basePay = parseMoney(document.getElementById("settle-base").value);
@@ -2454,38 +2721,67 @@ body.dark .nav-btn.active { background: var(--primary); }
     document.getElementById("sheet-heading").textContent = "( " + parseInt(ym.split("-")[1], 10) + " )월 근무내역서" + titleName;
 
     var agg = {};
-    var totFull = 0, totHalf = 0;
+    var hasFull = false, hasHalf = false;
     allRecords().forEach(function (r) {
       if (!r.date || r.date.slice(0, 7) !== ym) return;
       if (!matchDriver(r, state.appMode === "biz" ? selectedSheetDriver : "ALL")) return;
       var dn = parseInt(r.date.slice(8, 10), 10);
-      if (!agg[dn]) agg[dn] = { day: 0, early: 0, ot: 0, ext: 0, night: 0, holiday: 0, note: "" };
+      if (!agg[dn]) agg[dn] = { day: 0, early: 0, ot: 0, ext: 0, night: 0, fullday: 0, halfday: 0, holiday: 0, note: "" };
       var b = r.bands || {};
       if (state.appMode === "biz") agg[dn].day += b.day || 0;
       agg[dn].early += b.early || 0;
       agg[dn].ot += b.ot || 0;
       agg[dn].ext += b.ext || 0;
       agg[dn].night += b.night || 0;
-      totFull += b.fullday || 0;
-      totHalf += b.halfday || 0;
+      agg[dn].fullday += b.fullday || 0;
+      agg[dn].halfday += b.halfday || 0;
+      if ((b.fullday || 0) > 0) hasFull = true;
+      if ((b.halfday || 0) > 0) hasHalf = true;
     });
     for (var dIdx = 1; dIdx <= 31; dIdx++) {
       var ovKey = overrideKey(ym + "-" + String(dIdx).padStart(2, "0"), selectedSheetDriver);
       var ovObj = state.sheetOverrides[ovKey];
       if (ovObj) {
-        if (ovObj.fullday) totFull += Number(ovObj.fullday) || 0;
-        if (ovObj.halfday) totHalf += Number(ovObj.halfday) || 0;
+        if (ovObj.fullday !== undefined && ovObj.fullday !== "" && Number(ovObj.fullday) > 0) hasFull = true;
+        if (ovObj.halfday !== undefined && ovObj.halfday !== "" && Number(ovObj.halfday) > 0) hasHalf = true;
       }
     }
-    lastSheetDayUnits = { fullday: totFull, halfday: totHalf };
 
-    var cols = ["day", "early", "ot", "ext", "night", "holiday", "note"];
+    var cols = ["day", "early", "ot", "ext", "night"];
+    if (hasFull) cols.push("fullday");
+    if (hasHalf) cols.push("halfday");
+    cols.push("holiday", "note");
+
+    var colLabels = {
+      day: "주간", early: "조출", ot: "OT", ext: "연장", night: "철야",
+      fullday: "일대", halfday: "반일대", holiday: "휴일(특근)",
+      note: "비고(결근,수리내역,유류비 등)"
+    };
+    var extraCnt = (hasFull ? 1 : 0) + (hasHalf ? 1 : 0);
+    var noteW = extraCnt === 2 ? 22 : (extraCnt === 1 ? 28 : 34);
+    var colWidths = {
+      day: extraCnt === 2 ? 8 : 9, early: 8, ot: 7, ext: 8, night: 7,
+      fullday: 7, halfday: 8, holiday: extraCnt === 2 ? 10 : 12, note: noteW
+    };
+    var dateW = 100 - cols.reduce(function (a, c) { return a + colWidths[c]; }, 0);
+
+    var theadHtml = '<tr><th style="width:' + dateW + '%;">일자</th>' + cols.map(function (c) {
+      var style = 'width:' + colWidths[c] + '%;' + (c === "note" ? ' white-space:nowrap; font-size:9px;' : '');
+      return '<th style="' + style + '">' + colLabels[c] + '</th>';
+    }).join("") + '</tr>';
+    var tfootHtml = '<tr style="font-weight:800;"><td>합계</td>' + cols.map(function (c) {
+      return '<td id="sum-' + c + '">' + (c === "note" ? "" : "0") + '</td>';
+    }).join("") + '</tr>';
+
+    document.getElementById("sheet-thead").innerHTML = theadHtml;
+    document.getElementById("sheet-tfoot").innerHTML = tfootHtml;
+
     var rows = [];
     for (var d = 1; d <= 31; d++) {
       var dateOnly = ym + "-" + String(d).padStart(2, "0");
       var key = overrideKey(dateOnly, selectedSheetDriver);
       var ov = state.sheetOverrides[key] || {};
-      var base = agg[d] || { day: "", early: "", ot: "", ext: "", night: "", holiday: "", note: "" };
+      var base = agg[d] || { day: "", early: "", ot: "", ext: "", night: "", fullday: "", halfday: "", holiday: "", note: "" };
       var tds = "<td>" + d + "일</td>";
       cols.forEach(function (col) {
         var val = ov[col] !== undefined ? ov[col] : (base[col] === 0 ? "" : base[col]);
@@ -2769,6 +3065,71 @@ body.dark .nav-btn.active { background: var(--primary); }
         if (addDriverName(inp.value)) { selectedCalDriver = inp.value.trim(); inp.value = ""; renderCalendar(); }
       });
     }
+    var delCalcBtn = document.getElementById("btn-del-driver-calc");
+    if (delCalcBtn) {
+      delCalcBtn.addEventListener("click", function () {
+        var sel = document.getElementById("calc-driver-select");
+        var inp = document.getElementById("new-driver-input-calc");
+        var target = (sel && sel.value) ? sel.value : (inp ? inp.value : "");
+        if (removeDriverName(target)) {
+          if (inp) inp.value = "";
+          updateCalcUI(); renderMiniLists(); renderRecords(); renderSheet(); renderCalendar();
+        }
+      });
+    }
+    var delRecBtn = document.getElementById("btn-del-driver-rec");
+    if (delRecBtn) {
+      delRecBtn.addEventListener("click", function () {
+        var sel = document.getElementById("rec-driver-filter");
+        var inp = document.getElementById("new-driver-input-rec");
+        var target = (sel && sel.value && sel.value !== "ALL") ? sel.value : (inp ? inp.value : "");
+        if (removeDriverName(target)) {
+          if (inp) inp.value = "";
+          renderRecords(); renderMiniLists(); renderSheet(); renderCalendar();
+        }
+      });
+    }
+    var bulkEmptyBtn = document.getElementById("btn-bulk-empty-rec");
+    if (bulkEmptyBtn) {
+      bulkEmptyBtn.addEventListener("click", function () {
+        var sel = document.getElementById("rec-driver-filter");
+        var inp = document.getElementById("new-driver-input-rec");
+        var target = (inp && inp.value.trim()) ? inp.value.trim() : ((sel && sel.value && sel.value !== "ALL" && sel.value !== "__EMPTY__") ? sel.value : "");
+        if (!target) {
+          target = prompt("미입력(작업자 빈칸) 기록에 일괄로 넣을 기사 이름을 입력하세요:");
+          if (!target || !target.trim()) return;
+          target = target.trim();
+        }
+        if (bulkAssignEmptyDrivers(target) > 0) {
+          if (inp) inp.value = "";
+          renderRecords(); renderMiniLists(); renderSheet(); renderCalendar();
+        }
+      });
+    }
+    var delSheetBtn = document.getElementById("btn-del-driver-sheet");
+    if (delSheetBtn) {
+      delSheetBtn.addEventListener("click", function () {
+        var sel = document.getElementById("sheet-driver-filter");
+        var inp = document.getElementById("new-driver-input-sheet");
+        var target = (sel && sel.value && sel.value !== "ALL") ? sel.value : (inp ? inp.value : "");
+        if (removeDriverName(target)) {
+          if (inp) inp.value = "";
+          renderSheet(); renderMiniLists(); renderRecords(); renderCalendar();
+        }
+      });
+    }
+    var delCalBtn = document.getElementById("btn-del-driver-cal");
+    if (delCalBtn) {
+      delCalBtn.addEventListener("click", function () {
+        var sel = document.getElementById("cal-driver-filter");
+        var inp = document.getElementById("new-driver-input-cal");
+        var target = (sel && sel.value && sel.value !== "ALL") ? sel.value : (inp ? inp.value : "");
+        if (removeDriverName(target)) {
+          if (inp) inp.value = "";
+          renderCalendar(); renderMiniLists(); renderRecords(); renderSheet();
+        }
+      });
+    }
 
     document.getElementById("btn-toggle-dark").addEventListener("click", function () {
       state.dark = !state.dark; applyDark(); saveState();
@@ -3000,7 +3361,7 @@ body.dark .nav-btn.active { background: var(--primary); }
           " / 연장: " + document.getElementById("sum-ext").textContent +
           " / 철야: " + document.getElementById("sum-night").textContent +
           " / 휴일: " + document.getElementById("sum-holiday").textContent,
-          document.getElementById("sum-dayunits").textContent,
+          "일대 " + lastSheetDayUnits.fullday + " / 반일대 " + lastSheetDayUnits.halfday,
           "기본급: " + (document.getElementById("settle-base").value || "0") + "원",
           "조출·연장·OT 수당: " + (document.getElementById("settle-extra").value || "0") + "원",
           "철야 수당: " + (document.getElementById("settle-night").value || "0") + "원",
