@@ -1040,7 +1040,7 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
   <div class="hdr-top-row">
     <div class="hdr-left">
       <h1 class="app-title" id="hdr-title">지게차 작업 계산기</h1>
-      <span class="hdr-ver-pill" id="hdr-ver-pill">v18</span>
+      <span class="hdr-ver-pill" id="hdr-ver-pill">v19</span>
       <span class="hdr-date-pill" id="hdr-date-pill">2027-01-01</span>
     </div>
     <div class="mode-switch" id="mode-switch" role="group" aria-label="기사용 사업자용 전환">
@@ -3895,6 +3895,10 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
   }
   function pushToGas(force) {
     if (!hasGasConfig()) return;
+    var hasData = (Array.isArray(state.records) && state.records.length > 0) ||
+                  (Array.isArray(state.archive) && state.archive.length > 0) ||
+                  (state.sheetOverrides && Object.keys(state.sheetOverrides).length > 0);
+    if (!force && !hasData) return;
     var nowTs = Date.now();
     var meta = getMeta();
     var nextTs = Math.max(nowTs, Number(meta.updatedAt || 0) + 1);
@@ -3935,7 +3939,8 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    setTimeout(function () { pullFromGas(true); }, 450);
+    var localEmpty = (!state.records || state.records.length === 0) && (!state.archive || state.archive.length === 0);
+    setTimeout(function () { pullFromGas(true, localEmpty); }, 350);
   });
   window.__gasPullNow = pullFromGas;
   document.addEventListener("visibilitychange", function () {
