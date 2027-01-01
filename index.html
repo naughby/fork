@@ -874,6 +874,12 @@ body.dark .nav-btn.active { background: var(--primary); }
       </div>
     </div>
 
+    <div class="driver-bar biz-only" id="calc-driver-bar">
+      <input type="text" id="new-driver-input-calc" placeholder="새 기사 이름 추가">
+      <button type="button" class="btn-sm btn-primary" id="btn-add-driver-calc">기사 추가</button>
+      <select id="calc-driver-select" class="input-box" style="width:130px; height:36px;"></select>
+    </div>
+
     <div class="unit-toggle">
       <button type="button" class="unit-btn active" data-unit="40" id="btn-unit-40">40분</button>
       <button type="button" class="unit-btn" data-unit="60" id="btn-unit-60">60분</button>
@@ -1251,6 +1257,27 @@ body.dark .nav-btn.active { background: var(--primary); }
   <button type="button" class="nav-btn" data-tab="sheet">월별·OT표</button>
   <button type="button" class="nav-btn" data-tab="calendar">달력</button>
 </nav>
+
+<div class="modal-backdrop" id="edit-rec-modal">
+  <div class="modal-box">
+    <h3 style="margin:0 0 6px; font-size:16px;">기록 수정 (업체명 · 작업자)</h3>
+    <div style="font-size:12px; color:var(--muted); margin-bottom:10px;" id="edit-rec-meta"></div>
+    <div class="info-rows">
+      <div class="info-row">
+        <label class="info-label" for="er-company">업체명</label>
+        <input type="text" id="er-company" class="info-input" list="company-list" placeholder="업체명을 입력하세요">
+      </div>
+      <div class="info-row">
+        <label class="info-label" for="er-worker">작업자</label>
+        <input type="text" id="er-worker" class="info-input" list="driver-list" placeholder="작업자를 입력하세요">
+      </div>
+    </div>
+    <div style="display:flex; gap:6px; justify-content:flex-end; margin-top:12px;">
+      <button type="button" class="btn-sm btn-primary" id="btn-er-save">저장</button>
+      <button type="button" class="btn-sm btn-danger" id="btn-er-close">닫기</button>
+    </div>
+  </div>
+</div>
 
 <div class="modal-backdrop" id="backup-modal">
   <div class="modal-box">
@@ -1657,7 +1684,9 @@ body.dark .nav-btn.active { background: var(--primary); }
     var emptyBands = { early: 0, day: 0, ot: 0, ext: 0, night: 0, fullday: 0, halfday: 0 };
 
     if (unit === "fullday" || unit === "halfday") {
-      var lbl = (sMin !== null && eMin !== null) ? (formatMin(sMin) + "~" + formatMin(eMin)) : unitLabel(unit);
+      var lbl = (sMin !== null || eMin !== null)
+        ? ((sMin !== null ? formatMin(sMin) : "--:--") + "~" + (eMin !== null ? formatMin(eMin) : "--:--"))
+        : unitLabel(unit);
       var b = Object.assign({}, emptyBands);
       b[unit] = 1;
       var totalMin = (sMin !== null && eMin !== null) ? ((eMin <= sMin ? eMin + 1440 : eMin) - sMin) : 0;
@@ -1700,9 +1729,9 @@ body.dark .nav-btn.active { background: var(--primary); }
     var wrap = document.getElementById("mini-panel-slots");
     var company = (document.getElementById("company-name").value || "").trim();
     var worker = (document.getElementById("worker-name").value || "").trim();
-    var sVal = (document.getElementById("start-time").value || "").trim();
-    var eVal = (document.getElementById("end-time").value || "").trim();
-    var rangeText = (sVal || eVal) ? ((sVal || "--:--") + "~" + (eVal || "--:--")) : "";
+    var sPrev = (document.getElementById("start-preview").textContent || "").trim();
+    var ePrev = (document.getElementById("end-preview").textContent || "").trim();
+    var rangeText = (sPrev !== "--:--" || ePrev !== "--:--") ? (sPrev + "~" + ePrev) : "시간 미입력";
 
     if (!res.valid || !res.slots.length) {
       wrap.innerHTML = '<div style="text-align:center; padding:14px; color:var(--muted); font-size:13px;">시작과 종료 시간을 입력하면 타임씩 끊어서 보여줍니다.</div>';
@@ -1712,17 +1741,29 @@ body.dark .nav-btn.active { background: var(--primary); }
     var metaParts = [];
     if (company) metaParts.push("업체: " + company);
     if (worker) metaParts.push("작업자: " + worker);
-    if (rangeText) metaParts.push("구간: " + rangeText);
+    metaParts.push("시간: " + rangeText);
 
-    var metaHtml = metaParts.length
-      ? '<div class="slot-item" style="font-weight:800;"><span>' + metaParts.join(" · ") + '</span><span>' + unitLabel(state.unit) + '</span></div>'
-      : "";
+    var metaHtml =
+      '<div class="slot-item" style="font-weight:800; gap:6px;">' +
+        '<span>' + metaParts.join(" · ") + '</span>' +
+        '<button type="button" class="btn-mini-del" id="btn-slot-clear">삭제</button>' +
+      '</div>';
 
     var listHtml = res.slots.map(function (s, idx) {
       return '<div class="slot-item"><span>' + (idx + 1) + '건 · ' + s.label + '</span><span>' + bandKor(s.band) + '</span></div>';
     }).join("");
 
     wrap.innerHTML = metaHtml + listHtml;
+
+    var clrBtn = document.getElementById("btn-slot-clear");
+    if (clrBtn) {
+      clrBtn.onclick = function () {
+        document.getElementById("start-time").value = "";
+        document.getElementById("end-time").value = "";
+        document.getElementById("company-name").value = "";
+        updateCalcUI();
+      };
+    }
   }
 
   function updateCalcUI() {
@@ -1756,10 +1797,12 @@ body.dark .nav-btn.active { background: var(--primary); }
     document.getElementById("btn-unit-fullday").classList.toggle("active", state.unit === "fullday");
     document.getElementById("btn-unit-halfday").classList.toggle("active", state.unit === "halfday");
     var note = document.getElementById("priority-note-text");
-    if (state.unit === "fullday" || state.unit === "halfday") {
-      note.textContent = uLbl + " 기준: 시간 입력 없이도 바로 1건으로 저장할 수 있습니다.";
-    } else {
-      note.innerHTML = '1분만 써도 <span id="note-unit">' + uLbl + '</span> 1타임 인정 · 우선순위: 철야(22~05) &gt; OT(11~13) &gt; 연장(17~22) &gt; 조출(05~07) &gt; 주간';
+    if (note) {
+      if (state.unit === "fullday" || state.unit === "halfday") {
+        note.innerHTML = uLbl + ' 기준: 시간 입력 없이도 바로 1건으로 저장할 수 있습니다.<span id="note-unit" style="display:none;">' + uLbl + '</span>';
+      } else {
+        note.innerHTML = '1분만 써도 <span id="note-unit">' + uLbl + '</span> 1타임 인정 · 우선순위: 철야(22~05) &gt; OT(11~13) &gt; 연장(17~22) &gt; 조출(05~07) &gt; 주간';
+      }
     }
   }
 
@@ -1837,7 +1880,10 @@ body.dark .nav-btn.active { background: var(--primary); }
         ? '<div class="rec-expand-panel">' +
             (bandTags ? '<div class="rec-expand-title">' + bandTags + '</div>' : '') +
             (slotCards || '<div style="font-size:12px; color:var(--muted); margin-bottom:6px;">상세 내역이 없습니다.</div>') +
-            '<button type="button" class="btn-item-sms" data-sms-rec="' + scope + '" data-idx="' + idx + '">이 건 문자로 공유</button>' +
+            '<div style="display:grid; grid-template-columns:1fr 1.6fr; gap:6px; margin-top:4px;">' +
+              '<button type="button" class="btn-sm btn-outline" data-edit-rec="' + scope + '" data-idx="' + idx + '" style="height:38px;">업체·작업자 수정</button>' +
+              '<button type="button" class="btn-item-sms" style="margin-top:0;" data-sms-rec="' + scope + '" data-idx="' + idx + '">이 건 문자로 공유</button>' +
+            '</div>' +
           '</div>'
         : '';
 
@@ -2027,6 +2073,19 @@ body.dark .nav-btn.active { background: var(--primary); }
         renderMiniLists();
       };
     });
+    document.querySelectorAll("[data-edit-rec]").forEach(function (btn) {
+      btn.onclick = function () {
+        var scope = this.getAttribute("data-edit-rec");
+        var idx = parseInt(this.getAttribute("data-idx"), 10);
+        var list = scope === "records"
+          ? state.records
+          : state.archive.filter(function (r) {
+              return (r.date || "").slice(0, 7) === selectedArchiveMonth && matchDriver(r, state.appMode === "biz" ? selectedArchiveDriver : "ALL");
+            });
+        var r = list[idx];
+        if (r && window._openEditRecModal) window._openEditRecModal(r);
+      };
+    });
     document.querySelectorAll("[data-sms-rec]").forEach(function (btn) {
       btn.onclick = function () {
         var scope = this.getAttribute("data-sms-rec");
@@ -2129,6 +2188,18 @@ body.dark .nav-btn.active { background: var(--primary); }
 
   function renderDriverDatalist() {
     document.getElementById("driver-list").innerHTML = state.drivers.map(function (d) { return '<option value="' + d + '">'; }).join("");
+    renderCalcDriverSelect();
+  }
+
+  function renderCalcDriverSelect() {
+    var sel = document.getElementById("calc-driver-select");
+    if (!sel) return;
+    var cur = (document.getElementById("worker-name") ? document.getElementById("worker-name").value : state.worker) || "";
+    var html = '<option value="">기사 선택</option>';
+    state.drivers.forEach(function (d) {
+      html += '<option value="' + d.replace(/"/g, "&quot;") + '"' + (d === cur ? ' selected' : '') + '>' + d + '</option>';
+    });
+    sel.innerHTML = html;
   }
 
   function renderRecords() {
@@ -2252,8 +2323,9 @@ body.dark .nav-btn.active { background: var(--primary); }
                 '<div class="record-head">' +
                   '<input type="checkbox" class="rec-check" data-rid="' + (r.id || "") + '" style="width:18px; height:18px;">' +
                   '<button type="button" class="record-main" data-toggle="' + uid + '">' +
-                    (r.company || "업체미입력") + (r.worker ? " · " + r.worker : "") + " · " + unitLabel(r.unit || state.unit) + " " + r.totalTimes +
+                    (r.company || "업체미입력") + (r.worker ? " · " + r.worker : " · 작업자미입력") + " · " + unitLabel(r.unit || state.unit) + " " + r.totalTimes +
                   "</button>" +
+                  '<button type="button" class="btn-sm btn-outline" data-edit-rid="' + (r.id || "") + '" style="padding:4px 8px; font-size:11px;">수정</button>' +
                 "</div>" +
                 '<div class="record-details" id="rec-det-' + uid + '">' + (slotLines || "상세 내역 없음") + "</div>" +
               "</div>";
@@ -2604,6 +2676,60 @@ body.dark .nav-btn.active { background: var(--primary); }
       state.appMode = "biz"; applyAppMode(); saveState(); renderMiniLists(); renderRecords(); renderCalendar(); renderSheet();
     });
 
+    var calcAddBtn = document.getElementById("btn-add-driver-calc");
+    if (calcAddBtn) {
+      calcAddBtn.addEventListener("click", function () {
+        var inp = document.getElementById("new-driver-input-calc");
+        var name = (inp.value || "").trim();
+        if (addDriverName(name)) {
+          document.getElementById("worker-name").value = name;
+          state.worker = name;
+          inp.value = "";
+          saveState();
+          renderCalcDriverSelect();
+          updateCalcUI();
+        }
+      });
+    }
+    var calcDrvSel = document.getElementById("calc-driver-select");
+    if (calcDrvSel) {
+      calcDrvSel.addEventListener("change", function () {
+        var name = this.value;
+        document.getElementById("worker-name").value = name;
+        state.worker = name;
+        saveState();
+        updateCalcUI();
+      });
+    }
+
+    var editRecModal = document.getElementById("edit-rec-modal");
+    var editingRecRef = null;
+    window._openEditRecModal = function (rec) {
+      editingRecRef = rec;
+      document.getElementById("edit-rec-meta").textContent = (rec.date || "") + " · " + unitLabel(rec.unit || state.unit) + " " + (rec.totalTimes || 0);
+      document.getElementById("er-company").value = rec.company || "";
+      document.getElementById("er-worker").value = rec.worker || "";
+      editRecModal.classList.add("open");
+    };
+    document.getElementById("btn-er-close").addEventListener("click", function () {
+      editRecModal.classList.remove("open"); editingRecRef = null;
+    });
+    document.getElementById("btn-er-save").addEventListener("click", function () {
+      if (!editingRecRef) return;
+      var newComp = document.getElementById("er-company").value.trim();
+      var newWork = document.getElementById("er-worker").value.trim();
+      editingRecRef.company = newComp;
+      editingRecRef.worker = newWork;
+      if (newComp && state.companies.indexOf(newComp) === -1) { state.companies.unshift(newComp); renderCompanyDatalist(); }
+      if (newWork) addDriverName(newWork);
+      saveState();
+      editRecModal.classList.remove("open");
+      editingRecRef = null;
+      renderMiniLists();
+      renderRecords();
+      renderSheet();
+    });
+
     document.getElementById("btn-add-driver-rec").addEventListener("click", function () {
       var inp = document.getElementById("new-driver-input-rec");
       if (addDriverName(inp.value)) { selectedRecDriver = inp.value.trim(); inp.value = ""; renderRecords(); }
@@ -2723,10 +2849,13 @@ body.dark .nav-btn.active { background: var(--primary); }
     });
 
     document.querySelectorAll(".unit-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
         var val = this.getAttribute("data-unit");
         state.unit = (val === "40" || val === "60") ? parseInt(val, 10) : val;
-        applyUnitUI(); saveState(); updateCalcUI();
+        try { applyUnitUI(); } catch (err) { console.error(err); }
+        try { saveState(); } catch (err) { console.error(err); }
+        try { updateCalcUI(); } catch (err) { console.error(err); }
       });
     });
 
@@ -2787,6 +2916,13 @@ body.dark .nav-btn.active { background: var(--primary); }
         var dStr = dayBtn.getAttribute("data-toggle-day");
         expandedRecDays[dStr] = !expandedRecDays[dStr];
         renderRecords(); return;
+      }
+      var editBtn = e.target.closest("[data-edit-rid]");
+      if (editBtn) {
+        var rid = editBtn.getAttribute("data-edit-rid");
+        var found = allRecords().find(function (item) { return String(item.id) === String(rid); });
+        if (found && window._openEditRecModal) window._openEditRecModal(found);
+        return;
       }
       var idx = e.target.getAttribute("data-toggle");
       if (idx !== null) {
