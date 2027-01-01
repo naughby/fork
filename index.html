@@ -87,7 +87,6 @@ button:active {
   transform: scale(0.98);
 }
 
-/* 상단 네이비 헤더 */
 .app-header {
   position: sticky;
   top: 0;
@@ -167,17 +166,9 @@ button:active {
   color: #172b4d;
 }
 
-body.mode-driver .biz-only {
-  display: none !important;
-}
-
-body.mode-biz .driver-only {
-  display: none !important;
-}
-
-body.mode-driver .cal-summary-grid {
-  grid-template-columns: repeat(4, 1fr) !important;
-}
+body.mode-driver .biz-only { display: none !important; }
+body.mode-biz .driver-only { display: none !important; }
+body.mode-driver .cal-summary-grid { grid-template-columns: repeat(4, 1fr) !important; }
 
 .container {
   max-width: 680px;
@@ -185,13 +176,8 @@ body.mode-driver .cal-summary-grid {
   padding: 12px 12px calc(86px + var(--safe-bottom));
 }
 
-.tab-panel {
-  display: none;
-}
-
-.tab-panel.active {
-  display: block;
-}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
 
 .card {
   background: var(--card);
@@ -221,9 +207,7 @@ body.mode-driver .cal-summary-grid {
   text-align: left;
 }
 
-.collapse-head.open {
-  margin-bottom: 10px;
-}
+.collapse-head.open { margin-bottom: 10px; }
 
 .collapse-toggle-meta {
   display: inline-flex;
@@ -240,33 +224,13 @@ body.mode-driver .cal-summary-grid {
   transition: transform 0.15s ease;
 }
 
-.collapse-body {
-  display: none;
-}
+.collapse-body { display: none; }
+.collapse-body.open { display: block; }
 
-.collapse-body.open {
-  display: block;
-}
+.section-title { font-size: 14px; font-weight: 800; color: var(--text); }
+.section-hint { font-size: 12px; color: var(--muted); font-weight: 600; }
+.status-badge { font-size: 12px; font-weight: 800; color: var(--green); }
 
-.section-title {
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--text);
-}
-
-.section-hint {
-  font-size: 12px;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.status-badge {
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--green);
-}
-
-/* 스톱워치 다크 패널 */
 .sw-panel {
   background: #0f172a;
   color: #ffffff;
@@ -283,91 +247,37 @@ body.mode-driver .cal-summary-grid {
   line-height: 1.1;
 }
 
-.sw-sub {
-  margin-top: 6px;
-  font-size: 12px;
-  color: #94a3b8;
-}
-
-.sw-btns {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.sw-btn {
-  height: 44px;
-  font-size: 14px;
-  color: #fff;
-  border-radius: 11px;
-}
-
+.sw-sub { margin-top: 6px; font-size: 12px; color: #94a3b8; }
+.sw-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.sw-btn { height: 44px; font-size: 14px; color: #fff; border-radius: 11px; }
 .sw-start { background: var(--primary); }
 .sw-apply { background: var(--green); }
 .sw-reset { background: var(--slate-btn); }
 
-/* 40분 / 60분 기준 토글 */
-.unit-toggle {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
+.unit-toggle { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
 .unit-btn {
-  height: 48px;
-  font-size: 15px;
+  height: 44px;
+  font-size: 13px;
   background: var(--card);
   color: var(--navy);
   border: 2px solid var(--navy);
-  border-radius: 14px;
+  border-radius: 12px;
+  padding: 0 4px;
 }
 
-body.dark .unit-btn {
-  color: var(--text);
-  border-color: var(--border);
-}
+body.dark .unit-btn { color: var(--text); border-color: var(--border); }
+.unit-btn.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+body.dark .unit-btn.active { background: var(--primary); border-color: var(--primary); }
 
-.unit-btn.active {
-  background: var(--navy);
-  color: #ffffff;
-  border-color: var(--navy);
-}
-
-body.dark .unit-btn.active {
-  background: var(--primary);
-  border-color: var(--primary);
-}
-
-/* 시작/종료 시간 카드 */
-.time-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
+.time-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
 .time-box {
   background: var(--card-sub);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 10px;
 }
-
-.time-box-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.time-box-label {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--text);
-}
-
+.time-box-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.time-box-label { font-size: 13px; font-weight: 800; color: var(--text); }
 .time-preview {
   font-size: 12px;
   font-weight: 800;
@@ -378,13 +288,7 @@ body.dark .unit-btn.active {
   font-variant-numeric: tabular-nums;
 }
 
-.ampm-bar {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  margin-bottom: 8px;
-}
-
+.ampm-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 8px; }
 .ampm-btn {
   height: 32px;
   font-size: 12px;
@@ -393,12 +297,7 @@ body.dark .unit-btn.active {
   border: 1px solid var(--border);
   border-radius: 8px;
 }
-
-.ampm-btn.active {
-  background: var(--amber);
-  color: #ffffff;
-  border-color: var(--amber);
-}
+.ampm-btn.active { background: var(--amber); color: #ffffff; border-color: var(--amber); }
 
 .time-input {
   width: 100%;
@@ -413,19 +312,9 @@ body.dark .unit-btn.active {
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
+.time-input:focus { outline: none; border-color: var(--primary); }
 
-.time-input:focus {
-  outline: none;
-  border-color: var(--primary);
-}
-
-/* 업체명 / 작업자 / 날짜 행 */
-.info-rows {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
+.info-rows { display: grid; gap: 8px; margin-bottom: 10px; }
 .info-row {
   display: grid;
   grid-template-columns: 74px 1fr;
@@ -436,13 +325,7 @@ body.dark .unit-btn.active {
   border-radius: 12px;
   padding: 4px 12px;
 }
-
-.info-label {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--muted);
-}
-
+.info-label { font-size: 13px; font-weight: 800; color: var(--muted); }
 .info-input {
   width: 100%;
   height: 38px;
@@ -454,43 +337,17 @@ body.dark .unit-btn.active {
   outline: none;
 }
 
-.priority-note {
-  font-size: 11px;
-  color: var(--muted);
-  text-align: center;
-  margin-bottom: 12px;
-}
+.priority-note { font-size: 11px; color: var(--muted); text-align: center; margin-bottom: 12px; }
 
-/* 파스텔 6칸 요약 그리드 */
-.summary-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
+.summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
 .sum-tile {
-  border-radius: 14px;
-  padding: 11px 6px;
+  border-radius: 12px;
+  padding: 9px 4px;
   text-align: center;
   border: 1px solid rgba(15, 23, 42, 0.06);
 }
-
-.sum-tile .s-name {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  color: #334155;
-  margin-bottom: 3px;
-}
-
-.sum-tile .s-val {
-  display: block;
-  font-size: 22px;
-  font-weight: 900;
-  color: #0f172a;
-  font-variant-numeric: tabular-nums;
-}
+.sum-tile .s-name { display: block; font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 2px; }
+.sum-tile .s-val { display: block; font-size: 19px; font-weight: 900; color: #0f172a; font-variant-numeric: tabular-nums; }
 
 .tile-total { background: #dbeafe; }
 .tile-day   { background: #e2e8f0; }
@@ -498,6 +355,8 @@ body.dark .unit-btn.active {
 .tile-ext   { background: #ffedd5; }
 .tile-night { background: #ede9fe; }
 .tile-early { background: #dcfce7; }
+.tile-fullday { background: #fef3c7; }
+.tile-halfday { background: #e0f2fe; }
 
 body.dark .sum-tile { border-color: rgba(255, 255, 255, 0.08); }
 body.dark .sum-tile .s-name { color: #e2e8f0; }
@@ -508,22 +367,11 @@ body.dark .tile-ot    { background: #881337; }
 body.dark .tile-ext   { background: #7c2d12; }
 body.dark .tile-night { background: #4c1d95; }
 body.dark .tile-early { background: #14532d; }
+body.dark .tile-fullday { background: #78350f; }
+body.dark .tile-halfday { background: #0c4a6e; }
 
-/* 저장 / 비우기 버튼 */
-.save-row {
-  display: grid;
-  grid-template-columns: 1.8fr 1fr;
-  gap: 8px;
-}
-
-.btn-save-today {
-  height: 50px;
-  font-size: 15px;
-  background: var(--green);
-  color: #fff;
-  border-radius: 13px;
-}
-
+.save-row { display: grid; grid-template-columns: 1.8fr 1fr; gap: 8px; }
+.btn-save-today { height: 50px; font-size: 15px; background: var(--green); color: #fff; border-radius: 13px; }
 .btn-clear {
   height: 50px;
   font-size: 15px;
@@ -533,14 +381,12 @@ body.dark .tile-early { background: #14532d; }
   border-radius: 13px;
 }
 
-/* 하단 상세/기록/보관함 카드 */
 .mini-tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   border-bottom: 1px solid var(--border);
   margin-bottom: 10px;
 }
-
 .mini-tab-btn {
   padding: 10px 4px;
   font-size: 13px;
@@ -549,23 +395,10 @@ body.dark .tile-early { background: #14532d; }
   border-radius: 0;
   border-bottom: 2.5px solid transparent;
 }
+.mini-tab-btn.active { color: var(--navy); border-bottom-color: var(--navy); }
+body.dark .mini-tab-btn.active { color: #fff; border-bottom-color: var(--primary); }
 
-.mini-tab-btn.active {
-  color: var(--navy);
-  border-bottom-color: var(--navy);
-}
-
-body.dark .mini-tab-btn.active {
-  color: #fff;
-  border-bottom-color: var(--primary);
-}
-
-.slot-list {
-  display: grid;
-  gap: 6px;
-  font-size: 13px;
-}
-
+.slot-list { display: grid; gap: 6px; font-size: 13px; }
 .slot-item {
   display: flex;
   justify-content: space-between;
@@ -577,38 +410,10 @@ body.dark .mini-tab-btn.active {
   font-weight: 600;
 }
 
-.rec-note-banner {
-  font-size: 11px;
-  color: var(--muted);
-  text-align: center;
-  margin-bottom: 10px;
-  font-weight: 600;
-}
-
-.rec-share-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.btn-kakao-share {
-  height: 40px;
-  font-size: 12px;
-  font-weight: 800;
-  background: #facc15;
-  color: #0f172a;
-  border-radius: 10px;
-}
-
-.btn-sms-share {
-  height: 40px;
-  font-size: 12px;
-  font-weight: 800;
-  background: #172b4d;
-  color: #ffffff;
-  border-radius: 10px;
-}
+.rec-note-banner { font-size: 11px; color: var(--muted); text-align: center; margin-bottom: 10px; font-weight: 600; }
+.rec-share-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.btn-kakao-share { height: 40px; font-size: 12px; font-weight: 800; background: #facc15; color: #0f172a; border-radius: 10px; }
+.btn-sms-share { height: 40px; font-size: 12px; font-weight: 800; background: #172b4d; color: #ffffff; border-radius: 10px; }
 
 .rec-bulk-bar {
   display: flex;
@@ -623,20 +428,8 @@ body.dark .mini-tab-btn.active {
   font-size: 12px;
   font-weight: 700;
 }
-
-.rec-bulk-actions {
-  display: flex;
-  gap: 6px;
-}
-
-.btn-mini-del {
-  padding: 5px 9px;
-  font-size: 11px;
-  font-weight: 800;
-  border-radius: 8px;
-  background: #fee2e2;
-  color: #dc2626;
-}
+.rec-bulk-actions { display: flex; gap: 6px; }
+.btn-mini-del { padding: 5px 9px; font-size: 11px; font-weight: 800; border-radius: 8px; background: #fee2e2; color: #dc2626; }
 
 .rec-table-head {
   display: grid;
@@ -669,28 +462,9 @@ body.dark .mini-tab-btn.active {
   text-align: center;
 }
 
-.rec-row-btn {
-  background: transparent;
-  color: var(--text);
-  padding: 2px;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.rec-expand-panel {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px dashed var(--border);
-}
-
-.rec-expand-title {
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--text);
-  margin-bottom: 6px;
-}
-
+.rec-row-btn { background: transparent; color: var(--text); padding: 2px; font-size: 12px; font-weight: 700; line-height: 1.35; }
+.rec-expand-panel { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+.rec-expand-title { font-size: 12px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
 .rec-slot-card {
   display: flex;
   justify-content: space-between;
@@ -727,6 +501,46 @@ body.dark .mini-tab-btn.active {
   gap: 8px;
 }
 
+.driver-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  background: var(--card-sub);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.driver-bar input {
+  flex: 1;
+  min-width: 110px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.deduct-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .arc-summary-box {
   background: #eff6ff;
   border: 1px solid #bfdbfe;
@@ -739,22 +553,7 @@ body.dark .mini-tab-btn.active {
   line-height: 1.5;
 }
 
-body.dark .arc-summary-box {
-  background: #172554;
-  border-color: #1d4ed8;
-  color: #dbeafe;
-}
-
-.arc-day-pill {
-  display: inline-block;
-  background: #172b4d;
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 800;
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 8px;
-}
+body.dark .arc-summary-box { background: #172554; border-color: #1d4ed8; color: #dbeafe; }
 
 .record-item {
   border: 1px solid var(--border);
@@ -763,107 +562,38 @@ body.dark .arc-summary-box {
   margin-bottom: 8px;
   background: var(--card-sub);
 }
+.record-head { display: flex; align-items: center; gap: 8px; }
+.record-main { flex: 1; text-align: left; background: transparent; color: var(--text); padding: 2px 0; font-weight: 700; font-size: 13px; }
+.record-details { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--muted); }
+.record-details.open { display: block; }
 
-.record-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.record-main {
-  flex: 1;
-  text-align: left;
-  background: transparent;
-  color: var(--text);
-  padding: 2px 0;
-  font-weight: 700;
-  font-size: 13px;
-}
-
-.record-details {
-  display: none;
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px dashed var(--border);
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.record-details.open {
-  display: block;
-}
-
-/* 달력 + 수당 단가표 나란히 배치 (모바일/태블릿은 세로, 넓은 화면은 2단) */
-.cal-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  align-items: start;
-}
+.cal-layout { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start; }
 @media (min-width: 760px) {
-  .cal-layout {
-    grid-template-columns: 1.35fr 0.85fr;
-  }
-  .cal-side-card {
-    position: sticky;
-    top: 66px;
-  }
+  .cal-layout { grid-template-columns: 1.35fr 0.85fr; }
+  .cal-side-card { position: sticky; top: 66px; }
 }
 
-/* 사업자용 단가표 */
-.rate-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-.rate-table th, .rate-table td {
-  border: 1px solid var(--border);
-  padding: 8px 8px;
-  text-align: center;
-}
-.rate-table th {
-  background: var(--card-sub);
-  font-weight: 800;
-  color: var(--muted);
-  font-size: 12px;
-}
+.rate-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rate-table th, .rate-table td { border: 1px solid var(--border); padding: 7px 6px; text-align: center; }
+.rate-table th { background: var(--card-sub); font-weight: 800; color: var(--muted); font-size: 12px; }
 .rate-input {
   width: 100%;
-  height: 36px;
+  height: 34px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--card);
   color: var(--text);
   text-align: right;
-  padding: 0 8px;
+  padding: 0 6px;
   font-size: 13px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
-.rate-input:focus {
-  outline: none;
-  border-color: var(--primary);
-}
-.rate-sub {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-.rate-amt {
-  font-size: 13px;
-  font-weight: 900;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-}
+.rate-input:focus { outline: none; border-color: var(--primary); }
+.rate-sub { font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rate-amt { font-size: 13px; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; }
 
-/* 2~4번 탭 공용 */
-.btn-sm {
-  padding: 8px 11px;
-  font-size: 13px;
-  border-radius: 9px;
-}
-
+.btn-sm { padding: 8px 11px; font-size: 12.5px; border-radius: 9px; }
 .btn-primary { background: var(--primary); color: #fff; }
 .btn-accent  { background: var(--green); color: #fff; }
 .btn-danger  { background: var(--danger); color: #fff; }
@@ -871,24 +601,17 @@ body.dark .arc-summary-box {
 
 .input-box {
   width: 100%;
-  height: 42px;
-  padding: 0 12px;
+  height: 40px;
+  padding: 0 10px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--card-sub);
   color: var(--text);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
 }
 
-.sheet-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-  flex-wrap: wrap;
-}
+.sheet-controls { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
 
 .sheet-wrap {
   overflow-x: auto;
@@ -900,38 +623,13 @@ body.dark .arc-summary-box {
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
 }
 
-.sheet-title {
-  text-align: center;
-  font-size: 18px;
-  font-weight: 900;
-  margin: 0 0 12px;
-  color: #000000;
-  letter-spacing: 0.5px;
-}
-
-.sheet-meta-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 6px;
-  font-size: 10.5px;
-  color: #000000;
-}
-
-.sheet-meta-table td {
-  padding: 2px 2px;
-  vertical-align: bottom;
-}
-
-.sheet-meta-label {
-  font-weight: 800;
-  white-space: nowrap;
-  padding-right: 4px;
-}
-
+.sheet-title { text-align: center; font-size: 18px; font-weight: 900; margin: 0 0 12px; color: #000000; letter-spacing: 0.5px; }
+.sheet-meta-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 10.5px; color: #000000; }
+.sheet-meta-table td { padding: 2px 2px; vertical-align: bottom; }
+.sheet-meta-label { font-weight: 800; white-space: nowrap; padding-right: 4px; }
 .sheet-meta-line {
   width: 100%;
   border: none;
-  border-bottom: none;
   padding: 1px 2px;
   font-size: 10.5px;
   font-weight: 600;
@@ -940,37 +638,10 @@ body.dark .arc-summary-box {
   outline: none;
 }
 
-table.ot-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 10px;
-  color: #000000;
-  table-layout: fixed;
-  border: 1.8px solid #000000;
-}
-
-table.ot-table th,
-table.ot-table td {
-  border: 1px solid #000000;
-  padding: 1px 1px;
-  text-align: center;
-  line-height: 1.15;
-  height: 17px;
-}
-
-table.ot-table th {
-  background: #ffffff;
-  font-weight: 800;
-  padding: 3px 1px;
-  border-bottom: 1.5px solid #000000;
-}
-
-table.ot-table tfoot tr {
-  border-top: 1.6px solid #000000;
-  border-bottom: 1.6px solid #000000;
-  font-weight: 800;
-}
-
+table.ot-table { width: 100%; border-collapse: collapse; font-size: 10px; color: #000000; table-layout: fixed; border: 1.8px solid #000000; }
+table.ot-table th, table.ot-table td { border: 1px solid #000000; padding: 1px 1px; text-align: center; line-height: 1.15; height: 17px; }
+table.ot-table th { background: #ffffff; font-weight: 800; padding: 3px 1px; border-bottom: 1.5px solid #000000; }
+table.ot-table tfoot tr { border-top: 1.6px solid #000000; border-bottom: 1.6px solid #000000; font-weight: 800; }
 table.ot-table td input {
   width: 100%;
   border: none;
@@ -982,145 +653,29 @@ table.ot-table td input {
   color: #000000;
   outline: none;
 }
+table.ot-table td.note-cell input { text-align: left; padding-left: 3px; }
 
-table.ot-table td.note-cell input {
-  text-align: left;
-  padding-left: 3px;
-}
+.sheet-bottom-wrap { display: grid; grid-template-columns: 1.48fr 0.72fr; gap: 12px; margin-top: 6px; align-items: start; }
+.settle-grid { width: 100%; border-collapse: collapse; font-size: 10px; color: #000000; }
+.settle-grid th, .settle-grid td { border: none; padding: 3px 2px; vertical-align: bottom; }
+.settle-grid th { text-align: left; font-weight: 800; white-space: nowrap; }
+.settle-grid td { border-bottom: 1px solid #000000; }
+.settle-grid td.no-line { border-bottom: none; }
+.settle-grid input { width: 100%; border: none; text-align: right; font-size: 10px; font-weight: 800; color: #000000; background: transparent; outline: none; }
 
-.sheet-bottom-wrap {
-  display: grid;
-  grid-template-columns: 1.48fr 0.72fr;
-  gap: 12px;
-  margin-top: 6px;
-  align-items: start;
-}
+.final-box { border: 2px solid #000000; text-align: center; padding: 0; margin-top: 8px; }
+.final-box-title { font-size: 10px; font-weight: 800; border-bottom: 1.2px solid #000000; padding: 3px 4px; margin: 0; }
+.final-box input { width: 100%; border: none; text-align: center; font-size: 13px; font-weight: 900; color: #000000; background: transparent; padding: 10px 4px; outline: none; }
+.sheet-fit-inner { transform-origin: top center; }
 
-.settle-grid {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 10px;
-  color: #000000;
-}
+.cal-summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+.cal-sum-box { background: var(--card-sub); border: 1px solid var(--border); border-radius: 10px; padding: 8px 4px; text-align: center; }
+.cal-sum-label { display: inline-flex; align-items: center; justify-content: center; gap: 3px; font-size: 10.5px; font-weight: 800; color: var(--muted); margin-bottom: 3px; }
+.cal-sum-val { font-size: 15px; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; }
+.cal-sum-sub { margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--muted); text-align: right; }
 
-.settle-grid th,
-.settle-grid td {
-  border: none;
-  padding: 3px 2px;
-  vertical-align: bottom;
-}
-
-.settle-grid th {
-  text-align: left;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.settle-grid td {
-  border-bottom: 1px solid #000000;
-}
-
-.settle-grid td.no-line {
-  border-bottom: none;
-}
-
-.settle-grid input {
-  width: 100%;
-  border: none;
-  text-align: right;
-  font-size: 10px;
-  font-weight: 800;
-  color: #000000;
-  background: transparent;
-  outline: none;
-}
-
-.final-box {
-  border: 2px solid #000000;
-  text-align: center;
-  padding: 0;
-  margin-top: 8px;
-}
-
-.final-box-title {
-  font-size: 10px;
-  font-weight: 800;
-  border-bottom: 1.2px solid #000000;
-  padding: 3px 4px;
-  margin: 0;
-}
-
-.final-box input {
-  width: 100%;
-  border: none;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 900;
-  color: #000000;
-  background: transparent;
-  padding: 10px 4px;
-  outline: none;
-}
-
-.sheet-fit-inner {
-  transform-origin: top center;
-}
-
-.cal-summary-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.cal-sum-box {
-  background: var(--card-sub);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 10px 6px;
-  text-align: center;
-}
-
-.cal-sum-label {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--muted);
-  margin-bottom: 4px;
-}
-
-.cal-sum-val {
-  font-size: 18px;
-  font-weight: 900;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-}
-
-.cal-sum-sub {
-  margin-top: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--muted);
-  text-align: right;
-}
-
-.cal-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-}
-
-.cal-head {
-  text-align: center;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--muted);
-  padding: 4px 0;
-}
-
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-head { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); padding: 4px 0; }
 .cal-day {
   min-height: 58px;
   background: var(--card-sub);
@@ -1134,43 +689,11 @@ table.ot-table td.note-cell input {
   color: var(--text);
   font-size: 12px;
 }
-
-.cal-day.selected {
-  outline: 2.5px solid var(--danger);
-  background: rgba(220, 38, 38, 0.08);
-}
-
-.cal-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 10px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.cal-legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--text);
-}
-
-.cal-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 3px;
-  display: inline-block;
-}
-
-.cal-badges {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  width: 100%;
-  margin-top: 3px;
-}
-
+.cal-day.selected { outline: 2.5px solid var(--danger); background: rgba(220, 38, 38, 0.08); }
+.cal-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 11px; font-weight: 700; }
+.cal-legend-item { display: inline-flex; align-items: center; gap: 4px; color: var(--text); }
+.cal-dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+.cal-badges { display: flex; flex-direction: column; gap: 2px; width: 100%; margin-top: 3px; }
 .cal-badge {
   display: block;
   width: 100%;
@@ -1191,13 +714,10 @@ table.ot-table td.note-cell input {
 .cb-ext   { background: #ea580c; }
 .cb-early { background: #16a34a; }
 .cb-night { background: #7c3aed; }
+.cb-fullday { background: #d97706; }
+.cb-halfday { background: #0284c7; }
 
-.footer-credit {
-  text-align: center;
-  font-size: 12px;
-  color: var(--muted);
-  margin: 14px 0 4px;
-}
+.footer-credit { text-align: center; font-size: 12px; color: var(--muted); margin: 14px 0 4px; }
 
 .bottom-nav {
   position: fixed;
@@ -1213,24 +733,9 @@ table.ot-table td.note-cell input {
   gap: 4px;
 }
 
-.nav-btn {
-  height: 48px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
-  border-radius: 10px;
-  padding: 0 2px;
-}
-
-.nav-btn.active {
-  background: var(--navy);
-  color: #fff;
-}
-
-body.dark .nav-btn.active {
-  background: var(--primary);
-}
+.nav-btn { height: 48px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; border-radius: 10px; padding: 0 2px; }
+.nav-btn.active { background: var(--navy); color: #fff; }
+body.dark .nav-btn.active { background: var(--primary); }
 
 .modal-backdrop {
   display: none;
@@ -1242,10 +747,7 @@ body.dark .nav-btn.active {
   align-items: center;
   justify-content: center;
 }
-
-.modal-backdrop.open {
-  display: flex;
-}
+.modal-backdrop.open { display: flex; }
 
 .modal-box {
   width: 100%;
@@ -1256,7 +758,6 @@ body.dark .nav-btn.active {
   border: 1px solid var(--border);
   padding: 16px;
 }
-
 .modal-box textarea {
   width: 100%;
   height: 130px;
@@ -1269,32 +770,22 @@ body.dark .nav-btn.active {
   margin: 8px 0;
 }
 
-.cal-edit-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin: 12px 0;
-}
-
-.cal-edit-item {
+.deduct-opt {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  background: var(--card-sub);
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 8px 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--card-sub);
+  cursor: pointer;
 }
 
-.cal-edit-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--text);
-}
-
+.cal-edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.cal-edit-item { display: flex; flex-direction: column; gap: 4px; background: var(--card-sub); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+.cal-edit-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; color: var(--text); }
 .cal-edit-input {
   width: 100%;
   height: 36px;
@@ -1307,10 +798,7 @@ body.dark .nav-btn.active {
   font-weight: 800;
   outline: none;
 }
-
-.cal-edit-input:focus {
-  border-color: var(--primary);
-}
+.cal-edit-input:focus { border-color: var(--primary); }
 
 .capture-modal {
   display: none;
@@ -1323,10 +811,7 @@ body.dark .nav-btn.active {
   justify-content: center;
   padding: calc(10px + var(--safe-top)) 8px calc(10px + var(--safe-bottom));
 }
-
-.capture-modal.open {
-  display: flex;
-}
+.capture-modal.open { display: flex; }
 
 .capture-close-btn {
   position: fixed;
@@ -1341,27 +826,11 @@ body.dark .nav-btn.active {
   border-radius: 999px;
 }
 
-.capture-stage {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.capture-clone {
-  background: #ffffff;
-  color: #000000;
-  border: none;
-  padding: 16px 12px;
-  transform-origin: center center;
-}
+.capture-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.capture-clone { background: #ffffff; color: #000000; border: none; padding: 16px 12px; transform-origin: center center; }
 
 @media print {
-  .app-header, .bottom-nav, .no-print, .footer-credit {
-    display: none !important;
-  }
+  .app-header, .bottom-nav, .no-print, .footer-credit { display: none !important; }
   body { background: #fff !important; }
   .container { max-width: 100%; padding: 0; }
   .tab-panel { display: none !important; }
@@ -1375,7 +844,7 @@ body.dark .nav-btn.active {
 <header class="app-header">
   <div class="hdr-left">
     <h1 class="app-title" id="hdr-title">지게차 작업 계산기</h1>
-    <span class="hdr-date-pill" id="hdr-date-pill">2026-12-31</span>
+    <span class="hdr-date-pill" id="hdr-date-pill">2027-01-01</span>
   </div>
   <div class="header-actions">
     <div class="mode-switch" id="mode-switch" role="group" aria-label="기사용 사업자용 전환">
@@ -1388,7 +857,6 @@ body.dark .nav-btn.active {
 </header>
 
 <main class="container">
-  <!-- 1. 계산기 탭 -->
   <section id="tab-calc" class="tab-panel active">
     <div class="card">
       <div class="section-head">
@@ -1407,8 +875,10 @@ body.dark .nav-btn.active {
     </div>
 
     <div class="unit-toggle">
-      <button type="button" class="unit-btn active" data-unit="40" id="btn-unit-40">40분 기준 계산기</button>
-      <button type="button" class="unit-btn" data-unit="60" id="btn-unit-60">60분 기준 계산기</button>
+      <button type="button" class="unit-btn active" data-unit="40" id="btn-unit-40">40분</button>
+      <button type="button" class="unit-btn" data-unit="60" id="btn-unit-60">60분</button>
+      <button type="button" class="unit-btn" data-unit="fullday" id="btn-unit-fullday">일대</button>
+      <button type="button" class="unit-btn" data-unit="halfday" id="btn-unit-halfday">반일대</button>
     </div>
 
     <div class="card">
@@ -1453,7 +923,8 @@ body.dark .nav-btn.active {
         </div>
         <div class="info-row">
           <label class="info-label" for="worker-name">작업자</label>
-          <input type="text" id="worker-name" class="info-input" placeholder="작업자를 입력하세요">
+          <input type="text" id="worker-name" class="info-input" list="driver-list" placeholder="작업자를 입력하세요 (자동 집계)">
+          <datalist id="driver-list"></datalist>
         </div>
         <div class="info-row">
           <label class="info-label" for="work-date">날짜</label>
@@ -1461,17 +932,19 @@ body.dark .nav-btn.active {
         </div>
       </div>
 
-      <div class="priority-note">
+      <div class="priority-note" id="priority-note-text">
         1분만 써도 <span id="note-unit">40분</span> 1타임 인정 · 우선순위: 철야(22~05) &gt; OT(11~13) &gt; 연장(17~22) &gt; 조출(05~07) &gt; 주간
       </div>
 
       <div class="summary-grid">
         <div class="sum-tile tile-total"><span class="s-name">총 타임</span><span class="s-val" id="val-total">0</span></div>
         <div class="sum-tile tile-day"><span class="s-name">주간</span><span class="s-val" id="val-day">0</span></div>
-        <div class="sum-tile tile-ot"><span class="s-name">OT (11~13)</span><span class="s-val" id="val-ot">0</span></div>
-        <div class="sum-tile tile-ext"><span class="s-name">연장 (17~22)</span><span class="s-val" id="val-ext">0</span></div>
-        <div class="sum-tile tile-night"><span class="s-name">철야 (22~05)</span><span class="s-val" id="val-night">0</span></div>
-        <div class="sum-tile tile-early"><span class="s-name">조출 (05~07)</span><span class="s-val" id="val-early">0</span></div>
+        <div class="sum-tile tile-ot"><span class="s-name">OT</span><span class="s-val" id="val-ot">0</span></div>
+        <div class="sum-tile tile-ext"><span class="s-name">연장</span><span class="s-val" id="val-ext">0</span></div>
+        <div class="sum-tile tile-night"><span class="s-name">철야</span><span class="s-val" id="val-night">0</span></div>
+        <div class="sum-tile tile-early"><span class="s-name">조출</span><span class="s-val" id="val-early">0</span></div>
+        <div class="sum-tile tile-fullday"><span class="s-name">일대</span><span class="s-val" id="val-fullday">0</span></div>
+        <div class="sum-tile tile-halfday"><span class="s-name">반일대</span><span class="s-val" id="val-halfday">0</span></div>
       </div>
 
       <div class="save-row">
@@ -1494,11 +967,17 @@ body.dark .nav-btn.active {
     </div>
   </section>
 
-  <!-- 2. 저장기록 탭 -->
   <section id="tab-records" class="tab-panel">
     <div class="card">
+      <div class="driver-bar biz-only">
+        <input type="text" id="new-driver-input-rec" placeholder="새 기사 이름 추가">
+        <button type="button" class="btn-sm btn-primary" id="btn-add-driver-rec">기사 추가</button>
+      </div>
       <div class="sheet-controls" style="margin-bottom:10px;">
-        <select id="rec-month-filter" class="input-box" style="width:165px; height:40px;"></select>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; flex:1;">
+          <select id="rec-month-filter" class="input-box" style="width:140px;"></select>
+          <select id="rec-driver-filter" class="input-box biz-only" style="width:130px;"></select>
+        </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" class="btn-sm btn-accent" id="btn-share-selected">선택 공유</button>
           <button type="button" class="btn-sm btn-outline" id="btn-delete-selected">선택 삭제</button>
@@ -1510,19 +989,31 @@ body.dark .nav-btn.active {
     </div>
   </section>
 
-  <!-- 3. 월별·OT표 탭 -->
   <section id="tab-sheet" class="tab-panel">
+    <div class="driver-bar biz-only no-print">
+      <input type="text" id="new-driver-input-sheet" placeholder="새 기사 이름 추가">
+      <button type="button" class="btn-sm btn-primary" id="btn-add-driver-sheet">기사 추가</button>
+      <select id="sheet-driver-filter" class="input-box" style="width:130px; height:36px;"></select>
+    </div>
+
     <div class="sheet-controls no-print">
-      <input type="month" id="sheet-month" class="input-box" style="width:165px; height:40px;">
+      <input type="month" id="sheet-month" class="input-box" style="width:165px;">
       <div style="display:flex; gap:6px;">
         <button type="button" class="btn-sm btn-outline" id="btn-sheet-refresh">자동집계</button>
         <button type="button" class="btn-sm btn-primary" id="btn-sheet-capture">캡처</button>
       </div>
     </div>
 
+    <div class="deduct-bar no-print">
+      <span id="deduct-status-text">공제: 미적용</span>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn-sm btn-outline" id="btn-open-deduct">공제 선택 (3.3% / 4대보험)</button>
+      </div>
+    </div>
+
     <div class="sheet-wrap" id="sheet-wrap">
       <div class="sheet-fit-inner" id="sheet-fit-inner">
-        <h2 class="sheet-title" id="sheet-heading">( 12 )월 근무내역서</h2>
+        <h2 class="sheet-title" id="sheet-heading">( 1 )월 근무내역서</h2>
         <table class="sheet-meta-table">
           <tr>
             <td class="sheet-meta-label" style="width:16%;">차량번호 :</td>
@@ -1560,7 +1051,7 @@ body.dark .nav-btn.active {
               <td id="sum-ext">0</td>
               <td id="sum-night">0</td>
               <td id="sum-holiday">0</td>
-              <td></td>
+              <td id="sum-dayunits" style="font-size:9px;">일대 0 / 반일대 0</td>
             </tr>
           </tfoot>
         </table>
@@ -1588,7 +1079,8 @@ body.dark .nav-btn.active {
             <tr>
               <th>기타수당 :</th>
               <td><input type="text" id="settle-etc"></td>
-              <td colspan="2" class="no-line"></td>
+              <th style="padding-left:8px;" id="settle-deduct-label">공제금액 :</th>
+              <td><input type="text" id="settle-deduct" readonly></td>
             </tr>
           </table>
 
@@ -1601,12 +1093,11 @@ body.dark .nav-btn.active {
     </div>
   </section>
 
-  <!-- 4. 달력 탭 -->
   <section id="tab-calendar" class="tab-panel">
     <div class="cal-layout">
       <div class="card">
         <div class="sheet-controls">
-          <input type="month" id="cal-month" class="input-box" style="width:165px; height:40px;">
+          <input type="month" id="cal-month" class="input-box" style="width:165px;">
           <div style="display:flex; gap:6px; align-items:center;">
             <button type="button" class="btn-sm btn-outline" id="btn-cal-select-mode">선택항목 비우기</button>
             <span id="cal-hint" style="font-size:12px; color:var(--muted);">날짜를 눌러 수동 입력</span>
@@ -1625,14 +1116,16 @@ body.dark .nav-btn.active {
           <span class="cal-legend-item"><i class="cal-dot" style="background:#e11d48;"></i>OT</span>
           <span class="cal-legend-item"><i class="cal-dot" style="background:#ea580c;"></i>연장</span>
           <span class="cal-legend-item"><i class="cal-dot" style="background:#7c3aed;"></i>철야</span>
+          <span class="cal-legend-item"><i class="cal-dot" style="background:#d97706;"></i>일대</span>
+          <span class="cal-legend-item"><i class="cal-dot" style="background:#0284c7;"></i>반일대</span>
         </div>
         <div class="cal-grid" id="cal-grid"></div>
-        <div class="cal-summary-grid" id="cal-summary-grid" style="grid-template-columns: repeat(5, 1fr); gap:5px;">
-          <div class="cal-sum-box biz-only" style="padding:10px 2px;">
+        <div class="cal-summary-grid" id="cal-summary-grid" style="grid-template-columns: repeat(4, 1fr);">
+          <div class="cal-sum-box biz-only">
             <div class="cal-sum-label"><i class="cal-dot" style="background:#475569;"></i>주간</div>
-            <div class="cal-sum-val" id="cal-sum-day" style="font-size:15px;">0개</div>
+            <div class="cal-sum-val" id="cal-sum-day">0개</div>
           </div>
-          <div class="cal-sum-box" style="padding:10px 2px;">
+          <div class="cal-sum-box">
             <div class="cal-sum-label"><i class="cal-dot" style="background:#16a34a;"></i>조출</div>
             <div class="cal-sum-val" id="cal-sum-early">0개</div>
           </div>
@@ -1647,6 +1140,14 @@ body.dark .nav-btn.active {
           <div class="cal-sum-box">
             <div class="cal-sum-label"><i class="cal-dot" style="background:#7c3aed;"></i>철야</div>
             <div class="cal-sum-val" id="cal-sum-night">0개</div>
+          </div>
+          <div class="cal-sum-box">
+            <div class="cal-sum-label"><i class="cal-dot" style="background:#d97706;"></i>일대</div>
+            <div class="cal-sum-val" id="cal-sum-fullday">0개</div>
+          </div>
+          <div class="cal-sum-box">
+            <div class="cal-sum-label"><i class="cal-dot" style="background:#0284c7;"></i>반일대</div>
+            <div class="cal-sum-val" id="cal-sum-halfday">0개</div>
           </div>
         </div>
         <div class="cal-sum-sub" id="cal-sum-pay">수당 합계: 0원</div>
@@ -1666,42 +1167,19 @@ body.dark .nav-btn.active {
               <thead>
                 <tr>
                   <th style="width:20%;">구분</th>
-                  <th style="width:16%;">타임</th>
+                  <th style="width:16%;">개수</th>
                   <th style="width:32%;">단가(원)</th>
                   <th style="width:32%;">금액(원)</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><strong>OT</strong></td>
-                  <td class="rate-sub" id="dr-cnt-ot">0</td>
-                  <td><input type="text" inputmode="numeric" class="rate-input" id="drate-ot" placeholder="30,000"></td>
-                  <td class="rate-amt" id="dr-amt-ot">0</td>
-                </tr>
-                <tr>
-                  <td><strong>연장</strong></td>
-                  <td class="rate-sub" id="dr-cnt-ext">0</td>
-                  <td><input type="text" inputmode="numeric" class="rate-input" id="drate-ext" placeholder="30,000"></td>
-                  <td class="rate-amt" id="dr-amt-ext">0</td>
-                </tr>
-                <tr>
-                  <td><strong>조출</strong></td>
-                  <td class="rate-sub" id="dr-cnt-early">0</td>
-                  <td><input type="text" inputmode="numeric" class="rate-input" id="drate-early" placeholder="30,000"></td>
-                  <td class="rate-amt" id="dr-amt-early">0</td>
-                </tr>
-                <tr>
-                  <td><strong>철야</strong></td>
-                  <td class="rate-sub" id="dr-cnt-night">0</td>
-                  <td><input type="text" inputmode="numeric" class="rate-input" id="drate-night" placeholder="50,000"></td>
-                  <td class="rate-amt" id="dr-amt-night">0</td>
-                </tr>
-                <tr>
-                  <td><strong>휴일</strong></td>
-                  <td class="rate-sub" id="dr-cnt-holiday">0</td>
-                  <td><input type="text" inputmode="numeric" class="rate-input" id="drate-holiday" placeholder="200,000"></td>
-                  <td class="rate-amt" id="dr-amt-holiday">0</td>
-                </tr>
+                <tr><td><strong>OT</strong></td><td class="rate-sub" id="dr-cnt-ot">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="drate-ot" placeholder="30,000"></td><td class="rate-amt" id="dr-amt-ot">0</td></tr>
+                <tr><td><strong>연장</strong></td><td class="rate-sub" id="dr-cnt-ext">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="drate-ext" placeholder="30,000"></td><td class="rate-amt" id="dr-amt-ext">0</td></tr>
+                <tr><td><strong>조출</strong></td><td class="rate-sub" id="dr-cnt-early">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="drate-early" placeholder="30,000"></td><td class="rate-amt" id="dr-amt-early">0</td></tr>
+                <tr><td><strong>철야</strong></td><td class="rate-sub" id="dr-cnt-night">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="drate-night" placeholder="50,000"></td><td class="rate-amt" id="dr-amt-night">0</td></tr>
+                <tr><td><strong>일대</strong></td><td class="rate-sub" id="dr-cnt-fullday">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="drate-fullday" placeholder="0"></td><td class="rate-amt" id="dr-amt-fullday">0</td></tr>
+                <tr><td><strong>반일대</strong></td><td class="rate-sub" id="dr-cnt-halfday">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="drate-halfday" placeholder="0"></td><td class="rate-amt" id="dr-amt-halfday">0</td></tr>
+                <tr><td><strong>휴일</strong></td><td class="rate-sub" id="dr-cnt-holiday">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="drate-holiday" placeholder="200,000"></td><td class="rate-amt" id="dr-amt-holiday">0</td></tr>
               </tbody>
               <tfoot>
                 <tr>
@@ -1731,49 +1209,21 @@ body.dark .nav-btn.active {
             <table class="rate-table">
               <thead>
                 <tr>
-                  <th style="width:18%;">구분</th>
-                  <th style="width:16%;">타임</th>
-                  <th style="width:34%;">단가(원)</th>
+                  <th style="width:20%;">구분</th>
+                  <th style="width:16%;">개수</th>
+                  <th style="width:32%;">단가(원)</th>
                   <th style="width:32%;">금액(원)</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td><strong>주간</strong></td>
-                  <td class="rate-sub" id="cbrt-cnt-day">0</td>
-                  <td><input type="text" inputmode="numeric" class="rate-input" id="cbrate-day" placeholder="0"></td>
-                  <td class="rate-amt" id="cbrt-amt-day">0</td>
-                </tr>
-                <tr>
-                  <td><strong>OT</strong></td>
-                  <td class="rate-sub" id="cbrt-cnt-ot">0</td>
-                  <td><input type="text" inputmode="numeric" class="rate-input" id="cbrate-ot" placeholder="30,000"></td>
-                  <td class="rate-amt" id="cbrt-amt-ot">0</td>
-                </tr>
-                <tr>
-                  <td><strong>연장</strong></td>
-                  <td class="rate-sub" id="cbrt-cnt-ext">0</td>
-                  <td><input type="text" inputmode="numeric" class="rate-input" id="cbrate-ext" placeholder="30,000"></td>
-                  <td class="rate-amt" id="cbrt-amt-ext">0</td>
-                </tr>
-                <tr>
-                  <td><strong>조출</strong></td>
-                  <td class="rate-sub" id="cbrt-cnt-early">0</td>
-                  <td><input type="text" inputmode="numeric" class="rate-input" id="cbrate-early" placeholder="30,000"></td>
-                  <td class="rate-amt" id="cbrt-amt-early">0</td>
-                </tr>
-                <tr>
-                  <td><strong>철야</strong></td>
-                  <td class="rate-sub" id="cbrt-cnt-night">0</td>
-                  <td><input type="text" inputmode="numeric" class="rate-input" id="cbrate-night" placeholder="50,000"></td>
-                  <td class="rate-amt" id="cbrt-amt-night">0</td>
-                </tr>
-                <tr>
-                  <td><strong>휴일</strong></td>
-                  <td class="rate-sub" id="cbrt-cnt-holiday">0</td>
-                  <td><input type="text" inputmode="numeric" class="rate-input" id="cbrate-holiday" placeholder="200,000"></td>
-                  <td class="rate-amt" id="cbrt-amt-holiday">0</td>
-                </tr>
+                <tr><td><strong>주간</strong></td><td class="rate-sub" id="cbrt-cnt-day">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="cbrate-day" placeholder="0"></td><td class="rate-amt" id="cbrt-amt-day">0</td></tr>
+                <tr><td><strong>OT</strong></td><td class="rate-sub" id="cbrt-cnt-ot">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="cbrate-ot" placeholder="30,000"></td><td class="rate-amt" id="cbrt-amt-ot">0</td></tr>
+                <tr><td><strong>연장</strong></td><td class="rate-sub" id="cbrt-cnt-ext">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="cbrate-ext" placeholder="30,000"></td><td class="rate-amt" id="cbrt-amt-ext">0</td></tr>
+                <tr><td><strong>조출</strong></td><td class="rate-sub" id="cbrt-cnt-early">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="cbrate-early" placeholder="30,000"></td><td class="rate-amt" id="cbrt-amt-early">0</td></tr>
+                <tr><td><strong>철야</strong></td><td class="rate-sub" id="cbrt-cnt-night">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="cbrate-night" placeholder="50,000"></td><td class="rate-amt" id="cbrt-amt-night">0</td></tr>
+                <tr><td><strong>일대</strong></td><td class="rate-sub" id="cbrt-cnt-fullday">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="cbrate-fullday" placeholder="0"></td><td class="rate-amt" id="cbrt-amt-fullday">0</td></tr>
+                <tr><td><strong>반일대</strong></td><td class="rate-sub" id="cbrt-cnt-halfday">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="cbrate-halfday" placeholder="0"></td><td class="rate-amt" id="cbrt-amt-halfday">0</td></tr>
+                <tr><td><strong>휴일</strong></td><td class="rate-sub" id="cbrt-cnt-holiday">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="cbrate-holiday" placeholder="200,000"></td><td class="rate-amt" id="cbrt-amt-holiday">0</td></tr>
               </tbody>
               <tfoot>
                 <tr>
@@ -1789,135 +1239,6 @@ body.dark .nav-btn.active {
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- 5. 사업자용 탭 -->
-  <section id="tab-biz" class="tab-panel">
-    <div class="card">
-      <div class="section-head">
-        <span class="section-title">사업자용 정산 (주간 포함)</span>
-        <span class="section-hint">주간 타임도 달력·월별표에 자동 반영</span>
-      </div>
-      <div class="sheet-controls" style="margin-bottom:10px;">
-        <input type="month" id="biz-month" class="input-box" style="width:165px; height:40px;">
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="btn-sm btn-outline" id="btn-biz-go-cal">달력 보기</button>
-          <button type="button" class="btn-sm btn-primary" id="btn-biz-go-sheet">월별표 보기</button>
-        </div>
-      </div>
-
-      <div class="cal-summary-grid" style="grid-template-columns: repeat(5, 1fr); gap:5px; margin-top:4px;">
-        <div class="cal-sum-box" style="padding:8px 2px;">
-          <div class="cal-sum-label"><i class="cal-dot" style="background:#475569;"></i>주간</div>
-          <div class="cal-sum-val" id="biz-sum-day" style="font-size:15px;">0</div>
-        </div>
-        <div class="cal-sum-box" style="padding:8px 2px;">
-          <div class="cal-sum-label"><i class="cal-dot" style="background:#16a34a;"></i>조출</div>
-          <div class="cal-sum-val" id="biz-sum-early" style="font-size:15px;">0</div>
-        </div>
-        <div class="cal-sum-box" style="padding:8px 2px;">
-          <div class="cal-sum-label"><i class="cal-dot" style="background:#e11d48;"></i>OT</div>
-          <div class="cal-sum-val" id="biz-sum-ot" style="font-size:15px;">0</div>
-        </div>
-        <div class="cal-sum-box" style="padding:8px 2px;">
-          <div class="cal-sum-label"><i class="cal-dot" style="background:#ea580c;"></i>연장</div>
-          <div class="cal-sum-val" id="biz-sum-ext" style="font-size:15px;">0</div>
-        </div>
-        <div class="cal-sum-box" style="padding:8px 2px;">
-          <div class="cal-sum-label"><i class="cal-dot" style="background:#7c3aed;"></i>철야</div>
-          <div class="cal-sum-val" id="biz-sum-night" style="font-size:15px;">0</div>
-        </div>
-      </div>
-
-      <div class="arc-summary-box" id="biz-total-box" style="margin-top:10px; margin-bottom:10px;">
-        총 타임: 0타임 · 저장기록 + 수동입력(주간 포함) 합산
-      </div>
-
-      <div class="rec-share-row" style="margin-bottom:0;">
-        <button type="button" class="btn-kakao-share" id="btn-biz-share-month">월별 사업자 요약 공유</button>
-        <button type="button" class="btn-sms-share" id="btn-biz-sync-sheet">월별표로 이동</button>
-      </div>
-    </div>
-
-    <div class="card" id="biz-rate-card">
-      <button type="button" class="collapse-head" id="toggle-biz-rate" aria-expanded="false" aria-controls="body-biz-rate">
-        <span class="section-title">사업자용 단가표 (직접 입력 · 자동계산)</span>
-        <span class="collapse-toggle-meta">
-          <span id="biz-rate-total-hint">합계 0원</span>
-          <span class="collapse-arrow" id="arrow-biz-rate">▼</span>
-        </span>
-      </button>
-      <div class="collapse-body" id="body-biz-rate">
-        <div style="overflow-x:auto;">
-          <table class="rate-table">
-            <thead>
-              <tr>
-                <th style="width:18%;">구분</th>
-                <th style="width:16%;">타임</th>
-                <th style="width:34%;">단가(원)</th>
-                <th style="width:32%;">금액(원)</th>
-              </tr>
-            </thead>
-            <tbody id="biz-rate-tbody">
-              <tr>
-                <td><strong>주간</strong></td>
-                <td class="rate-sub" id="rt-cnt-day">0</td>
-                <td><input type="text" inputmode="numeric" class="rate-input" id="rate-day" placeholder="0"></td>
-                <td class="rate-amt" id="rt-amt-day">0</td>
-              </tr>
-              <tr>
-                <td><strong>OT</strong></td>
-                <td class="rate-sub" id="rt-cnt-ot">0</td>
-                <td><input type="text" inputmode="numeric" class="rate-input" id="rate-ot" placeholder="30,000"></td>
-                <td class="rate-amt" id="rt-amt-ot">0</td>
-              </tr>
-              <tr>
-                <td><strong>연장</strong></td>
-                <td class="rate-sub" id="rt-cnt-ext">0</td>
-                <td><input type="text" inputmode="numeric" class="rate-input" id="rate-ext" placeholder="30,000"></td>
-                <td class="rate-amt" id="rt-amt-ext">0</td>
-              </tr>
-              <tr>
-                <td><strong>조출</strong></td>
-                <td class="rate-sub" id="rt-cnt-early">0</td>
-                <td><input type="text" inputmode="numeric" class="rate-input" id="rate-early" placeholder="30,000"></td>
-                <td class="rate-amt" id="rt-amt-early">0</td>
-              </tr>
-              <tr>
-                <td><strong>철야</strong></td>
-                <td class="rate-sub" id="rt-cnt-night">0</td>
-                <td><input type="text" inputmode="numeric" class="rate-input" id="rate-night" placeholder="50,000"></td>
-                <td class="rate-amt" id="rt-amt-night">0</td>
-              </tr>
-              <tr>
-                <td><strong>휴일</strong></td>
-                <td class="rate-sub" id="rt-cnt-holiday">0</td>
-                <td><input type="text" inputmode="numeric" class="rate-input" id="rate-holiday" placeholder="200,000"></td>
-                <td class="rate-amt" id="rt-amt-holiday">0</td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <td colspan="3" style="text-align:right; font-weight:900;">사업자용 단가 합계</td>
-                <td class="rate-amt" id="rt-amt-total" style="color:var(--primary);">0</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-        <div style="display:flex; gap:6px; justify-content:flex-end; margin-top:10px;">
-          <button type="button" class="btn-sm btn-outline" id="btn-biz-rate-reset">기본값 복원</button>
-          <button type="button" class="btn-sm btn-primary" id="btn-biz-apply-sheet">월별표 정산에 반영</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="section-head">
-        <span class="section-title">일자별 주간·수당 내역</span>
-        <span class="section-hint">날짜를 누르면 바로 수정</span>
-      </div>
-      <div id="biz-daily-list"></div>
     </div>
   </section>
 
@@ -1943,10 +1264,52 @@ body.dark .nav-btn.active {
   </div>
 </div>
 
+<div class="modal-backdrop" id="deduct-modal">
+  <div class="modal-box">
+    <h3 style="margin:0 0 6px; font-size:16px;">공제 방식 선택 (자동 계산)</h3>
+    <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">선택한 공제액이 최종 청구금액에서 자동 차감됩니다.</div>
+
+    <label class="deduct-opt">
+      <span><input type="radio" name="deduct-mode" value="none"> 미적용 (0원)</span>
+      <span style="font-size:12px; color:var(--muted);">세전 그대로</span>
+    </label>
+    <label class="deduct-opt">
+      <span><input type="radio" name="deduct-mode" value="3.3"> 3.3% 공제 (프리랜서)</span>
+      <span style="font-size:12px; color:var(--primary); font-weight:800;">자동 × 3.3%</span>
+    </label>
+    <label class="deduct-opt">
+      <span><input type="radio" name="deduct-mode" value="4ins"> 4대보험 공제</span>
+      <span style="font-size:12px; color:var(--primary); font-weight:800;">요율 자동 / 수정</span>
+    </label>
+
+    <div id="deduct-4ins-box" style="display:none; background:var(--card-sub); border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:10px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div>
+          <label style="font-size:11px; color:var(--muted); font-weight:800;">4대보험 요율(%)</label>
+          <input type="number" step="0.1" id="deduct-ins-rate" class="cal-edit-input" value="9.4">
+        </div>
+        <div>
+          <label style="font-size:11px; color:var(--muted); font-weight:800;">직접 입력(원, 선택)</label>
+          <input type="text" inputmode="numeric" id="deduct-ins-manual" class="cal-edit-input" placeholder="비우면 자동">
+        </div>
+      </div>
+    </div>
+
+    <div class="arc-summary-box" id="deduct-preview-box" style="margin-bottom:10px;">
+      세전 합계: 0원 / 공제금액: 0원 / 실수령(최종): 0원
+    </div>
+
+    <div style="display:flex; gap:6px; justify-content:flex-end;">
+      <button type="button" class="btn-sm btn-primary" id="btn-deduct-apply">적용</button>
+      <button type="button" class="btn-sm btn-danger" id="btn-deduct-close">닫기</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="cal-edit-modal">
   <div class="modal-box">
-    <h3 style="margin:0 0 4px; font-size:16px;" id="cal-edit-title">2026-12-31 수동 입력</h3>
-    <div style="font-size:12px; color:var(--muted);">주간 · 조출 · OT · 연장 · 철야 시간(타임)을 입력하세요. 저장기록이 있으면 자동 반영됩니다.</div>
+    <h3 style="margin:0 0 4px; font-size:16px;" id="cal-edit-title">2027-01-01 수동 입력</h3>
+    <div style="font-size:12px; color:var(--muted);">주간 · 조출 · OT · 연장 · 철야 · 일대 · 반일대를 입력하세요.</div>
     <div class="cal-edit-grid">
       <div class="cal-edit-item biz-only" style="grid-column: 1 / -1;">
         <label class="cal-edit-label" for="ce-day"><i class="cal-dot" style="background:#475569;"></i>주간</label>
@@ -1968,6 +1331,14 @@ body.dark .nav-btn.active {
         <label class="cal-edit-label" for="ce-night"><i class="cal-dot" style="background:#7c3aed;"></i>철야</label>
         <input type="number" step="1" min="0" inputmode="numeric" id="ce-night" class="cal-edit-input" placeholder="0">
       </div>
+      <div class="cal-edit-item">
+        <label class="cal-edit-label" for="ce-fullday"><i class="cal-dot" style="background:#d97706;"></i>일대</label>
+        <input type="number" step="1" min="0" inputmode="numeric" id="ce-fullday" class="cal-edit-input" placeholder="0">
+      </div>
+      <div class="cal-edit-item">
+        <label class="cal-edit-label" for="ce-halfday"><i class="cal-dot" style="background:#0284c7;"></i>반일대</label>
+        <input type="number" step="1" min="0" inputmode="numeric" id="ce-halfday" class="cal-edit-input" placeholder="0">
+      </div>
     </div>
     <div style="display:flex; gap:6px; justify-content:flex-end;">
       <button type="button" class="btn-sm btn-outline" id="btn-ce-clear">비우기</button>
@@ -1987,6 +1358,21 @@ body.dark .nav-btn.active {
   "use strict";
 
   var STORE_KEY = "worktime_calc_state_v19";
+  var SAFETY_KEY = "worktime_calc_state_safety_v1";
+  var LEGACY_KEYS = [
+    "worktime_calc_state_v18",
+    "worktime_calc_state_v17",
+    "worktime_calc_state_v16",
+    "worktime_calc_state_v15",
+    "worktime_calc_state_v14",
+    "worktime_calc_state_v13",
+    "worktime_calc_state_v12",
+    "worktime_calc_state"
+  ];
+
+  var DEFAULT_BIZ_RATES = { day: 0, ot: 30000, ext: 30000, early: 30000, night: 50000, fullday: 0, halfday: 0, holiday: 200000 };
+  var DEFAULT_DRIVER_RATES = { ot: 30000, ext: 30000, early: 30000, night: 50000, fullday: 0, halfday: 0, holiday: 200000 };
+
   var state = {
     unit: 40,
     startAmpm: "auto",
@@ -1996,12 +1382,14 @@ body.dark .nav-btn.active {
     worker: "",
     records: [],
     archive: [],
+    drivers: [],
+    companies: [],
     lastBackupDate: "",
     sheetOverrides: {},
-    sheetMeta: { worker: "", phone: "", base: "", extra: "", night: "", other: "", total: "" },
-    bizRates: { day: 0, ot: 30000, ext: 30000, early: 30000, night: 50000, holiday: 200000 },
-    driverRates: { ot: 30000, ext: 30000, early: 30000, night: 50000, holiday: 200000 },
-    companies: []
+    sheetMeta: { worker: "", phone: "", car: "", site: "", base: "", meal: "", room: "", etc: "", extra: "", night: "", other: "", deduct: "", total: "" },
+    deduction: { mode: "none", insRate: 9.4, insManual: "" },
+    bizRates: Object.assign({}, DEFAULT_BIZ_RATES),
+    driverRates: Object.assign({}, DEFAULT_DRIVER_RATES)
   };
 
   var swTimer = null;
@@ -2011,25 +1399,173 @@ body.dark .nav-btn.active {
   var activeMiniTab = "slots";
   var calSelectMode = false;
   var calSelectedDates = {};
+  var selectedRecTabMonth = "";
+  var selectedRecDriver = "ALL";
+  var selectedSheetDriver = "ALL";
+  var selectedArchiveMonth = "";
+  var selectedArchiveDriver = "ALL";
+  var expandedMiniRecKey = "";
+  var expandedRecDays = {};
+  var expandedArchiveDays = {};
 
   function todayStr() {
     var d = new Date();
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
 
-  function loadState() {
+  function safeParse(key) {
     try {
-      var raw = localStorage.getItem(STORE_KEY);
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object") Object.assign(state, parsed);
+      var raw = localStorage.getItem(key);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === "object") ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function recordKey(r) {
+    if (!r) return "";
+    if (r.id !== undefined && r.id !== null && String(r.id) !== "") return String(r.id);
+    return [r.date || "", r.company || "", r.worker || "", r.totalMin || 0, r.totalTimes || 0].join("|");
+  }
+
+  function mergeRecordArrays(primary, secondary) {
+    var seen = {}, out = [];
+    function pushList(list) {
+      if (!Array.isArray(list)) return;
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i];
+        if (!item || typeof item !== "object") continue;
+        var k = recordKey(item);
+        if (!seen[k]) {
+          seen[k] = true;
+          out.push(item);
+        }
       }
-    } catch (e) {}
+    }
+    pushList(primary);
+    pushList(secondary);
+    return out;
+  }
+
+  function mergeStringArrays(primary, secondary) {
+    var seen = {}, out = [];
+    function pushList(list) {
+      if (!Array.isArray(list)) return;
+      for (var i = 0; i < list.length; i++) {
+        var v = String(list[i] || "").trim();
+        if (v && !seen[v]) {
+          seen[v] = true;
+          out.push(v);
+        }
+      }
+    }
+    pushList(primary);
+    pushList(secondary);
+    return out;
+  }
+
+  function mergePlainMap(target, incoming) {
+    if (!incoming || typeof incoming !== "object") return;
+    Object.keys(incoming).forEach(function (k) {
+      var v = incoming[k];
+      if (v && typeof v === "object" && !Array.isArray(v)) {
+        if (!target[k] || typeof target[k] !== "object") target[k] = {};
+        Object.keys(v).forEach(function (subK) {
+          if (v[subK] !== undefined && v[subK] !== "") target[k][subK] = v[subK];
+        });
+      } else if (v !== undefined && (target[k] === undefined || target[k] === "")) {
+        target[k] = v;
+      }
+    });
+  }
+
+  function applySnapshot(parsed, isFallback) {
+    if (!parsed || typeof parsed !== "object") return;
+    if (!isFallback) {
+      if (parsed.unit !== undefined) state.unit = parsed.unit;
+      if (parsed.startAmpm) state.startAmpm = parsed.startAmpm;
+      if (parsed.endAmpm) state.endAmpm = parsed.endAmpm;
+      if (typeof parsed.dark === "boolean") state.dark = parsed.dark;
+      if (parsed.appMode) state.appMode = parsed.appMode;
+      if (parsed.lastBackupDate) state.lastBackupDate = parsed.lastBackupDate;
+      if (parsed.deduction && typeof parsed.deduction === "object") {
+        state.deduction = Object.assign({ mode: "none", insRate: 9.4, insManual: "" }, parsed.deduction);
+      }
+    }
+    if (parsed.worker && !state.worker) state.worker = parsed.worker;
+    state.records = mergeRecordArrays(state.records, parsed.records);
+    state.archive = mergeRecordArrays(state.archive, parsed.archive);
+    state.companies = mergeStringArrays(state.companies, parsed.companies);
+    state.drivers = mergeStringArrays(state.drivers, parsed.drivers);
+    mergePlainMap(state.sheetOverrides, parsed.sheetOverrides);
+    mergePlainMap(state.sheetMeta, parsed.sheetMeta);
+    if (parsed.bizRates && typeof parsed.bizRates === "object") {
+      state.bizRates = Object.assign({}, DEFAULT_BIZ_RATES, parsed.bizRates, state.bizRates);
+    }
+    if (parsed.driverRates && typeof parsed.driverRates === "object") {
+      state.driverRates = Object.assign({}, DEFAULT_DRIVER_RATES, parsed.driverRates, state.driverRates);
+    }
+  }
+
+  function loadState() {
+    var primary = safeParse(STORE_KEY);
+    if (primary) applySnapshot(primary, false);
+    var safety = safeParse(SAFETY_KEY);
+    if (safety) applySnapshot(safety, true);
+    for (var i = 0; i < LEGACY_KEYS.length; i++) {
+      var legacy = safeParse(LEGACY_KEYS[i]);
+      if (legacy) applySnapshot(legacy, true);
+    }
+    syncDriversFromRecords();
     runMidnightArchiveCheck();
   }
 
   function saveState() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    try {
+      var payload = JSON.stringify(state);
+      localStorage.setItem(STORE_KEY, payload);
+      localStorage.setItem(SAFETY_KEY, payload);
+    } catch (e) {}
+  }
+
+  function allRecords() { return state.records.concat(state.archive); }
+
+  function syncDriversFromRecords() {
+    var fromRecs = allRecords().map(function (r) { return (r.worker || "").trim(); }).filter(Boolean);
+    state.drivers = mergeStringArrays(state.drivers, fromRecs);
+  }
+
+  function addDriverName(rawName) {
+    var name = String(rawName || "").trim();
+    if (!name) return false;
+    if (state.drivers.indexOf(name) === -1) {
+      state.drivers.push(name);
+      saveState();
+    }
+    renderDriverDatalist();
+    return true;
+  }
+
+  function matchDriver(record, filterVal) {
+    if (!filterVal || filterVal === "ALL") return true;
+    var w = (record.worker || "").trim();
+    if (filterVal === "__EMPTY__") return w === "";
+    return w === filterVal;
+  }
+
+  function driverFilterOptionsHtml(selectedVal) {
+    syncDriversFromRecords();
+    var html = '<option value="ALL"' + (selectedVal === "ALL" ? ' selected' : '') + '>전체 기사</option>';
+    state.drivers.forEach(function (d) {
+      html += '<option value="' + d.replace(/"/g, "&quot;") + '"' + (selectedVal === d ? ' selected' : '') + '>' + d + '</option>';
+    });
+    var hasEmpty = allRecords().some(function (r) { return !(r.worker || "").trim(); });
+    if (hasEmpty) {
+      html += '<option value="__EMPTY__"' + (selectedVal === "__EMPTY__" ? ' selected' : '') + '>(작업자 미입력)</option>';
+    }
+    return html;
   }
 
   function runMidnightArchiveCheck() {
@@ -2041,7 +1577,7 @@ body.dark .nav-btn.active {
         else remain.push(state.records[i]);
       }
       if (moved.length > 0) {
-        state.archive = moved.concat(state.archive);
+        state.archive = mergeRecordArrays(moved, state.archive);
         state.records = remain;
       }
     }
@@ -2097,10 +1633,19 @@ body.dark .nav-btn.active {
     if (b === "day") return "주간";
     if (b === "ot") return "OT";
     if (b === "ext") return "연장";
+    if (b === "fullday") return "일대";
+    if (b === "halfday") return "반일대";
     return "철야";
   }
 
+  function unitLabel(u) {
+    if (u === "fullday") return "일대";
+    if (u === "halfday") return "반일대";
+    return u + "분";
+  }
+
   function calculateWork() {
+    var unit = state.unit;
     var sRaw = document.getElementById("start-time").value;
     var eRaw = document.getElementById("end-time").value;
     var sMin = parseFlexibleTime(sRaw, state.startAmpm, null);
@@ -2109,36 +1654,46 @@ body.dark .nav-btn.active {
     document.getElementById("start-preview").textContent = sMin !== null ? formatMin(sMin) : "--:--";
     document.getElementById("end-preview").textContent = eMin !== null ? formatMin(eMin) : "--:--";
 
+    var emptyBands = { early: 0, day: 0, ot: 0, ext: 0, night: 0, fullday: 0, halfday: 0 };
+
+    if (unit === "fullday" || unit === "halfday") {
+      var lbl = (sMin !== null && eMin !== null) ? (formatMin(sMin) + "~" + formatMin(eMin)) : unitLabel(unit);
+      var b = Object.assign({}, emptyBands);
+      b[unit] = 1;
+      var totalMin = (sMin !== null && eMin !== null) ? ((eMin <= sMin ? eMin + 1440 : eMin) - sMin) : 0;
+      return { valid: true, totalMin: totalMin, totalTimes: 1, bands: b, slots: [{ band: unit, label: lbl }] };
+    }
+
     if (sMin === null || eMin === null) {
-      return { valid: false, totalMin: 0, totalTimes: 0, bands: { early: 0, day: 0, ot: 0, ext: 0, night: 0 }, slots: [] };
+      return { valid: false, totalMin: 0, totalTimes: 0, bands: emptyBands, slots: [] };
     }
     if (eMin <= sMin) eMin += 1440;
 
-    var totalMin = eMin - sMin;
-    var unit = state.unit;
-    var totalTimes = Math.ceil(totalMin / unit);
-    var counts = { early: 0, day: 0, ot: 0, ext: 0, night: 0 };
+    var totalMinNum = eMin - sMin;
+    var uNum = Number(unit) || 40;
+    var totalTimes = Math.ceil(totalMinNum / uNum);
+    var counts = Object.assign({}, emptyBands);
     var slots = [];
 
     var bandPriority = { night: 5, ot: 4, ext: 3, early: 2, day: 1 };
     function classifySegment(start, end) {
       var best = "day";
       for (var t = start; t < end; t++) {
-        var b = classifyMinute(((t % 1440) + 1440) % 1440);
-        if (bandPriority[b] > bandPriority[best]) best = b;
+        var bName = classifyMinute(((t % 1440) + 1440) % 1440);
+        if (bandPriority[bName] > bandPriority[best]) best = bName;
         if (best === "night") break;
       }
       return best;
     }
 
     for (var i = 0; i < totalTimes; i++) {
-      var segStart = sMin + i * unit;
-      var segEnd = Math.min(segStart + unit, eMin);
+      var segStart = sMin + i * uNum;
+      var segEnd = Math.min(segStart + uNum, eMin);
       var band = classifySegment(segStart, segEnd);
       counts[band] += 1;
       slots.push({ band: band, label: formatMin(segStart) + "~" + formatMin(segEnd) });
     }
-    return { valid: true, totalMin: totalMin, totalTimes: totalTimes, bands: counts, slots: slots };
+    return { valid: true, totalMin: totalMinNum, totalTimes: totalTimes, bands: counts, slots: slots };
   }
 
   function renderSlots(res) {
@@ -2148,7 +1703,7 @@ body.dark .nav-btn.active {
       return;
     }
     wrap.innerHTML = res.slots.map(function (s, idx) {
-      return '<div class="slot-item"><span>' + (idx + 1) + '타임 · ' + s.label + '</span><span>' + bandKor(s.band) + '</span></div>';
+      return '<div class="slot-item"><span>' + (idx + 1) + '건 · ' + s.label + '</span><span>' + bandKor(s.band) + '</span></div>';
     }).join("");
   }
 
@@ -2160,6 +1715,8 @@ body.dark .nav-btn.active {
     document.getElementById("val-ext").textContent = res.bands.ext;
     document.getElementById("val-night").textContent = res.bands.night;
     document.getElementById("val-early").textContent = res.bands.early;
+    document.getElementById("val-fullday").textContent = res.bands.fullday;
+    document.getElementById("val-halfday").textContent = res.bands.halfday;
     renderSlots(res);
   }
 
@@ -2167,18 +1724,24 @@ body.dark .nav-btn.active {
     var mode = state.appMode === "biz" ? "biz" : "driver";
     document.body.classList.toggle("mode-driver", mode === "driver");
     document.body.classList.toggle("mode-biz", mode === "biz");
-    var btnD = document.getElementById("btn-mode-driver");
-    var btnB = document.getElementById("btn-mode-biz");
-    if (btnD) btnD.classList.toggle("active", mode === "driver");
-    if (btnB) btnB.classList.toggle("active", mode === "biz");
+    document.getElementById("btn-mode-driver").classList.toggle("active", mode === "driver");
+    document.getElementById("btn-mode-biz").classList.toggle("active", mode === "biz");
   }
 
   function applyUnitUI() {
-    document.getElementById("hdr-title").textContent = "지게차 작업 계산기";
-    document.getElementById("note-unit").textContent = state.unit + "분";
-    document.getElementById("mtab-slots").textContent = state.unit + "분 상세내역";
+    var uLbl = unitLabel(state.unit);
+    document.getElementById("note-unit").textContent = uLbl;
+    document.getElementById("mtab-slots").textContent = uLbl + " 상세내역";
     document.getElementById("btn-unit-40").classList.toggle("active", state.unit === 40);
     document.getElementById("btn-unit-60").classList.toggle("active", state.unit === 60);
+    document.getElementById("btn-unit-fullday").classList.toggle("active", state.unit === "fullday");
+    document.getElementById("btn-unit-halfday").classList.toggle("active", state.unit === "halfday");
+    var note = document.getElementById("priority-note-text");
+    if (state.unit === "fullday" || state.unit === "halfday") {
+      note.textContent = uLbl + " 기준: 시간 입력 없이도 바로 1건으로 저장할 수 있습니다.";
+    } else {
+      note.innerHTML = '1분만 써도 <span id="note-unit">' + uLbl + '</span> 1타임 인정 · 우선순위: 철야(22~05) &gt; OT(11~13) &gt; 연장(17~22) &gt; 조출(05~07) &gt; 주간';
+    }
   }
 
   function applyDark() {
@@ -2191,40 +1754,35 @@ body.dark .nav-btn.active {
     document.getElementById("mtab-records").textContent = "저장 기록 (" + state.records.length + ")";
   }
 
-  var expandedMiniRecKey = "";
-  var selectedArchiveMonth = "";
-  var expandedArchiveDays = {};
-
   function formatRecordSummaryText(r) {
     var b = r.bands || {};
-    var unit = r.unit || state.unit || 40;
+    var uLbl = unitLabel(r.unit || state.unit || 40);
     var lines = [];
-
-    if (r.date) lines.push("날짜: " + r.date + " (" + unit + "분 기준)");
-    else lines.push("기준: " + unit + "분");
-
+    if (r.date) lines.push("날짜: " + r.date + " (" + uLbl + " 기준)");
+    else lines.push("기준: " + uLbl);
     if (r.company) lines.push("업체명: " + r.company);
     if (r.worker) lines.push("작업자: " + r.worker);
 
     var rangeLabel = "";
     if (r.slots && r.slots.length) {
-      rangeLabel = r.slots[0].label.split("~")[0] + "~" + r.slots[r.slots.length - 1].label.split("~")[1];
+      var first = r.slots[0].label || "";
+      var last = r.slots[r.slots.length - 1].label || "";
+      if (first.indexOf("~") !== -1 && last.indexOf("~") !== -1) {
+        rangeLabel = first.split("~")[0] + "~" + last.split("~")[1];
+      }
     }
 
     var bandParts = [];
-    if (b.ot)    bandParts.push("OT " + b.ot + "타임");
-    if (b.ext)   bandParts.push("연장 " + b.ext + "타임");
-    if (b.night) bandParts.push("철야 " + b.night + "타임");
-    if (b.early) bandParts.push("조출 " + b.early + "타임");
-    if (b.day)   bandParts.push("주간 " + b.day + "타임");
+    if (b.fullday) bandParts.push("일대 " + b.fullday);
+    if (b.halfday) bandParts.push("반일대 " + b.halfday);
+    if (b.ot)      bandParts.push("OT " + b.ot + "타임");
+    if (b.ext)     bandParts.push("연장 " + b.ext + "타임");
+    if (b.night)   bandParts.push("철야 " + b.night + "타임");
+    if (b.early)   bandParts.push("조출 " + b.early + "타임");
+    if (b.day)     bandParts.push("주간 " + b.day + "타임");
 
     var detailStr = bandParts.length ? bandParts.join(" / ") : ("총 " + (r.totalTimes || 0) + "타임");
-    if (rangeLabel) {
-      lines.push("작업시간: " + rangeLabel + " (" + detailStr + ")");
-    } else {
-      lines.push("작업시간: " + detailStr);
-    }
-
+    lines.push("작업시간: " + (rangeLabel ? (rangeLabel + " (" + detailStr + ")") : detailStr));
     return lines.join("\n");
   }
 
@@ -2234,11 +1792,7 @@ body.dark .nav-btn.active {
     }
     var head =
       '<div class="rec-table-head">' +
-        '<span>선택</span>' +
-        '<span>날짜/기준</span>' +
-        '<span>업체·작업자</span>' +
-        '<span>시간/타임</span>' +
-        '<span>삭제</span>' +
+        '<span>선택</span><span>날짜/기준</span><span>업체·작업자</span><span>시간/타임</span><span>삭제</span>' +
       '</div>';
 
     var body = list.map(function (r, localIdx) {
@@ -2246,29 +1800,24 @@ body.dark .nav-btn.active {
       if (idx === -1) idx = localIdx;
       var key = scope + "-" + (r.id || idx);
       var isOpen = expandedMiniRecKey === key;
-      var rangeLabel = (r.slots && r.slots.length)
+      var rangeLabel = (r.slots && r.slots.length && r.slots[0].label.indexOf("~") !== -1)
         ? (r.slots[0].label.split("~")[0] + "~" + r.slots[r.slots.length - 1].label.split("~")[1])
-        : ((r.totalMin || 0) + "분");
+        : unitLabel(r.unit || state.unit);
       var arrow = isOpen ? "▲" : "▼";
       var b = r.bands || {};
-      var bandTags = ["ot", "ext", "night", "early", "day"]
+      var bandTags = ["fullday", "halfday", "ot", "ext", "night", "early", "day"]
         .filter(function (k) { return (b[k] || 0) > 0; })
-        .map(function (k) { return bandKor(k) + " " + b[k] + "타임"; })
+        .map(function (k) { return bandKor(k) + " " + b[k]; })
         .join(" ");
 
       var slotCards = (r.slots || []).map(function (s, sIdx) {
-        return (
-          '<div class="rec-slot-card">' +
-            '<span>' + (sIdx + 1) + '. ' + s.label + ' (' + (r.unit || state.unit) + '분)</span>' +
-            '<span>' + bandKor(s.band) + ' 1타임</span>' +
-          '</div>'
-        );
+        return '<div class="rec-slot-card"><span>' + (sIdx + 1) + '. ' + s.label + '</span><span>' + bandKor(s.band) + '</span></div>';
       }).join("");
 
       var expandHtml = isOpen
         ? '<div class="rec-expand-panel">' +
             (bandTags ? '<div class="rec-expand-title">' + bandTags + '</div>' : '') +
-            (slotCards || '<div style="font-size:12px; color:var(--muted); margin-bottom:6px;">상세 타임 내역이 없습니다.</div>') +
+            (slotCards || '<div style="font-size:12px; color:var(--muted); margin-bottom:6px;">상세 내역이 없습니다.</div>') +
             '<button type="button" class="btn-item-sms" data-sms-rec="' + scope + '" data-idx="' + idx + '">이 건 문자로 공유</button>' +
           '</div>'
         : '';
@@ -2277,9 +1826,9 @@ body.dark .nav-btn.active {
         '<div class="rec-card">' +
           '<div class="rec-row-grid">' +
             '<input type="checkbox" class="mini-rec-chk" data-scope="' + scope + '" data-idx="' + idx + '" style="width:18px; height:18px; margin:0 auto;">' +
-            '<button type="button" class="rec-row-btn" data-expand-key="' + key + '">' + (r.date || "") + '<br><span style="color:var(--muted); font-size:11px;">' + (r.unit || state.unit) + '분</span></button>' +
+            '<button type="button" class="rec-row-btn" data-expand-key="' + key + '">' + (r.date || "") + '<br><span style="color:var(--muted); font-size:11px;">' + unitLabel(r.unit || state.unit) + '</span></button>' +
             '<button type="button" class="rec-row-btn" data-expand-key="' + key + '">' + (r.company || "업체미입력") + '<br><span style="color:var(--muted); font-size:11px;">' + (r.worker || "-") + '</span></button>' +
-            '<button type="button" class="rec-row-btn" data-expand-key="' + key + '">' + rangeLabel + '<br><span style="color:var(--primary); font-weight:800;">' + (r.totalTimes || 0) + '타임 ' + arrow + '</span></button>' +
+            '<button type="button" class="rec-row-btn" data-expand-key="' + key + '">' + rangeLabel + '<br><span style="color:var(--primary); font-weight:800;">' + (r.totalTimes || 0) + ' ' + arrow + '</span></button>' +
             '<button type="button" class="btn-mini-del" data-del-scope="' + scope + '" data-idx="' + idx + '">삭제</button>' +
           '</div>' +
           expandHtml +
@@ -2321,37 +1870,44 @@ body.dark .nav-btn.active {
         if (ym && months.indexOf(ym) === -1) months.push(ym);
       });
       months.sort().reverse();
-      if (!selectedArchiveMonth || months.indexOf(selectedArchiveMonth) === -1) {
-        selectedArchiveMonth = months[0];
-      }
-      var filtered = state.archive.filter(function (r) { return (r.date || "").slice(0, 7) === selectedArchiveMonth; });
-      var sumTimes = 0, sumBands = { day: 0, ot: 0, ext: 0, night: 0, early: 0 };
+      if (!selectedArchiveMonth || months.indexOf(selectedArchiveMonth) === -1) selectedArchiveMonth = months[0];
+
+      var monthItems = state.archive.filter(function (r) { return (r.date || "").slice(0, 7) === selectedArchiveMonth; });
+      var filtered = monthItems.filter(function (r) { return matchDriver(r, state.appMode === "biz" ? selectedArchiveDriver : "ALL"); });
+
+      var sumTimes = 0, sumBands = { day: 0, ot: 0, ext: 0, night: 0, early: 0, fullday: 0, halfday: 0 };
       filtered.forEach(function (r) {
         sumTimes += r.totalTimes || 0;
         var b = r.bands || {};
-        sumBands.day += b.day || 0;
-        sumBands.ot += b.ot || 0;
-        sumBands.ext += b.ext || 0;
-        sumBands.night += b.night || 0;
-        sumBands.early += b.early || 0;
+        Object.keys(sumBands).forEach(function (k) { sumBands[k] += b[k] || 0; });
       });
+
       var ymParts = selectedArchiveMonth.split("-");
       var ymLabel = ymParts.length === 2 ? (parseInt(ymParts[0], 10) + "년 " + parseInt(ymParts[1], 10) + "월") : selectedArchiveMonth;
-
       var opts = months.map(function (m) {
         var p = m.split("-");
         var cnt = state.archive.filter(function (r) { return (r.date || "").slice(0, 7) === m; }).length;
         return '<option value="' + m + '"' + (m === selectedArchiveMonth ? ' selected' : '') + '>' + parseInt(p[0], 10) + '년 ' + parseInt(p[1], 10) + '월 (' + cnt + '건)</option>';
       }).join("");
 
+      var bizDriverBar = state.appMode === "biz"
+        ? '<div class="driver-bar">' +
+            '<input type="text" id="new-driver-input-arc" placeholder="새 기사 이름 추가">' +
+            '<button type="button" class="btn-sm btn-primary" id="btn-add-driver-arc">추가</button>' +
+            '<select id="arc-driver-select" class="input-box" style="width:125px; height:36px;">' + driverFilterOptionsHtml(selectedArchiveDriver) + '</select>' +
+          '</div>'
+        : '';
+
       var arcTop =
+        bizDriverBar +
         '<div class="arc-filter-box">' +
           '<label for="arc-month-select" style="font-size:12px; font-weight:800; color:var(--muted);">보관 월 선택</label>' +
           '<select id="arc-month-select" class="input-box" style="height:38px; font-size:13px;">' + opts + '</select>' +
         '</div>' +
         '<div class="arc-summary-box">' +
-          ymLabel + ' 백업 합계: ' + filtered.length + '건 · 총 ' + sumTimes + '타임<br>' +
+          ymLabel + ' 합계: ' + filtered.length + '건 · 총 ' + sumTimes + '<br>' +
           '조출 ' + sumBands.early + ' · OT ' + sumBands.ot + ' · 연장 ' + sumBands.ext + ' · 철야 ' + sumBands.night +
+          ' · 일대 ' + sumBands.fullday + ' · 반일대 ' + sumBands.halfday +
         '</div>' +
         '<div class="rec-share-row">' +
           '<button type="button" class="btn-kakao-share" id="btn-arc-kakao">' + ymLabel + ' 카톡·앱 공유</button>' +
@@ -2368,8 +1924,7 @@ body.dark .nav-btn.active {
           '</div>' +
         '</div>';
 
-      var dayGroups = {};
-      var dayOrder = [];
+      var dayGroups = {}, dayOrder = [];
       filtered.forEach(function (r) {
         var dStr = r.date || "기타";
         if (!dayGroups[dStr]) { dayGroups[dStr] = []; dayOrder.push(dStr); }
@@ -2384,32 +1939,41 @@ body.dark .nav-btn.active {
         var dTimes = dayItems.reduce(function (acc, r) { return acc + (r.totalTimes || 0); }, 0);
         var isOpen = !!expandedArchiveDays[dStr];
         var arrow = isOpen ? "▲" : "▼";
-
-        var innerHtml = "";
-        if (isOpen) {
-          innerHtml = '<div style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">' +
-            buildRecordListHtml(dayItems.map(function (item) { return item; }), "archive", filtered) +
-            '</div>';
-        }
+        var innerHtml = isOpen
+          ? '<div style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">' + buildRecordListHtml(dayItems, "archive", filtered) + '</div>'
+          : '';
         return (
           '<div class="record-item" style="padding:8px 10px;">' +
             '<div class="record-head" style="justify-content:space-between;">' +
               '<button type="button" class="record-main" data-arc-toggle-day="' + dStr + '" style="font-size:13px; font-weight:800;">' +
-                dLabel + ' · ' + dayItems.length + '건 · 총 ' + dTimes + '타임 ' + arrow +
+                dLabel + ' · ' + dayItems.length + '건 · 총 ' + dTimes + ' ' + arrow +
               '</button>' +
-            '</div>' +
-            innerHtml +
+            '</div>' + innerHtml +
           '</div>'
         );
       }).join("");
 
       arcWrap.innerHTML = arcTop + groupedHtml;
     }
-
     bindMiniPanelEvents();
   }
 
   function bindMiniPanelEvents() {
+    var addArc = document.getElementById("btn-add-driver-arc");
+    if (addArc) addArc.onclick = function () {
+      var inp = document.getElementById("new-driver-input-arc");
+      if (addDriverName(inp.value)) {
+        selectedArchiveDriver = inp.value.trim();
+        inp.value = "";
+        renderMiniLists();
+      }
+    };
+    var arcDrv = document.getElementById("arc-driver-select");
+    if (arcDrv) arcDrv.onchange = function () {
+      selectedArchiveDriver = this.value;
+      renderMiniLists();
+    };
+
     document.querySelectorAll("[data-arc-toggle-day]").forEach(function (btn) {
       btn.onclick = function () {
         var dStr = this.getAttribute("data-arc-toggle-day");
@@ -2417,7 +1981,6 @@ body.dark .nav-btn.active {
         renderMiniLists();
       };
     });
-
     document.querySelectorAll("[data-expand-key]").forEach(function (btn) {
       btn.onclick = function () {
         var k = this.getAttribute("data-expand-key");
@@ -2425,7 +1988,6 @@ body.dark .nav-btn.active {
         renderMiniLists();
       };
     });
-
     document.querySelectorAll("[data-del-scope]").forEach(function (btn) {
       btn.onclick = function () {
         var scope = this.getAttribute("data-del-scope");
@@ -2433,7 +1995,10 @@ body.dark .nav-btn.active {
         if (scope === "records") {
           state.records.splice(idx, 1);
         } else {
-          var target = state.archive.filter(function (r) { return (r.date || "").slice(0, 7) === selectedArchiveMonth; })[idx];
+          var list = state.archive.filter(function (r) {
+            return (r.date || "").slice(0, 7) === selectedArchiveMonth && matchDriver(r, state.appMode === "biz" ? selectedArchiveDriver : "ALL");
+          });
+          var target = list[idx];
           if (target) {
             var realIdx = state.archive.indexOf(target);
             if (realIdx !== -1) state.archive.splice(realIdx, 1);
@@ -2443,29 +2008,24 @@ body.dark .nav-btn.active {
         renderMiniLists();
       };
     });
-
     document.querySelectorAll("[data-sms-rec]").forEach(function (btn) {
       btn.onclick = function () {
         var scope = this.getAttribute("data-sms-rec");
         var idx = parseInt(this.getAttribute("data-idx"), 10);
         var list = scope === "records"
           ? state.records
-          : state.archive.filter(function (r) { return (r.date || "").slice(0, 7) === selectedArchiveMonth; });
+          : state.archive.filter(function (r) {
+              return (r.date || "").slice(0, 7) === selectedArchiveMonth && matchDriver(r, state.appMode === "biz" ? selectedArchiveDriver : "ALL");
+            });
         var r = list[idx];
         if (r) shareText(formatRecordSummaryText(r));
       };
     });
 
     var kakaoAll = document.getElementById("btn-mini-kakao-all");
-    if (kakaoAll) kakaoAll.onclick = function () {
-      if (!state.records.length) return;
-      shareText(state.records.map(formatRecordSummaryText).join("\n\n\n"));
-    };
+    if (kakaoAll) kakaoAll.onclick = function () { if (state.records.length) shareText(state.records.map(formatRecordSummaryText).join("\n\n\n")); };
     var smsAll = document.getElementById("btn-mini-sms-all");
-    if (smsAll) smsAll.onclick = function () {
-      if (!state.records.length) return;
-      shareText(state.records.map(formatRecordSummaryText).join("\n\n\n"));
-    };
+    if (smsAll) smsAll.onclick = function () { if (state.records.length) shareText(state.records.map(formatRecordSummaryText).join("\n\n\n")); };
 
     var delSel = document.getElementById("btn-mini-del-sel-rec");
     if (delSel) delSel.onclick = function () {
@@ -2474,17 +2034,10 @@ body.dark .nav-btn.active {
       var delSet = {};
       checks.forEach(function (c) { delSet[parseInt(c.getAttribute("data-idx"), 10)] = true; });
       state.records = state.records.filter(function (_, i) { return !delSet[i]; });
-      saveState();
-      renderMiniLists();
+      saveState(); renderMiniLists();
     };
-
     var delAll = document.getElementById("btn-mini-del-all-rec");
-    if (delAll) delAll.onclick = function () {
-      state.records = [];
-      saveState();
-      renderMiniLists();
-    };
-
+    if (delAll) delAll.onclick = function () { state.records = []; saveState(); renderMiniLists(); };
     var selAll = document.getElementById("mini-select-all-rec");
     if (selAll) selAll.onchange = function () {
       var checked = this.checked;
@@ -2492,11 +2045,7 @@ body.dark .nav-btn.active {
     };
 
     var arcSel = document.getElementById("arc-month-select");
-    if (arcSel) arcSel.onchange = function () {
-      selectedArchiveMonth = this.value;
-      renderMiniLists();
-    };
-
+    if (arcSel) arcSel.onchange = function () { selectedArchiveMonth = this.value; renderMiniLists(); };
     var selAllArc = document.getElementById("mini-select-all-arc");
     if (selAllArc) selAllArc.onchange = function () {
       var checked = this.checked;
@@ -2506,32 +2055,38 @@ body.dark .nav-btn.active {
     if (delSelArc) delSelArc.onclick = function () {
       var checks = document.querySelectorAll('#mini-panel-archive .mini-rec-chk:checked');
       if (!checks.length) { alert("삭제할 항목을 선택하세요."); return; }
-      var filtered = state.archive.filter(function (r) { return (r.date || "").slice(0, 7) === selectedArchiveMonth; });
+      var filtered = state.archive.filter(function (r) {
+        return (r.date || "").slice(0, 7) === selectedArchiveMonth && matchDriver(r, state.appMode === "biz" ? selectedArchiveDriver : "ALL");
+      });
       var delIds = {};
       checks.forEach(function (c) {
         var idx = parseInt(c.getAttribute("data-idx"), 10);
         if (filtered[idx]) delIds[String(filtered[idx].id)] = true;
       });
       state.archive = state.archive.filter(function (r) { return !delIds[String(r.id)]; });
-      saveState();
-      renderMiniLists();
+      saveState(); renderMiniLists();
     };
     var delAllArc = document.getElementById("btn-mini-del-all-arc");
     if (delAllArc) delAllArc.onclick = function () {
-      if (!confirm("선택한 월의 보관 기록을 모두 삭제하시겠습니까?")) return;
-      state.archive = state.archive.filter(function (r) { return (r.date || "").slice(0, 7) !== selectedArchiveMonth; });
-      saveState();
-      renderMiniLists();
+      if (!confirm("선택한 조건의 보관 기록을 모두 삭제하시겠습니까?")) return;
+      state.archive = state.archive.filter(function (r) {
+        var sameM = (r.date || "").slice(0, 7) === selectedArchiveMonth;
+        var sameD = matchDriver(r, state.appMode === "biz" ? selectedArchiveDriver : "ALL");
+        return !(sameM && sameD);
+      });
+      saveState(); renderMiniLists();
     };
 
-    var arcKakao = document.getElementById("btn-arc-kakao");
-    var arcSms = document.getElementById("btn-arc-sms");
     var getArcText = function () {
       return state.archive
-        .filter(function (r) { return (r.date || "").slice(0, 7) === selectedArchiveMonth; })
+        .filter(function (r) {
+          return (r.date || "").slice(0, 7) === selectedArchiveMonth && matchDriver(r, state.appMode === "biz" ? selectedArchiveDriver : "ALL");
+        })
         .map(formatRecordSummaryText)
         .join("\n\n\n");
     };
+    var arcKakao = document.getElementById("btn-arc-kakao");
+    var arcSms = document.getElementById("btn-arc-sms");
     if (arcKakao) arcKakao.onclick = function () { var t = getArcText(); if (t) shareText(t); };
     if (arcSms) arcSms.onclick = function () { var t = getArcText(); if (t) shareText(t); };
   }
@@ -2547,24 +2102,29 @@ body.dark .nav-btn.active {
     if (name === "records") renderRecords();
     if (name === "sheet") renderSheet();
     if (name === "calendar") renderCalendar();
-    if (name === "biz") renderBiz();
   }
 
   function renderCompanyDatalist() {
-    var dl = document.getElementById("company-list");
-    dl.innerHTML = state.companies.map(function (c) { return '<option value="' + c + '">'; }).join("");
+    document.getElementById("company-list").innerHTML = state.companies.map(function (c) { return '<option value="' + c + '">'; }).join("");
   }
 
-  var selectedRecTabMonth = "";
-  var expandedRecDays = {};
+  function renderDriverDatalist() {
+    document.getElementById("driver-list").innerHTML = state.drivers.map(function (d) { return '<option value="' + d + '">'; }).join("");
+  }
 
   function renderRecords() {
     var wrap = document.getElementById("records-list");
     var sel = document.getElementById("rec-month-filter");
+    var drvSel = document.getElementById("rec-driver-filter");
     var sumBox = document.getElementById("records-month-summary");
     var combined = allRecords().slice().sort(function (a, b) {
       return (b.date || "").localeCompare(a.date || "");
     });
+
+    if (drvSel) {
+      drvSel.innerHTML = driverFilterOptionsHtml(selectedRecDriver);
+      drvSel.onchange = function () { selectedRecDriver = this.value; renderRecords(); };
+    }
 
     if (!combined.length) {
       if (sel) sel.innerHTML = '<option value="">기록 없음</option>';
@@ -2591,35 +2151,45 @@ body.dark .nav-btn.active {
         return '<option value="' + m + '"' + (m === selectedRecTabMonth ? ' selected' : '') + '>' + parseInt(p[0], 10) + '년 ' + parseInt(p[1], 10) + '월 (' + cnt + '건)</option>';
       }).join("");
       sel.innerHTML = opts;
-      sel.onchange = function () {
-        selectedRecTabMonth = this.value;
-        renderRecords();
-      };
+      sel.onchange = function () { selectedRecTabMonth = this.value; renderRecords(); };
     }
 
-    var targetList = selectedRecTabMonth === "ALL"
-      ? combined
-      : combined.filter(function (r) { return (r.date || "").slice(0, 7) === selectedRecTabMonth; });
+    var targetList = combined.filter(function (r) {
+      var mOk = (selectedRecTabMonth === "ALL") || ((r.date || "").slice(0, 7) === selectedRecTabMonth);
+      var dOk = matchDriver(r, state.appMode === "biz" ? selectedRecDriver : "ALL");
+      return mOk && dOk;
+    });
 
     if (sumBox) {
-      var tEarly = 0, tOt = 0, tExt = 0, tNight = 0, tTotal = 0;
+      var sums = { early: 0, ot: 0, ext: 0, night: 0, fullday: 0, halfday: 0, total: 0 };
       targetList.forEach(function (r) {
-        tTotal += r.totalTimes || 0;
+        sums.total += r.totalTimes || 0;
         var b = r.bands || {};
-        tEarly += b.early || 0;
-        tOt += b.ot || 0;
-        tExt += b.ext || 0;
-        tNight += b.night || 0;
+        sums.early += b.early || 0;
+        sums.ot += b.ot || 0;
+        sums.ext += b.ext || 0;
+        sums.night += b.night || 0;
+        sums.fullday += b.fullday || 0;
+        sums.halfday += b.halfday || 0;
       });
       var label = selectedRecTabMonth === "ALL"
         ? "전체 합계"
         : (parseInt(selectedRecTabMonth.split("-")[0], 10) + "년 " + parseInt(selectedRecTabMonth.split("-")[1], 10) + "월 합계");
+      if (state.appMode === "biz" && selectedRecDriver !== "ALL") {
+        label += " · " + (selectedRecDriver === "__EMPTY__" ? "미입력" : selectedRecDriver);
+      }
       sumBox.style.display = "block";
-      sumBox.innerHTML = label + ": " + targetList.length + "건 · 총 " + tTotal + "타임<br>조출 " + tEarly + " · OT " + tOt + " · 연장 " + tExt + " · 철야 " + tNight;
+      sumBox.innerHTML = label + ": " + targetList.length + "건 · 총 " + sums.total + "<br>" +
+        "조출 " + sums.early + " · OT " + sums.ot + " · 연장 " + sums.ext + " · 철야 " + sums.night +
+        " · 일대 " + sums.fullday + " · 반일대 " + sums.halfday;
     }
 
-    var monthGroups = {};
-    var monthOrder = [];
+    if (!targetList.length) {
+      wrap.innerHTML = '<div style="text-align:center; padding:18px; color:var(--muted); font-size:13px;">해당 조건의 기록이 없습니다.</div>';
+      return;
+    }
+
+    var monthGroups = {}, monthOrder = [];
     targetList.forEach(function (r) {
       var dStr = r.date || "기타";
       var ym = dStr.slice(0, 7);
@@ -2647,7 +2217,7 @@ body.dark .nav-btn.active {
           '<div class="record-item" style="padding:8px 10px;">' +
             '<div class="record-head" style="justify-content:space-between;">' +
               '<button type="button" class="record-main" data-toggle-day="' + dStr + '" style="font-size:13px; font-weight:800;">' +
-                dLabel + ' · ' + dayItems.length + '건 · 총 ' + dTimes + '타임 ' + arrow +
+                dLabel + ' · ' + dayItems.length + '건 · 총 ' + dTimes + ' ' + arrow +
               '</button>' +
             '</div>';
 
@@ -2656,14 +2226,14 @@ body.dark .nav-btn.active {
           dayItems.forEach(function (r, idx) {
             var uid = dStr + "_" + idx + "_" + (r.id || idx);
             var slotLines = (r.slots || []).map(function (s, sIdx) {
-              return (sIdx + 1) + ". " + bandKor(s.band) + " 1타임 (" + s.label + ")";
+              return (sIdx + 1) + ". " + bandKor(s.band) + " (" + s.label + ")";
             }).join("<br>");
             out +=
               '<div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:8px; margin-bottom:6px;">' +
                 '<div class="record-head">' +
                   '<input type="checkbox" class="rec-check" data-rid="' + (r.id || "") + '" style="width:18px; height:18px;">' +
                   '<button type="button" class="record-main" data-toggle="' + uid + '">' +
-                    (r.company || "업체미입력") + (r.worker ? " · " + r.worker : "") + " · " + r.totalTimes + "타임" +
+                    (r.company || "업체미입력") + (r.worker ? " · " + r.worker : "") + " · " + unitLabel(r.unit || state.unit) + " " + r.totalTimes +
                   "</button>" +
                 "</div>" +
                 '<div class="record-details" id="rec-det-' + uid + '">' + (slotLines || "상세 내역 없음") + "</div>" +
@@ -2677,8 +2247,6 @@ body.dark .nav-btn.active {
     wrap.innerHTML = out;
   }
 
-  function allRecords() { return state.records.concat(state.archive); }
-
   function parseMoney(v) {
     var n = Number(String(v || "").replace(/[^0-9-]/g, ""));
     return isNaN(n) ? 0 : n;
@@ -2687,6 +2255,34 @@ body.dark .nav-btn.active {
   function fmtMoney(n) {
     return Number(n || 0).toLocaleString("ko-KR");
   }
+
+  function computeDeduction(gross) {
+    var d = state.deduction || { mode: "none", insRate: 9.4, insManual: "" };
+    if (d.mode === "3.3") return Math.round(gross * 0.033);
+    if (d.mode === "4ins") {
+      var manual = parseMoney(d.insManual);
+      if (d.insManual !== "" && manual >= 0) return manual;
+      var rate = Number(d.insRate);
+      if (isNaN(rate) || rate < 0) rate = 9.4;
+      return Math.round(gross * (rate / 100));
+    }
+    return 0;
+  }
+
+  function updateDeductionStatusUI() {
+    var d = state.deduction || { mode: "none", insRate: 9.4, insManual: "" };
+    var txt = "공제: 미적용";
+    var lbl = "공제금액 :";
+    if (d.mode === "3.3") { txt = "공제: 3.3% 자동 적용 중"; lbl = "3.3% 공제 :"; }
+    else if (d.mode === "4ins") {
+      txt = d.insManual !== "" ? ("공제: 4대보험 " + fmtMoney(parseMoney(d.insManual)) + "원") : ("공제: 4대보험 " + d.insRate + "% 자동 적용 중");
+      lbl = "4대보험 공제 :";
+    }
+    document.getElementById("deduct-status-text").textContent = txt;
+    document.getElementById("settle-deduct-label").textContent = lbl;
+  }
+
+  var lastSheetDayUnits = { fullday: 0, halfday: 0 };
 
   function updateSheetSums() {
     var sums = { day: 0, early: 0, ot: 0, ext: 0, night: 0, holiday: 0 };
@@ -2701,48 +2297,79 @@ body.dark .nav-btn.active {
     document.getElementById("sum-ext").textContent = sums.ext;
     document.getElementById("sum-night").textContent = sums.night;
     document.getElementById("sum-holiday").textContent = sums.holiday;
+    document.getElementById("sum-dayunits").textContent = "일대 " + lastSheetDayUnits.fullday + " / 반일대 " + lastSheetDayUnits.halfday;
 
-    var activeRates = (state.appMode === "biz")
-      ? (state.bizRates || { day: 0, ot: 30000, ext: 30000, early: 30000, night: 50000, holiday: 200000 })
-      : (state.driverRates || { ot: 30000, ext: 30000, early: 30000, night: 50000, holiday: 200000 });
+    var activeRates = (state.appMode === "biz") ? state.bizRates : state.driverRates;
     var extraPay = (sums.early * parseMoney(activeRates.early))
                    + (sums.ot * parseMoney(activeRates.ot))
-                   + (sums.ext * parseMoney(activeRates.ext));
+                   + (sums.ext * parseMoney(activeRates.ext))
+                   + (lastSheetDayUnits.fullday * parseMoney(activeRates.fullday))
+                   + (lastSheetDayUnits.halfday * parseMoney(activeRates.halfday));
     var nightPay = sums.night * parseMoney(activeRates.night);
     var holidayPay = sums.holiday * parseMoney(activeRates.holiday);
     var basePay = parseMoney(document.getElementById("settle-base").value);
     var mealPay = parseMoney(document.getElementById("settle-meal").value);
     var etcPay = parseMoney(document.getElementById("settle-etc").value);
-    var totalPay = basePay + extraPay + nightPay + holidayPay + mealPay + etcPay;
+    var grossPay = basePay + extraPay + nightPay + holidayPay + mealPay + etcPay;
+
+    var deductAmt = computeDeduction(grossPay);
+    var finalPay = Math.max(0, grossPay - deductAmt);
 
     document.getElementById("settle-extra").value = fmtMoney(extraPay);
     document.getElementById("settle-night").value = fmtMoney(nightPay);
     document.getElementById("settle-other").value = fmtMoney(holidayPay);
-    document.getElementById("settle-total").value = fmtMoney(totalPay);
+    document.getElementById("settle-deduct").value = deductAmt > 0 ? ("-" + fmtMoney(deductAmt)) : "0";
+    document.getElementById("settle-total").value = fmtMoney(finalPay);
 
     state.sheetMeta.extra = fmtMoney(extraPay);
     state.sheetMeta.night = fmtMoney(nightPay);
     state.sheetMeta.other = fmtMoney(holidayPay);
-    state.sheetMeta.total = fmtMoney(totalPay);
+    state.sheetMeta.deduct = deductAmt > 0 ? ("-" + fmtMoney(deductAmt)) : "0";
+    state.sheetMeta.total = fmtMoney(finalPay);
+    updateDeductionStatusUI();
   }
 
   function renderSheet() {
     var monthInput = document.getElementById("sheet-month");
     if (!monthInput.value) monthInput.value = todayStr().slice(0, 7);
     var ym = monthInput.value;
-    document.getElementById("sheet-heading").textContent = "( " + parseInt(ym.split("-")[1], 10) + " )월 근무내역서";
+
+    var drvSel = document.getElementById("sheet-driver-filter");
+    if (drvSel) {
+      drvSel.innerHTML = driverFilterOptionsHtml(selectedSheetDriver);
+      drvSel.onchange = function () { selectedSheetDriver = this.value; renderSheet(); };
+    }
+
+    var titleName = (state.appMode === "biz" && selectedSheetDriver !== "ALL")
+      ? (" - " + (selectedSheetDriver === "__EMPTY__" ? "미입력" : selectedSheetDriver))
+      : "";
+    document.getElementById("sheet-heading").textContent = "( " + parseInt(ym.split("-")[1], 10) + " )월 근무내역서" + titleName;
 
     var agg = {};
+    var totFull = 0, totHalf = 0;
     allRecords().forEach(function (r) {
       if (!r.date || r.date.slice(0, 7) !== ym) return;
+      if (!matchDriver(r, state.appMode === "biz" ? selectedSheetDriver : "ALL")) return;
       var dn = parseInt(r.date.slice(8, 10), 10);
       if (!agg[dn]) agg[dn] = { day: 0, early: 0, ot: 0, ext: 0, night: 0, holiday: 0, note: "" };
-      if (state.appMode === "biz") agg[dn].day += (r.bands && r.bands.day) || 0;
-      agg[dn].early += (r.bands && r.bands.early) || 0;
-      agg[dn].ot += (r.bands && r.bands.ot) || 0;
-      agg[dn].ext += (r.bands && r.bands.ext) || 0;
-      agg[dn].night += (r.bands && r.bands.night) || 0;
+      var b = r.bands || {};
+      if (state.appMode === "biz") agg[dn].day += b.day || 0;
+      agg[dn].early += b.early || 0;
+      agg[dn].ot += b.ot || 0;
+      agg[dn].ext += b.ext || 0;
+      agg[dn].night += b.night || 0;
+      totFull += b.fullday || 0;
+      totHalf += b.halfday || 0;
     });
+    for (var dIdx = 1; dIdx <= 31; dIdx++) {
+      var ovKey = ym + "-" + String(dIdx).padStart(2, "0");
+      var ovObj = state.sheetOverrides[ovKey];
+      if (ovObj) {
+        if (ovObj.fullday) totFull += Number(ovObj.fullday) || 0;
+        if (ovObj.halfday) totHalf += Number(ovObj.halfday) || 0;
+      }
+    }
+    lastSheetDayUnits = { fullday: totFull, halfday: totHalf };
 
     var cols = ["day", "early", "ot", "ext", "night", "holiday", "note"];
     var rows = [];
@@ -2760,7 +2387,9 @@ body.dark .nav-btn.active {
     }
     document.getElementById("sheet-tbody").innerHTML = rows.join("");
 
-    document.getElementById("meta-worker").value = state.sheetMeta.worker || state.worker || "";
+    document.getElementById("meta-worker").value = (state.appMode === "biz" && selectedSheetDriver !== "ALL" && selectedSheetDriver !== "__EMPTY__")
+      ? selectedSheetDriver
+      : (state.sheetMeta.worker || state.worker || "");
     document.getElementById("meta-phone").value = state.sheetMeta.phone || "";
     document.getElementById("meta-car").value = state.sheetMeta.car || "";
     document.getElementById("meta-site").value = state.sheetMeta.site || "";
@@ -2785,12 +2414,8 @@ body.dark .nav-btn.active {
     allRecords().forEach(function (r) {
       if (r.date && r.date.slice(0, 7) === ym && r.bands) {
         var dn = parseInt(r.date.slice(8, 10), 10);
-        if (!dayBands[dn]) dayBands[dn] = { day: 0, ot: 0, ext: 0, early: 0, night: 0 };
-        dayBands[dn].day += r.bands.day || 0;
-        dayBands[dn].ot += r.bands.ot || 0;
-        dayBands[dn].ext += r.bands.ext || 0;
-        dayBands[dn].early += r.bands.early || 0;
-        dayBands[dn].night += r.bands.night || 0;
+        if (!dayBands[dn]) dayBands[dn] = { day: 0, ot: 0, ext: 0, early: 0, night: 0, fullday: 0, halfday: 0 };
+        Object.keys(dayBands[dn]).forEach(function (k) { dayBands[dn][k] += r.bands[k] || 0; });
       }
     });
 
@@ -2798,33 +2423,28 @@ body.dark .nav-btn.active {
       return '<div class="cal-head">' + h + "</div>";
     });
     for (var b = 0; b < firstDay; b++) html.push("<div></div>");
-    var totDay = 0, totOt = 0, totNight = 0, totEarly = 0, totExt = 0;
+
+    var tots = { day: 0, ot: 0, night: 0, early: 0, ext: 0, fullday: 0, halfday: 0, holiday: 0 };
     for (var d = 1; d <= lastDate; d++) {
       var dateStr = ym + "-" + String(d).padStart(2, "0");
-      var auto = dayBands[d] || { day: 0, ot: 0, ext: 0, early: 0, night: 0 };
-      var ov = (state.sheetOverrides && state.sheetOverrides[dateStr]) || {};
-      var info = {
-        day: ov.day !== undefined && ov.day !== "" ? Number(ov.day) : auto.day,
-        ot: ov.ot !== undefined && ov.ot !== "" ? Number(ov.ot) : auto.ot,
-        ext: ov.ext !== undefined && ov.ext !== "" ? Number(ov.ext) : auto.ext,
-        early: ov.early !== undefined && ov.early !== "" ? Number(ov.early) : auto.early,
-        night: ov.night !== undefined && ov.night !== "" ? Number(ov.night) : auto.night
-      };
-      var badges = "";
-      if (info) {
-        var items = [];
-        if (info.day > 0)   items.push('<span class="cal-badge cb-day biz-only">주간 ' + info.day + '</span>');
-        if (info.early > 0) items.push('<span class="cal-badge cb-early">조출 ' + info.early + '</span>');
-        if (info.ot > 0)    items.push('<span class="cal-badge cb-ot">OT ' + info.ot + '</span>');
-        if (info.ext > 0)   items.push('<span class="cal-badge cb-ext">연장 ' + info.ext + '</span>');
-        if (info.night > 0) items.push('<span class="cal-badge cb-night">철야 ' + info.night + '</span>');
-        if (items.length) badges = '<div class="cal-badges">' + items.join("") + '</div>';
-      }
-      totDay += info.day || 0;
-      totOt += info.ot || 0;
-      totNight += info.night || 0;
-      totEarly += info.early || 0;
-      totExt += info.ext || 0;
+      var auto = dayBands[d] || { day: 0, ot: 0, ext: 0, early: 0, night: 0, fullday: 0, halfday: 0 };
+      var ov = state.sheetOverrides[dateStr] || {};
+      var info = {};
+      ["day", "ot", "ext", "early", "night", "fullday", "halfday"].forEach(function (k) {
+        info[k] = (ov[k] !== undefined && ov[k] !== "") ? Number(ov[k]) : auto[k];
+        tots[k] += info[k] || 0;
+      });
+      if (ov.holiday !== undefined && ov.holiday !== "" && !isNaN(Number(ov.holiday))) tots.holiday += Number(ov.holiday);
+
+      var items = [];
+      if (info.day > 0)     items.push('<span class="cal-badge cb-day biz-only">주간 ' + info.day + '</span>');
+      if (info.early > 0)   items.push('<span class="cal-badge cb-early">조출 ' + info.early + '</span>');
+      if (info.ot > 0)      items.push('<span class="cal-badge cb-ot">OT ' + info.ot + '</span>');
+      if (info.ext > 0)     items.push('<span class="cal-badge cb-ext">연장 ' + info.ext + '</span>');
+      if (info.night > 0)   items.push('<span class="cal-badge cb-night">철야 ' + info.night + '</span>');
+      if (info.fullday > 0) items.push('<span class="cal-badge cb-fullday">일대 ' + info.fullday + '</span>');
+      if (info.halfday > 0) items.push('<span class="cal-badge cb-halfday">반일대 ' + info.halfday + '</span>');
+      var badges = items.length ? '<div class="cal-badges">' + items.join("") + '</div>' : '';
 
       var isSel = calSelectMode && calSelectedDates[dateStr];
       html.push(
@@ -2834,33 +2454,71 @@ body.dark .nav-btn.active {
       );
     }
     document.getElementById("cal-grid").innerHTML = html.join("");
-    var calSumDay = document.getElementById("cal-sum-day");
-    if (calSumDay) calSumDay.textContent = totDay + "개";
-    document.getElementById("cal-sum-ot").textContent = totOt + "개";
-    document.getElementById("cal-sum-night").textContent = totNight + "개";
-    document.getElementById("cal-sum-early").textContent = totEarly + "개";
-    document.getElementById("cal-sum-ext").textContent = totExt + "개";
-    var totHoliday = 0;
-    for (var hd = 1; hd <= lastDate; hd++) {
-      var hKey = ym + "-" + String(hd).padStart(2, "0");
-      var hOv = state.sheetOverrides && state.sheetOverrides[hKey];
-      if (hOv && hOv.holiday !== undefined && hOv.holiday !== "" && !isNaN(Number(hOv.holiday))) {
-        totHoliday += Number(hOv.holiday);
-      }
-    }
-    var dr = state.driverRates || { ot: 30000, ext: 30000, early: 30000, night: 50000, holiday: 200000 };
-    var estPay = (totOt * parseMoney(dr.ot))
-                 + (totExt * parseMoney(dr.ext))
-                 + (totEarly * parseMoney(dr.early))
-                 + (totNight * parseMoney(dr.night))
-                 + (totHoliday * parseMoney(dr.holiday));
-    document.getElementById("cal-sum-pay").textContent = "수당 합계: " + fmtMoney(estPay) + "원";
-    if (typeof updateDriverRateTable === "function") {
-      updateDriverRateTable({ ot: totOt, ext: totExt, early: totEarly, night: totNight, holiday: totHoliday });
-    }
-    if (typeof updateCalBizRateTable === "function") {
-      updateCalBizRateTable({ day: totDay, ot: totOt, ext: totExt, early: totEarly, night: totNight, holiday: totHoliday });
-    }
+    document.getElementById("cal-sum-day").textContent = tots.day + "개";
+    document.getElementById("cal-sum-early").textContent = tots.early + "개";
+    document.getElementById("cal-sum-ot").textContent = tots.ot + "개";
+    document.getElementById("cal-sum-ext").textContent = tots.ext + "개";
+    document.getElementById("cal-sum-night").textContent = tots.night + "개";
+    document.getElementById("cal-sum-fullday").textContent = tots.fullday + "개";
+    document.getElementById("cal-sum-halfday").textContent = tots.halfday + "개";
+
+    updateDriverRateTable(tots);
+    updateCalBizRateTable(tots);
+  }
+
+  var lastDriverCounts = { ot: 0, ext: 0, early: 0, night: 0, fullday: 0, halfday: 0, holiday: 0 };
+  var dRateKeys = ["ot", "ext", "early", "night", "fullday", "halfday", "holiday"];
+  function updateDriverRateTable(counts) {
+    if (counts) lastDriverCounts = counts;
+    var sumAmt = 0;
+    dRateKeys.forEach(function (k) {
+      var cnt = Number(lastDriverCounts[k] || 0);
+      var amt = cnt * parseMoney(state.driverRates[k]);
+      sumAmt += amt;
+      var cEl = document.getElementById("dr-cnt-" + k);
+      var aEl = document.getElementById("dr-amt-" + k);
+      if (cEl) cEl.textContent = cnt;
+      if (aEl) aEl.textContent = fmtMoney(amt);
+    });
+    document.getElementById("dr-amt-total").textContent = fmtMoney(sumAmt) + "원";
+    document.getElementById("driver-rate-total-hint").textContent = "합계 " + fmtMoney(sumAmt) + "원";
+    if (state.appMode !== "biz") document.getElementById("cal-sum-pay").textContent = "수당 합계: " + fmtMoney(sumAmt) + "원";
+  }
+
+  var lastCalBizCounts = { day: 0, ot: 0, ext: 0, early: 0, night: 0, fullday: 0, halfday: 0, holiday: 0 };
+  var rateKeys = ["day", "ot", "ext", "early", "night", "fullday", "halfday", "holiday"];
+  function updateCalBizRateTable(counts) {
+    if (counts) lastCalBizCounts = counts;
+    var sumAmt = 0;
+    rateKeys.forEach(function (k) {
+      var cnt = Number(lastCalBizCounts[k] || 0);
+      var amt = cnt * parseMoney(state.bizRates[k]);
+      sumAmt += amt;
+      var cEl = document.getElementById("cbrt-cnt-" + k);
+      var aEl = document.getElementById("cbrt-amt-" + k);
+      if (cEl) cEl.textContent = cnt;
+      if (aEl) aEl.textContent = fmtMoney(amt);
+    });
+    document.getElementById("cbrt-amt-total").textContent = fmtMoney(sumAmt) + "원";
+    document.getElementById("cal-biz-rate-total-hint").textContent = "합계 " + fmtMoney(sumAmt) + "원";
+    if (state.appMode === "biz") document.getElementById("cal-sum-pay").textContent = "사업자 합계: " + fmtMoney(sumAmt) + "원";
+  }
+
+  function fitSheetToView() {
+    var wrap = document.getElementById("sheet-wrap");
+    var inner = document.getElementById("sheet-fit-inner");
+    if (!wrap || !inner) return;
+    inner.style.transform = "scale(1)";
+    wrap.style.height = "auto";
+    var availW = wrap.clientWidth - 20;
+    var natW = inner.scrollWidth;
+    var natH = inner.scrollHeight;
+    var scale = natW > availW ? Math.min(1, availW / natW) : 1;
+    var availH = window.innerHeight - 175;
+    if (availH > 320 && natH * scale > availH) scale = Math.min(scale, availH / natH);
+    scale = Math.max(0.55, Math.min(1, scale));
+    inner.style.transform = "scale(" + scale.toFixed(3) + ")";
+    wrap.style.height = Math.ceil(natH * scale + 24) + "px";
   }
 
   function formatSw(ms) {
@@ -2898,7 +2556,6 @@ body.dark .nav-btn.active {
 
     bindCollapsible("toggle-driver-rate", "body-driver-rate", "arrow-driver-rate");
     bindCollapsible("toggle-cal-biz-rate", "body-cal-biz-rate", "arrow-cal-biz-rate");
-    bindCollapsible("toggle-biz-rate", "body-biz-rate", "arrow-biz-rate");
 
     var t = todayStr();
     document.getElementById("work-date").value = t;
@@ -2907,11 +2564,11 @@ body.dark .nav-btn.active {
     document.getElementById("hdr-date-pill").textContent = t;
     document.getElementById("worker-name").value = state.worker || "";
     renderCompanyDatalist();
+    renderDriverDatalist();
     renderMiniLists();
 
     document.querySelectorAll(".ampm-bar").forEach(function (bar) {
-      var target = bar.getAttribute("data-target");
-      var mode = target === "start" ? state.startAmpm : state.endAmpm;
+      var mode = bar.getAttribute("data-target") === "start" ? state.startAmpm : state.endAmpm;
       bar.querySelectorAll(".ampm-btn").forEach(function (btn) {
         btn.classList.toggle("active", btn.getAttribute("data-ampm") === mode);
       });
@@ -2922,32 +2579,31 @@ body.dark .nav-btn.active {
     });
 
     document.getElementById("btn-mode-driver").addEventListener("click", function () {
-      state.appMode = "driver";
-      applyAppMode();
-      saveState();
-      renderCalendar();
-      renderSheet();
+      state.appMode = "driver"; applyAppMode(); saveState(); renderMiniLists(); renderRecords(); renderCalendar(); renderSheet();
     });
     document.getElementById("btn-mode-biz").addEventListener("click", function () {
-      state.appMode = "biz";
-      applyAppMode();
-      saveState();
-      renderCalendar();
-      renderSheet();
+      state.appMode = "biz"; applyAppMode(); saveState(); renderMiniLists(); renderRecords(); renderCalendar(); renderSheet();
+    });
+
+    document.getElementById("btn-add-driver-rec").addEventListener("click", function () {
+      var inp = document.getElementById("new-driver-input-rec");
+      if (addDriverName(inp.value)) { selectedRecDriver = inp.value.trim(); inp.value = ""; renderRecords(); }
+    });
+    document.getElementById("btn-add-driver-sheet").addEventListener("click", function () {
+      var inp = document.getElementById("new-driver-input-sheet");
+      if (addDriverName(inp.value)) { selectedSheetDriver = inp.value.trim(); inp.value = ""; renderSheet(); }
     });
 
     document.getElementById("btn-toggle-dark").addEventListener("click", function () {
-      state.dark = !state.dark;
-      applyDark();
-      saveState();
+      state.dark = !state.dark; applyDark(); saveState();
     });
 
-    var modal = document.getElementById("backup-modal");
+    var backupModal = document.getElementById("backup-modal");
     document.getElementById("btn-open-backup").addEventListener("click", function () {
       document.getElementById("backup-textarea").value = JSON.stringify(state);
-      modal.classList.add("open");
+      backupModal.classList.add("open");
     });
-    document.getElementById("btn-backup-close").addEventListener("click", function () { modal.classList.remove("open"); });
+    document.getElementById("btn-backup-close").addEventListener("click", function () { backupModal.classList.remove("open"); });
     document.getElementById("btn-backup-export").addEventListener("click", function () {
       var text = JSON.stringify(state);
       document.getElementById("backup-textarea").value = text;
@@ -2957,18 +2613,63 @@ body.dark .nav-btn.active {
       try {
         var parsed = JSON.parse(document.getElementById("backup-textarea").value);
         if (parsed && typeof parsed === "object") {
-          Object.assign(state, parsed);
-          saveState(); applyDark(); applyUnitUI(); renderCompanyDatalist(); renderMiniLists(); renderRecords();
-          modal.classList.remove("open");
-          alert("복원이 완료되었습니다.");
+          applySnapshot(parsed, false);
+          syncDriversFromRecords();
+          saveState(); applyDark(); applyUnitUI(); renderCompanyDatalist(); renderDriverDatalist(); renderMiniLists(); renderRecords(); renderSheet();
+          backupModal.classList.remove("open");
+          alert("기존 기록과 병합하여 복원이 완료되었습니다.");
         }
       } catch (e) { alert("백업 데이터 형식을 확인해주세요."); }
     });
 
+    var deductModal = document.getElementById("deduct-modal");
+    function updateDeductPreview() {
+      var modeEl = document.querySelector('input[name="deduct-mode"]:checked');
+      var mode = modeEl ? modeEl.value : "none";
+      document.getElementById("deduct-4ins-box").style.display = mode === "4ins" ? "block" : "none";
+      var gross = parseMoney(document.getElementById("settle-base").value)
+                + parseMoney(document.getElementById("settle-extra").value)
+                + parseMoney(document.getElementById("settle-night").value)
+                + parseMoney(document.getElementById("settle-other").value)
+                + parseMoney(document.getElementById("settle-meal").value)
+                + parseMoney(document.getElementById("settle-etc").value);
+      var ded = 0;
+      if (mode === "3.3") ded = Math.round(gross * 0.033);
+      else if (mode === "4ins") {
+        var manRaw = document.getElementById("deduct-ins-manual").value.trim();
+        if (manRaw !== "") ded = parseMoney(manRaw);
+        else ded = Math.round(gross * ((Number(document.getElementById("deduct-ins-rate").value) || 9.4) / 100));
+      }
+      document.getElementById("deduct-preview-box").textContent =
+        "세전 합계: " + fmtMoney(gross) + "원 / 공제금액: -" + fmtMoney(ded) + "원 / 최종: " + fmtMoney(Math.max(0, gross - ded)) + "원";
+    }
+    document.getElementById("btn-open-deduct").addEventListener("click", function () {
+      var mode = (state.deduction && state.deduction.mode) || "none";
+      document.querySelectorAll('input[name="deduct-mode"]').forEach(function (r) { r.checked = (r.value === mode); });
+      document.getElementById("deduct-ins-rate").value = (state.deduction && state.deduction.insRate) || 9.4;
+      document.getElementById("deduct-ins-manual").value = (state.deduction && state.deduction.insManual) || "";
+      updateDeductPreview();
+      deductModal.classList.add("open");
+    });
+    document.querySelectorAll('input[name="deduct-mode"]').forEach(function (r) { r.addEventListener("change", updateDeductPreview); });
+    document.getElementById("deduct-ins-rate").addEventListener("input", updateDeductPreview);
+    document.getElementById("deduct-ins-manual").addEventListener("input", updateDeductPreview);
+    document.getElementById("btn-deduct-apply").addEventListener("click", function () {
+      var modeEl = document.querySelector('input[name="deduct-mode"]:checked');
+      state.deduction = {
+        mode: modeEl ? modeEl.value : "none",
+        insRate: Number(document.getElementById("deduct-ins-rate").value) || 9.4,
+        insManual: document.getElementById("deduct-ins-manual").value.trim()
+      };
+      updateSheetSums();
+      saveState();
+      deductModal.classList.remove("open");
+    });
+    document.getElementById("btn-deduct-close").addEventListener("click", function () { deductModal.classList.remove("open"); });
+
     document.getElementById("btn-sw-toggle").addEventListener("click", function () {
       if (!swRunning) {
-        swRunning = true;
-        swStartedAt = Date.now() - swElapsed;
+        swRunning = true; swStartedAt = Date.now() - swElapsed;
         this.textContent = "일시정지";
         document.getElementById("sw-status").textContent = "측정 중";
         if (!document.getElementById("start-time").value) {
@@ -2981,16 +2682,13 @@ body.dark .nav-btn.active {
           document.getElementById("sw-display").textContent = formatSw(swElapsed);
         }, 250);
       } else {
-        swRunning = false;
-        clearInterval(swTimer);
+        swRunning = false; clearInterval(swTimer);
         this.textContent = "시작";
         document.getElementById("sw-status").textContent = "일시정지";
       }
     });
     document.getElementById("btn-sw-reset").addEventListener("click", function () {
-      swRunning = false;
-      clearInterval(swTimer);
-      swElapsed = 0;
+      swRunning = false; clearInterval(swTimer); swElapsed = 0;
       document.getElementById("sw-display").textContent = "00:00:00";
       document.getElementById("btn-sw-toggle").textContent = "시작";
       document.getElementById("sw-status").textContent = "대기 중";
@@ -2999,9 +2697,7 @@ body.dark .nav-btn.active {
       var now = new Date();
       var endMin = now.getHours() * 60 + now.getMinutes();
       var durMin = Math.max(1, Math.round(swElapsed / 60000));
-      if (!document.getElementById("start-time").value) {
-        document.getElementById("start-time").value = formatMin(endMin - durMin);
-      }
+      if (!document.getElementById("start-time").value) document.getElementById("start-time").value = formatMin(endMin - durMin);
       document.getElementById("end-time").value = formatMin(endMin);
       document.getElementById("sw-status").textContent = "종료 반영됨";
       updateCalcUI();
@@ -3009,10 +2705,9 @@ body.dark .nav-btn.active {
 
     document.querySelectorAll(".unit-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        state.unit = parseInt(this.getAttribute("data-unit"), 10);
-        applyUnitUI();
-        saveState();
-        updateCalcUI();
+        var val = this.getAttribute("data-unit");
+        state.unit = (val === "40" || val === "60") ? parseInt(val, 10) : val;
+        applyUnitUI(); saveState(); updateCalcUI();
       });
     });
 
@@ -3021,21 +2716,16 @@ body.dark .nav-btn.active {
       bar.querySelectorAll(".ampm-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var mode = this.getAttribute("data-ampm");
-          if (target === "start") state.startAmpm = mode;
-          else state.endAmpm = mode;
+          if (target === "start") state.startAmpm = mode; else state.endAmpm = mode;
           bar.querySelectorAll(".ampm-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
-          saveState();
-          updateCalcUI();
+          saveState(); updateCalcUI();
         });
       });
     });
 
     document.getElementById("start-time").addEventListener("input", updateCalcUI);
     document.getElementById("end-time").addEventListener("input", updateCalcUI);
-    document.getElementById("worker-name").addEventListener("input", function () {
-      state.worker = this.value;
-      saveState();
-    });
+    document.getElementById("worker-name").addEventListener("input", function () { state.worker = this.value; saveState(); });
 
     document.getElementById("btn-save-record").addEventListener("click", function () {
       var res = calculateWork();
@@ -3043,25 +2733,14 @@ body.dark .nav-btn.active {
       var dateVal = document.getElementById("work-date").value || todayStr();
       var companyVal = document.getElementById("company-name").value.trim();
       var workerVal = document.getElementById("worker-name").value.trim();
-      if (companyVal && state.companies.indexOf(companyVal) === -1) {
-        state.companies.unshift(companyVal);
-        renderCompanyDatalist();
-      }
+      if (companyVal && state.companies.indexOf(companyVal) === -1) { state.companies.unshift(companyVal); renderCompanyDatalist(); }
+      if (workerVal) addDriverName(workerVal);
       var entry = {
-        id: Date.now(),
-        date: dateVal,
-        company: companyVal,
-        worker: workerVal,
-        unit: state.unit,
-        totalMin: res.totalMin,
-        totalTimes: res.totalTimes,
-        bands: res.bands,
-        slots: res.slots
+        id: Date.now(), date: dateVal, company: companyVal, worker: workerVal,
+        unit: state.unit, totalMin: res.totalMin, totalTimes: res.totalTimes, bands: res.bands, slots: res.slots
       };
-      if (dateVal === todayStr()) state.records.unshift(entry);
-      else state.archive.unshift(entry);
-      saveState();
-      renderMiniLists();
+      if (dateVal === todayStr()) state.records.unshift(entry); else state.archive.unshift(entry);
+      saveState(); renderMiniLists();
     });
 
     document.getElementById("btn-clear-form").addEventListener("click", function () {
@@ -3087,8 +2766,7 @@ body.dark .nav-btn.active {
       if (dayBtn) {
         var dStr = dayBtn.getAttribute("data-toggle-day");
         expandedRecDays[dStr] = !expandedRecDays[dStr];
-        renderRecords();
-        return;
+        renderRecords(); return;
       }
       var idx = e.target.getAttribute("data-toggle");
       if (idx !== null) {
@@ -3097,11 +2775,9 @@ body.dark .nav-btn.active {
       }
     });
     document.getElementById("btn-share-selected").addEventListener("click", function () {
-      var lines = [];
-      var all = allRecords();
+      var lines = [], all = allRecords();
       document.querySelectorAll(".rec-check:checked").forEach(function (chk) {
-        var rid = chk.getAttribute("data-rid");
-        var r = all.find(function (item) { return String(item.id) === String(rid); });
+        var r = all.find(function (item) { return String(item.id) === String(chk.getAttribute("data-rid")); });
         if (r) lines.push(formatRecordSummaryText(r));
       });
       if (!lines.length) { alert("공유할 항목을 선택하세요."); return; }
@@ -3118,50 +2794,36 @@ body.dark .nav-btn.active {
     });
     document.getElementById("btn-delete-all").addEventListener("click", function () {
       if (!confirm("저장 기록을 모두 삭제하시겠습니까?")) return;
-      state.records = [];
-      state.archive = [];
+      state.records = []; state.archive = [];
       saveState(); renderRecords(); renderMiniLists();
     });
 
     document.getElementById("sheet-month").addEventListener("change", renderSheet);
     document.getElementById("btn-sheet-refresh").addEventListener("click", renderSheet);
+
     var captureModal = document.getElementById("capture-modal");
     var captureStage = document.getElementById("capture-stage");
-
-    function openCaptureModal() {
+    document.getElementById("btn-sheet-capture").addEventListener("click", function () {
       var orig = document.getElementById("sheet-fit-inner");
       if (!orig) return;
       var clone = orig.cloneNode(true);
       clone.removeAttribute("id");
       clone.className = "capture-clone";
       clone.style.transform = "scale(1)";
-
-      var origInputs = orig.querySelectorAll("input");
-      var cloneInputs = clone.querySelectorAll("input");
-      for (var i = 0; i < origInputs.length; i++) {
-        cloneInputs[i].value = origInputs[i].value;
-        cloneInputs[i].setAttribute("readonly", "readonly");
-      }
-
+      var oi = orig.querySelectorAll("input"), ci = clone.querySelectorAll("input");
+      for (var i = 0; i < oi.length; i++) { ci[i].value = oi[i].value; ci[i].setAttribute("readonly", "readonly"); }
       captureStage.innerHTML = "";
       captureStage.appendChild(clone);
       captureModal.classList.add("open");
-
       setTimeout(function () {
-        var availW = window.innerWidth - 16;
-        var availH = window.innerHeight - 24;
-        var natW = clone.scrollWidth || orig.scrollWidth || 360;
-        var natH = clone.scrollHeight || orig.scrollHeight || 640;
-        var scale = Math.min(availW / natW, availH / natH, 1.15);
+        var scale = Math.min((window.innerWidth - 16) / (clone.scrollWidth || 360), (window.innerHeight - 24) / (clone.scrollHeight || 640), 1.15);
         clone.style.transform = "scale(" + scale.toFixed(3) + ")";
       }, 20);
-    }
-
-    document.getElementById("btn-sheet-capture").addEventListener("click", openCaptureModal);
-    document.getElementById("btn-capture-close").addEventListener("click", function () {
-      captureModal.classList.remove("open");
-      captureStage.innerHTML = "";
     });
+    document.getElementById("btn-capture-close").addEventListener("click", function () {
+      captureModal.classList.remove("open"); captureStage.innerHTML = "";
+    });
+
     document.getElementById("sheet-tbody").addEventListener("input", function (e) {
       var skey = e.target.getAttribute("data-skey"), scol = e.target.getAttribute("data-scol");
       if (skey && scol) {
@@ -3170,557 +2832,144 @@ body.dark .nav-btn.active {
         saveState(); updateSheetSums();
       }
     });
-    function fitSheetToView() {
-      var wrap = document.getElementById("sheet-wrap");
-      var inner = document.getElementById("sheet-fit-inner");
-      if (!wrap || !inner) return;
-      inner.style.transform = "scale(1)";
-      wrap.style.height = "auto";
-      var availW = wrap.clientWidth - 20;
-      var natW = inner.scrollWidth;
-      var natH = inner.scrollHeight;
-      var scale = natW > availW ? Math.min(1, availW / natW) : 1;
-      var availH = window.innerHeight - 175;
-      if (availH > 320 && natH * scale > availH) {
-        scale = Math.min(scale, availH / natH);
-      }
-      scale = Math.max(0.55, Math.min(1, scale));
-      inner.style.transform = "scale(" + scale.toFixed(3) + ")";
-      wrap.style.height = Math.ceil(natH * scale + 24) + "px";
-    }
 
     var metaMap = {
-      "meta-car": "car", "meta-site": "site",
-      "meta-worker": "worker", "meta-phone": "phone",
+      "meta-car": "car", "meta-site": "site", "meta-worker": "worker", "meta-phone": "phone",
       "settle-base": "base", "settle-meal": "meal", "settle-room": "room", "settle-etc": "etc",
       "settle-extra": "extra", "settle-night": "night", "settle-other": "other", "settle-total": "total"
     };
     Object.keys(metaMap).forEach(function (id) {
       document.getElementById(id).addEventListener("input", function () {
         state.sheetMeta[metaMap[id]] = this.value;
-        if (id === "settle-base" || id === "settle-meal" || id === "settle-etc") {
-          updateSheetSums();
-        }
+        if (id === "settle-base" || id === "settle-meal" || id === "settle-etc") updateSheetSums();
         saveState();
       });
     });
 
-    var lastDriverCounts = { ot: 0, ext: 0, early: 0, night: 0, holiday: 0 };
-    var dRateKeys = ["ot", "ext", "early", "night", "holiday"];
-    function updateDriverRateTable(counts) {
-      if (counts) lastDriverCounts = counts;
-      if (!state.driverRates) state.driverRates = { ot: 30000, ext: 30000, early: 30000, night: 50000, holiday: 200000 };
-      var sumAmt = 0;
-      dRateKeys.forEach(function (k) {
-        var cnt = Number(lastDriverCounts[k] || 0);
-        var rate = parseMoney(state.driverRates[k]);
-        var amt = cnt * rate;
-        sumAmt += amt;
-        var cntEl = document.getElementById("dr-cnt-" + k);
-        var amtEl = document.getElementById("dr-amt-" + k);
-        if (cntEl) cntEl.textContent = cnt;
-        if (amtEl) amtEl.textContent = fmtMoney(amt);
-      });
-      var totEl = document.getElementById("dr-amt-total");
-      var hintEl = document.getElementById("driver-rate-total-hint");
-      if (totEl) totEl.textContent = fmtMoney(sumAmt) + "원";
-      if (hintEl) hintEl.textContent = "합계 " + fmtMoney(sumAmt) + "원";
-      var paySub = document.getElementById("cal-sum-pay");
-      if (paySub) paySub.textContent = "수당 합계: " + fmtMoney(sumAmt) + "원";
-    }
-
     var calEditModal = document.getElementById("cal-edit-modal");
     var editingCalDate = "";
-
     function openCalEdit(dateStr) {
       editingCalDate = dateStr;
       document.getElementById("cal-edit-title").textContent = dateStr + " 수동 입력";
-      var auto = { day: 0, ot: 0, ext: 0, early: 0, night: 0 };
+      var auto = { day: 0, ot: 0, ext: 0, early: 0, night: 0, fullday: 0, halfday: 0 };
       allRecords().forEach(function (r) {
-        if (r.date === dateStr && r.bands) {
-          auto.day += r.bands.day || 0;
-          auto.ot += r.bands.ot || 0;
-          auto.ext += r.bands.ext || 0;
-          auto.early += r.bands.early || 0;
-          auto.night += r.bands.night || 0;
-        }
+        if (r.date === dateStr && r.bands) Object.keys(auto).forEach(function (k) { auto[k] += r.bands[k] || 0; });
       });
-      var ov = (state.sheetOverrides && state.sheetOverrides[dateStr]) || {};
-      document.getElementById("ce-day").value = ov.day !== undefined ? ov.day : (auto.day || "");
-      document.getElementById("ce-ot").value = ov.ot !== undefined ? ov.ot : (auto.ot || "");
-      document.getElementById("ce-ext").value = ov.ext !== undefined ? ov.ext : (auto.ext || "");
-      document.getElementById("ce-early").value = ov.early !== undefined ? ov.early : (auto.early || "");
-      document.getElementById("ce-night").value = ov.night !== undefined ? ov.night : (auto.night || "");
+      var ov = state.sheetOverrides[dateStr] || {};
+      ["day", "ot", "ext", "early", "night", "fullday", "halfday"].forEach(function (k) {
+        document.getElementById("ce-" + k).value = ov[k] !== undefined ? ov[k] : (auto[k] || "");
+      });
       calEditModal.classList.add("open");
     }
 
     function updateCalBulkBar() {
-      var bar = document.getElementById("cal-bulk-bar");
-      var hint = document.getElementById("cal-hint");
-      var modeBtn = document.getElementById("btn-cal-select-mode");
       var cnt = Object.keys(calSelectedDates).filter(function (k) { return calSelectedDates[k]; }).length;
-      if (bar) bar.style.display = calSelectMode ? "flex" : "none";
-      if (hint) hint.style.display = calSelectMode ? "none" : "";
-      if (modeBtn) modeBtn.textContent = calSelectMode ? "선택 중" : "선택항목 비우기";
-      var cntEl = document.getElementById("cal-selected-count");
-      if (cntEl) cntEl.textContent = "선택됨: " + cnt + "일";
+      document.getElementById("cal-bulk-bar").style.display = calSelectMode ? "flex" : "none";
+      document.getElementById("cal-hint").style.display = calSelectMode ? "none" : "";
+      document.getElementById("btn-cal-select-mode").textContent = calSelectMode ? "선택 중" : "선택항목 비우기";
+      document.getElementById("cal-selected-count").textContent = "선택됨: " + cnt + "일";
     }
-
     document.getElementById("btn-cal-select-mode").addEventListener("click", function () {
-      calSelectMode = !calSelectMode;
-      if (!calSelectMode) calSelectedDates = {};
-      updateCalBulkBar();
-      renderCalendar();
+      calSelectMode = !calSelectMode; if (!calSelectMode) calSelectedDates = {}; updateCalBulkBar(); renderCalendar();
     });
-
     document.getElementById("btn-cal-cancel-mode").addEventListener("click", function () {
-      calSelectMode = false;
-      calSelectedDates = {};
-      updateCalBulkBar();
-      renderCalendar();
+      calSelectMode = false; calSelectedDates = {}; updateCalBulkBar(); renderCalendar();
     });
-
     document.getElementById("btn-cal-clear-selected").addEventListener("click", function () {
       var dates = Object.keys(calSelectedDates).filter(function (k) { return calSelectedDates[k]; });
       if (!dates.length) { alert("비울 날짜를 선택하세요."); return; }
-      if (!confirm(dates.length + "일치 달력·근무내역서 수동 입력 및 기록을 비우시겠습니까?")) return;
+      if (!confirm(dates.length + "일치 기록을 비우시겠습니까?")) return;
       var dateSet = {};
       dates.forEach(function (d) {
         dateSet[d] = true;
-        if (state.sheetOverrides && state.sheetOverrides[d]) {
-          state.sheetOverrides[d].day = "";
-          state.sheetOverrides[d].early = "";
-          state.sheetOverrides[d].ot = "";
-          state.sheetOverrides[d].ext = "";
-          state.sheetOverrides[d].night = "";
+        if (state.sheetOverrides[d]) {
+          ["day", "early", "ot", "ext", "night", "fullday", "halfday"].forEach(function (k) { state.sheetOverrides[d][k] = ""; });
         }
       });
       state.records = state.records.filter(function (r) { return !dateSet[r.date]; });
       state.archive = state.archive.filter(function (r) { return !dateSet[r.date]; });
-      calSelectedDates = {};
-      calSelectMode = false;
-      saveState();
-      updateCalBulkBar();
-      renderCalendar();
-      renderSheet();
-      renderMiniLists();
-      renderRecords();
+      calSelectedDates = {}; calSelectMode = false;
+      saveState(); updateCalBulkBar(); renderCalendar(); renderSheet(); renderMiniLists(); renderRecords();
     });
-
-    document.getElementById("cal-month").addEventListener("change", function () {
-      calSelectedDates = {};
-      updateCalBulkBar();
-      renderCalendar();
-    });
+    document.getElementById("cal-month").addEventListener("change", function () { calSelectedDates = {}; updateCalBulkBar(); renderCalendar(); });
     document.getElementById("cal-grid").addEventListener("click", function (e) {
       var btn = e.target.closest("[data-cal-date]");
       if (!btn) return;
       var ds = btn.getAttribute("data-cal-date");
       if (calSelectMode) {
-        if (calSelectedDates[ds]) delete calSelectedDates[ds];
-        else calSelectedDates[ds] = true;
-        updateCalBulkBar();
-        renderCalendar();
-      } else {
-        openCalEdit(ds);
-      }
+        if (calSelectedDates[ds]) delete calSelectedDates[ds]; else calSelectedDates[ds] = true;
+        updateCalBulkBar(); renderCalendar();
+      } else openCalEdit(ds);
     });
-    document.getElementById("btn-ce-close").addEventListener("click", function () {
-      calEditModal.classList.remove("open");
-    });
+    document.getElementById("btn-ce-close").addEventListener("click", function () { calEditModal.classList.remove("open"); });
     document.getElementById("btn-ce-clear").addEventListener("click", function () {
-      document.getElementById("ce-day").value = "";
-      document.getElementById("ce-ot").value = "";
-      document.getElementById("ce-ext").value = "";
-      document.getElementById("ce-early").value = "";
-      document.getElementById("ce-night").value = "";
+      ["day", "ot", "ext", "early", "night", "fullday", "halfday"].forEach(function (k) { document.getElementById("ce-" + k).value = ""; });
     });
     document.getElementById("btn-ce-save").addEventListener("click", function () {
       if (!editingCalDate) return;
-      if (!state.sheetOverrides) state.sheetOverrides = {};
       if (!state.sheetOverrides[editingCalDate]) state.sheetOverrides[editingCalDate] = {};
-      function toIntStr(id) {
-        var v = document.getElementById(id).value.trim();
-        if (v === "") return "";
-        var n = Math.max(0, Math.round(Number(v)));
-        return isNaN(n) ? "" : String(n);
-      }
-      state.sheetOverrides[editingCalDate].day = toIntStr("ce-day");
-      state.sheetOverrides[editingCalDate].ot = toIntStr("ce-ot");
-      state.sheetOverrides[editingCalDate].ext = toIntStr("ce-ext");
-      state.sheetOverrides[editingCalDate].early = toIntStr("ce-early");
-      state.sheetOverrides[editingCalDate].night = toIntStr("ce-night");
-      saveState();
-      calEditModal.classList.remove("open");
-      renderCalendar();
-      renderSheet();
-      renderBiz();
+      ["day", "ot", "ext", "early", "night", "fullday", "halfday"].forEach(function (k) {
+        var v = document.getElementById("ce-" + k).value.trim();
+        state.sheetOverrides[editingCalDate][k] = v === "" ? "" : String(Math.max(0, Math.round(Number(v)) || 0));
+      });
+      saveState(); calEditModal.classList.remove("open"); renderCalendar(); renderSheet();
     });
 
-    function renderBiz() {
-      var bizInput = document.getElementById("biz-month");
-      if (!bizInput) return;
-      if (!bizInput.value) bizInput.value = todayStr().slice(0, 7);
-      var ym = bizInput.value;
-      var parts = ym.split("-");
-      var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10);
-      var lastDate = new Date(y, m, 0).getDate();
-
-      var dayBands = {};
-      allRecords().forEach(function (r) {
-        if (r.date && r.date.slice(0, 7) === ym && r.bands) {
-          var dn = parseInt(r.date.slice(8, 10), 10);
-          if (!dayBands[dn]) dayBands[dn] = { day: 0, early: 0, ot: 0, ext: 0, night: 0 };
-          dayBands[dn].day += r.bands.day || 0;
-          dayBands[dn].early += r.bands.early || 0;
-          dayBands[dn].ot += r.bands.ot || 0;
-          dayBands[dn].ext += r.bands.ext || 0;
-          dayBands[dn].night += r.bands.night || 0;
-        }
-      });
-
-      var totDay = 0, totEarly = 0, totOt = 0, totExt = 0, totNight = 0;
-      var rowsHtml = "";
-      for (var d = 1; d <= lastDate; d++) {
-        var dateStr = ym + "-" + String(d).padStart(2, "0");
-        var auto = dayBands[d] || { day: 0, early: 0, ot: 0, ext: 0, night: 0 };
-        var ov = (state.sheetOverrides && state.sheetOverrides[dateStr]) || {};
-        var info = {
-          day: ov.day !== undefined && ov.day !== "" ? Number(ov.day) : auto.day,
-          early: ov.early !== undefined && ov.early !== "" ? Number(ov.early) : auto.early,
-          ot: ov.ot !== undefined && ov.ot !== "" ? Number(ov.ot) : auto.ot,
-          ext: ov.ext !== undefined && ov.ext !== "" ? Number(ov.ext) : auto.ext,
-          night: ov.night !== undefined && ov.night !== "" ? Number(ov.night) : auto.night
-        };
-        var sumD = (info.day || 0) + (info.early || 0) + (info.ot || 0) + (info.ext || 0) + (info.night || 0);
-        if (sumD === 0) continue;
-        totDay += info.day || 0;
-        totEarly += info.early || 0;
-        totOt += info.ot || 0;
-        totExt += info.ext || 0;
-        totNight += info.night || 0;
-
-        var tags = [];
-        if (info.day > 0) tags.push("주간 " + info.day);
-        if (info.early > 0) tags.push("조출 " + info.early);
-        if (info.ot > 0) tags.push("OT " + info.ot);
-        if (info.ext > 0) tags.push("연장 " + info.ext);
-        if (info.night > 0) tags.push("철야 " + info.night);
-
-        rowsHtml +=
-          '<button type="button" class="record-item" data-biz-date="' + dateStr + '" style="width:100%; text-align:left; display:flex; justify-content:space-between; align-items:center; padding:10px 12px;">' +
-            '<span style="font-size:13px; font-weight:800; color:var(--text);">' + m + '월 ' + d + '일</span>' +
-            '<span style="font-size:12px; font-weight:700; color:var(--primary);">' + tags.join(" / ") + '</span>' +
-          '</button>';
-      }
-
-      var totAll = totDay + totEarly + totOt + totExt + totNight;
-      document.getElementById("biz-sum-day").textContent = totDay;
-      document.getElementById("biz-sum-early").textContent = totEarly;
-      document.getElementById("biz-sum-ot").textContent = totOt;
-      document.getElementById("biz-sum-ext").textContent = totExt;
-      document.getElementById("biz-sum-night").textContent = totNight;
-      document.getElementById("biz-total-box").innerHTML =
-        y + "년 " + m + "월 사업자용 합계: 총 " + totAll + "타임<br>" +
-        "주간 " + totDay + " · 조출 " + totEarly + " · OT " + totOt + " · 연장 " + totExt + " · 철야 " + totNight;
-
-      var totHoliday = 0;
-      for (var hd = 1; hd <= lastDate; hd++) {
-        var hKey = ym + "-" + String(hd).padStart(2, "0");
-        var hOv = state.sheetOverrides && state.sheetOverrides[hKey];
-        if (hOv && hOv.holiday !== undefined && hOv.holiday !== "" && !isNaN(Number(hOv.holiday))) {
-          totHoliday += Number(hOv.holiday);
-        }
-      }
-
-      document.getElementById("biz-daily-list").innerHTML = rowsHtml ||
-        '<div style="text-align:center; padding:16px; color:var(--muted); font-size:13px;">해당 월의 기록이 없습니다. 달력에서 날짜를 눌러 주간·수당을 입력하세요.</div>';
-
-      updateBizRateTable({
-        day: totDay,
-        ot: totOt,
-        ext: totExt,
-        early: totEarly,
-        night: totNight,
-        holiday: totHoliday
-      });
-    }
-
-    var bizMonthEl = document.getElementById("biz-month");
-    if (bizMonthEl) {
-      bizMonthEl.value = t.slice(0, 7);
-      bizMonthEl.addEventListener("change", function () {
-        document.getElementById("cal-month").value = this.value;
-        document.getElementById("sheet-month").value = this.value;
-        renderBiz();
-      });
-    }
-    document.getElementById("btn-biz-go-cal").addEventListener("click", function () {
-      document.getElementById("cal-month").value = document.getElementById("biz-month").value;
-      switchTab("calendar");
-    });
-    document.getElementById("btn-biz-go-sheet").addEventListener("click", function () {
-      document.getElementById("sheet-month").value = document.getElementById("biz-month").value;
-      switchTab("sheet");
-    });
-    document.getElementById("btn-biz-sync-sheet").addEventListener("click", function () {
-      document.getElementById("sheet-month").value = document.getElementById("biz-month").value;
-      switchTab("sheet");
-    });
-    document.getElementById("btn-biz-share-month").addEventListener("click", function () {
-      var ym = document.getElementById("biz-month").value;
-      var parts = ym.split("-");
-      var txt = [
-        parseInt(parts[0], 10) + "년 " + parseInt(parts[1], 10) + "월 사업자용 작업 합계",
-        "주간: " + document.getElementById("biz-sum-day").textContent + "타임",
-        "조출: " + document.getElementById("biz-sum-early").textContent + "타임",
-        "OT: " + document.getElementById("biz-sum-ot").textContent + "타임",
-        "연장: " + document.getElementById("biz-sum-ext").textContent + "타임",
-        "철야: " + document.getElementById("biz-sum-night").textContent + "타임"
-      ].join("\n");
-      shareText(txt);
-    });
-    document.getElementById("biz-daily-list").addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-biz-date]");
-      if (!btn) return;
-      openCalEdit(btn.getAttribute("data-biz-date"));
-    });
-
-    var lastBizCounts = { day: 0, ot: 0, ext: 0, early: 0, night: 0, holiday: 0 };
-    var rateKeys = ["day", "ot", "ext", "early", "night", "holiday"];
-
-    function syncRateInputsFromState() {
-      if (!state.bizRates) state.bizRates = { day: 0, ot: 30000, ext: 30000, early: 30000, night: 50000, holiday: 200000 };
-      rateKeys.forEach(function (k) {
-        var inp = document.getElementById("rate-" + k);
-        if (inp) inp.value = fmtMoney(state.bizRates[k] || 0);
-      });
-    }
-
-    function updateBizRateTable(counts) {
-      if (counts) lastBizCounts = counts;
-      if (!state.bizRates) state.bizRates = { day: 0, ot: 30000, ext: 30000, early: 30000, night: 50000, holiday: 200000 };
-      var sumAmt = 0;
-      rateKeys.forEach(function (k) {
-        var cnt = Number(lastBizCounts[k] || 0);
-        var rate = parseMoney(state.bizRates[k]);
-        var amt = cnt * rate;
-        sumAmt += amt;
-        var cntEl = document.getElementById("rt-cnt-" + k);
-        var amtEl = document.getElementById("rt-amt-" + k);
-        if (cntEl) cntEl.textContent = cnt;
-        if (amtEl) amtEl.textContent = fmtMoney(amt);
-      });
-      var totEl = document.getElementById("rt-amt-total");
-      var hintEl = document.getElementById("biz-rate-total-hint");
-      if (totEl) totEl.textContent = fmtMoney(sumAmt) + "원";
-      if (hintEl) hintEl.textContent = "합계 " + fmtMoney(sumAmt) + "원";
-    }
-
-    syncRateInputsFromState();
-    rateKeys.forEach(function (k) {
-      var inp = document.getElementById("rate-" + k);
-      if (!inp) return;
-      inp.addEventListener("input", function () {
-        var raw = parseMoney(this.value);
-        state.bizRates[k] = raw;
-        saveState();
-        updateBizRateTable();
-        if (state.appMode === "biz") {
-          updateSheetSums();
-          saveState();
-        }
-      });
-      inp.addEventListener("blur", function () {
-        this.value = fmtMoney(parseMoney(this.value));
-      });
-    });
-
-    var btnRateReset = document.getElementById("btn-biz-rate-reset");
-    if (btnRateReset) {
-      btnRateReset.addEventListener("click", function () {
-        state.bizRates = { day: 0, ot: 30000, ext: 30000, early: 30000, night: 50000, holiday: 200000 };
-        saveState();
-        syncRateInputsFromState();
-        updateBizRateTable();
-      });
-    }
-
-    var btnApplySheet = document.getElementById("btn-biz-apply-sheet");
-    if (btnApplySheet) {
-      btnApplySheet.addEventListener("click", function () {
-        var r = state.bizRates || {};
-        var dayAmt = (lastBizCounts.day || 0) * parseMoney(r.day);
-        var extraAmt = (lastBizCounts.ot || 0) * parseMoney(r.ot)
-                     + (lastBizCounts.ext || 0) * parseMoney(r.ext)
-                     + (lastBizCounts.early || 0) * parseMoney(r.early);
-        var nightAmt = (lastBizCounts.night || 0) * parseMoney(r.night);
-        var holidayAmt = (lastBizCounts.holiday || 0) * parseMoney(r.holiday);
-        var totalAmt = dayAmt + extraAmt + nightAmt + holidayAmt;
-
-        state.sheetMeta.base = fmtMoney(dayAmt);
-        state.sheetMeta.extra = fmtMoney(extraAmt);
-        state.sheetMeta.night = fmtMoney(nightAmt);
-        state.sheetMeta.other = fmtMoney(holidayAmt);
-        state.sheetMeta.total = fmtMoney(totalAmt);
-        saveState();
-
-        document.getElementById("sheet-month").value = document.getElementById("biz-month").value;
-        switchTab("sheet");
-        renderSheet();
-        document.getElementById("settle-base").value = fmtMoney(dayAmt);
-        document.getElementById("settle-extra").value = fmtMoney(extraAmt);
-        document.getElementById("settle-night").value = fmtMoney(nightAmt);
-        document.getElementById("settle-other").value = fmtMoney(holidayAmt);
-        document.getElementById("settle-total").value = fmtMoney(totalAmt);
-      });
-    }
-
-    window.addEventListener("resize", function () {
-      if (document.getElementById("tab-sheet").classList.contains("active")) fitSheetToView();
-    });
-    function syncDriverRateInputs() {
-      if (!state.driverRates) state.driverRates = { ot: 30000, ext: 30000, early: 30000, night: 50000, holiday: 200000 };
+    function syncAllRateInputs() {
       dRateKeys.forEach(function (k) {
         var inp = document.getElementById("drate-" + k);
         if (inp) inp.value = fmtMoney(state.driverRates[k] || 0);
       });
-    }
-    syncDriverRateInputs();
-    dRateKeys.forEach(function (k) {
-      var inp = document.getElementById("drate-" + k);
-      if (!inp) return;
-      inp.addEventListener("input", function () {
-        state.driverRates[k] = parseMoney(this.value);
-        saveState();
-        updateDriverRateTable();
-        if (state.appMode !== "biz") {
-          updateSheetSums();
-          saveState();
-        }
-      });
-      inp.addEventListener("blur", function () {
-        this.value = fmtMoney(parseMoney(this.value));
-      });
-    });
-    var btnDrApply = document.getElementById("btn-driver-apply-sheet");
-    if (btnDrApply) {
-      btnDrApply.addEventListener("click", function () {
-        var r = state.driverRates || {};
-        var extraAmt = (lastDriverCounts.ot || 0) * parseMoney(r.ot)
-                     + (lastDriverCounts.ext || 0) * parseMoney(r.ext)
-                     + (lastDriverCounts.early || 0) * parseMoney(r.early);
-        var nightAmt = (lastDriverCounts.night || 0) * parseMoney(r.night);
-        var holidayAmt = (lastDriverCounts.holiday || 0) * parseMoney(r.holiday);
-        var baseAmt = parseMoney(state.sheetMeta.base);
-        var mealAmt = parseMoney(state.sheetMeta.meal);
-        var etcAmt = parseMoney(state.sheetMeta.etc);
-        var totalAmt = baseAmt + extraAmt + nightAmt + holidayAmt + mealAmt + etcAmt;
-
-        state.sheetMeta.extra = fmtMoney(extraAmt);
-        state.sheetMeta.night = fmtMoney(nightAmt);
-        state.sheetMeta.other = fmtMoney(holidayAmt);
-        state.sheetMeta.total = fmtMoney(totalAmt);
-        saveState();
-
-        document.getElementById("sheet-month").value = document.getElementById("cal-month").value;
-        switchTab("sheet");
-        renderSheet();
-      });
-    }
-    var btnDrReset = document.getElementById("btn-driver-rate-reset");
-    if (btnDrReset) {
-      btnDrReset.addEventListener("click", function () {
-        state.driverRates = { ot: 30000, ext: 30000, early: 30000, night: 50000, holiday: 200000 };
-        saveState();
-        syncDriverRateInputs();
-        updateDriverRateTable();
-      });
-    }
-
-    var lastCalBizCounts = { day: 0, ot: 0, ext: 0, early: 0, night: 0, holiday: 0 };
-    function syncCalBizRateInputs() {
-      if (!state.bizRates) state.bizRates = { day: 0, ot: 30000, ext: 30000, early: 30000, night: 50000, holiday: 200000 };
       rateKeys.forEach(function (k) {
         var inp = document.getElementById("cbrate-" + k);
         if (inp) inp.value = fmtMoney(state.bizRates[k] || 0);
       });
     }
-    window.updateCalBizRateTable = function (counts) {
-      if (counts) lastCalBizCounts = counts;
-      if (!state.bizRates) state.bizRates = { day: 0, ot: 30000, ext: 30000, early: 30000, night: 50000, holiday: 200000 };
-      var sumAmt = 0;
-      rateKeys.forEach(function (k) {
-        var cnt = Number(lastCalBizCounts[k] || 0);
-        var rate = parseMoney(state.bizRates[k]);
-        var amt = cnt * rate;
-        sumAmt += amt;
-        var cntEl = document.getElementById("cbrt-cnt-" + k);
-        var amtEl = document.getElementById("cbrt-amt-" + k);
-        if (cntEl) cntEl.textContent = cnt;
-        if (amtEl) amtEl.textContent = fmtMoney(amt);
+    syncAllRateInputs();
+
+    dRateKeys.forEach(function (k) {
+      var inp = document.getElementById("drate-" + k);
+      if (!inp) return;
+      inp.addEventListener("input", function () {
+        state.driverRates[k] = parseMoney(this.value);
+        saveState(); updateDriverRateTable(); if (state.appMode !== "biz") { updateSheetSums(); saveState(); }
       });
-      var totEl = document.getElementById("cbrt-amt-total");
-      var hintEl = document.getElementById("cal-biz-rate-total-hint");
-      if (totEl) totEl.textContent = fmtMoney(sumAmt) + "원";
-      if (hintEl) hintEl.textContent = "합계 " + fmtMoney(sumAmt) + "원";
-    };
-    syncCalBizRateInputs();
+      inp.addEventListener("blur", function () { this.value = fmtMoney(parseMoney(this.value)); });
+    });
     rateKeys.forEach(function (k) {
       var inp = document.getElementById("cbrate-" + k);
       if (!inp) return;
       inp.addEventListener("input", function () {
         state.bizRates[k] = parseMoney(this.value);
-        saveState();
-        syncRateInputsFromState();
-        updateBizRateTable();
-        window.updateCalBizRateTable();
-        if (state.appMode === "biz") {
-          updateSheetSums();
-          saveState();
-        }
+        saveState(); updateCalBizRateTable(); if (state.appMode === "biz") { updateSheetSums(); saveState(); }
       });
-      inp.addEventListener("blur", function () {
-        this.value = fmtMoney(parseMoney(this.value));
-      });
+      inp.addEventListener("blur", function () { this.value = fmtMoney(parseMoney(this.value)); });
     });
-    var btnCalBizReset = document.getElementById("btn-cal-biz-rate-reset");
-    if (btnCalBizReset) {
-      btnCalBizReset.addEventListener("click", function () {
-        state.bizRates = { day: 0, ot: 30000, ext: 30000, early: 30000, night: 50000, holiday: 200000 };
-        saveState();
-        syncRateInputsFromState();
-        syncCalBizRateInputs();
-        updateBizRateTable();
-        window.updateCalBizRateTable();
-      });
-    }
-    var btnCalBizApply = document.getElementById("btn-cal-biz-apply-sheet");
-    if (btnCalBizApply) {
-      btnCalBizApply.addEventListener("click", function () {
-        var r = state.bizRates || {};
-        var dayAmt = (lastCalBizCounts.day || 0) * parseMoney(r.day);
-        var extraAmt = (lastCalBizCounts.ot || 0) * parseMoney(r.ot)
-                     + (lastCalBizCounts.ext || 0) * parseMoney(r.ext)
-                     + (lastCalBizCounts.early || 0) * parseMoney(r.early);
-        var nightAmt = (lastCalBizCounts.night || 0) * parseMoney(r.night);
-        var holidayAmt = (lastCalBizCounts.holiday || 0) * parseMoney(r.holiday);
-        var totalAmt = dayAmt + extraAmt + nightAmt + holidayAmt;
 
-        state.sheetMeta.base = fmtMoney(dayAmt);
-        state.sheetMeta.extra = fmtMoney(extraAmt);
-        state.sheetMeta.night = fmtMoney(nightAmt);
-        state.sheetMeta.other = fmtMoney(holidayAmt);
-        state.sheetMeta.total = fmtMoney(totalAmt);
-        saveState();
+    document.getElementById("btn-driver-rate-reset").addEventListener("click", function () {
+      state.driverRates = Object.assign({}, DEFAULT_DRIVER_RATES); saveState(); syncAllRateInputs(); updateDriverRateTable();
+    });
+    document.getElementById("btn-driver-apply-sheet").addEventListener("click", function () {
+      document.getElementById("sheet-month").value = document.getElementById("cal-month").value;
+      switchTab("sheet");
+    });
+    document.getElementById("btn-cal-biz-rate-reset").addEventListener("click", function () {
+      state.bizRates = Object.assign({}, DEFAULT_BIZ_RATES); saveState(); syncAllRateInputs(); updateCalBizRateTable();
+    });
+    document.getElementById("btn-cal-biz-apply-sheet").addEventListener("click", function () {
+      var dayAmt = (lastCalBizCounts.day || 0) * parseMoney(state.bizRates.day);
+      state.sheetMeta.base = fmtMoney(dayAmt);
+      saveState();
+      document.getElementById("sheet-month").value = document.getElementById("cal-month").value;
+      switchTab("sheet");
+    });
 
-        document.getElementById("sheet-month").value = document.getElementById("cal-month").value;
-        switchTab("sheet");
-        renderSheet();
-      });
-    }
+    window.addEventListener("resize", function () {
+      if (document.getElementById("tab-sheet").classList.contains("active")) fitSheetToView();
+    });
 
     updateCalcUI();
+    updateDeductionStatusUI();
   }
 
   function safeInit() {
