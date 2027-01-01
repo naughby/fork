@@ -1041,6 +1041,7 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
     <div class="hdr-left">
       <h1 class="app-title" id="hdr-title">지게차 작업 계산기</h1>
       <span class="hdr-ver-pill" id="hdr-ver-pill">v19</span>
+      <span class="hdr-ver-pill" id="hdr-sync-pill" style="background:rgba(148,163,184,0.28); color:#f1f5f9; border-color:rgba(148,163,184,0.45);">동기화 대기</span>
       <span class="hdr-date-pill" id="hdr-date-pill">2027-01-01</span>
     </div>
     <div class="mode-switch" id="mode-switch" role="group" aria-label="기사용 사업자용 전환">
@@ -3829,6 +3830,29 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
   var isPulling = false;
   var hasUserEdited = false;
 
+  function setSyncPill(text, tone) {
+    var el = document.getElementById("hdr-sync-pill");
+    if (!el) return;
+    el.textContent = text;
+    if (tone === "ok") {
+      el.style.background = "rgba(22, 163, 74, 0.35)";
+      el.style.color = "#dcfce7";
+      el.style.borderColor = "rgba(134, 239, 172, 0.55)";
+    } else if (tone === "err") {
+      el.style.background = "rgba(220, 38, 38, 0.4)";
+      el.style.color = "#fee2e2";
+      el.style.borderColor = "rgba(252, 165, 165, 0.65)";
+    } else if (tone === "busy") {
+      el.style.background = "rgba(245, 158, 11, 0.35)";
+      el.style.color = "#fef3c7";
+      el.style.borderColor = "rgba(252, 211, 77, 0.6)";
+    } else {
+      el.style.background = "rgba(148, 163, 184, 0.28)";
+      el.style.color = "#f1f5f9";
+      el.style.borderColor = "rgba(148, 163, 184, 0.45)";
+    }
+  }
+
   function getGasUserKey() {
     try {
       var auth = JSON.parse(localStorage.getItem(AUTH_STORE_KEY) || "{}");
@@ -3867,12 +3891,24 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
     if (typeof renderCalendar === "function") renderCalendar();
   }
   function pullFromGas(forceRender, forceMerge) {
+    if (!getGasUserKey()) { setSyncPill("로그인필요", "idle"); return Promise.resolve(); }
     if (!hasGasConfig() || isPulling) return Promise.resolve();
     isPulling = true;
+    setSyncPill("불러오는중...", "busy");
     return fetch(buildGetUrl(), { method: "GET" })
-      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
       .then(function (res) {
-        if (!res || !res.ok || !res.state) return;
+        if (!res || !res.ok) {
+          setSyncPill("조회실패", "err");
+          return;
+        }
+        if (!res.state) {
+          setSyncPill("서버연결됨", "ok");
+          return;
+        }
         var meta = getMeta();
         var localTs = Number(meta.updatedAt || 0);
         var remoteTs = Number(res.updatedAt || 0);
@@ -3889,11 +3925,15 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
           setMeta({ updatedAt: Math.max(remoteTs, localTs), lastSync: Date.now() });
           if (forceRender) renderAllViews();
         }
+        setSyncPill("동기화됨", "ok");
       })
-      .catch(function () {})
+      .catch(function (err) {
+        setSyncPill("조회오류:" + (err && err.message ? err.message.slice(0, 12) : "ERR"), "err");
+      })
       .finally(function () { isPulling = false; });
   }
   function pushToGas(force) {
+    if (!getGasUserKey()) { setSyncPill("로그인필요", "idle"); return; }
     if (!hasGasConfig()) return;
     var hasData = (Array.isArray(state.records) && state.records.length > 0) ||
                   (Array.isArray(state.archive) && state.archive.length > 0) ||
@@ -3903,9 +3943,11 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
     var meta = getMeta();
     var nextTs = Math.max(nowTs, Number(meta.updatedAt || 0) + 1);
     setMeta({ updatedAt: nextTs, lastSync: nowTs });
+    setSyncPill("전송중...", "busy");
 
     fetch(GAS_URL, {
       method: "POST",
+      keepalive: true,
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({
         pin: GAS_PIN,
@@ -3915,16 +3957,26 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
         state: state
       })
     })
-      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
       .then(function (res) {
-        if (res && res.ok && res.conflict && res.state && typeof applySnapshot === "function") {
+        if (!res || !res.ok) {
+          setSyncPill("전송실패", "err");
+          return;
+        }
+        if (res.conflict && res.state && typeof applySnapshot === "function") {
           applySnapshot(res.state, false);
           if (typeof saveState === "function") saveState(true);
           setMeta({ updatedAt: Number(res.updatedAt || nextTs), lastSync: Date.now() });
           renderAllViews();
         }
+        setSyncPill("저장완료", "ok");
       })
-      .catch(function () {});
+      .catch(function (err) {
+        setSyncPill("전송오류:" + (err && err.message ? err.message.slice(0, 12) : "ERR"), "err");
+      });
   }
 
   var origSaveState = window.saveState;
@@ -3933,18 +3985,21 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
       origSaveState(immediate);
       if (!hasUserEdited) return;
       if (syncTimer) clearTimeout(syncTimer);
-      syncTimer = setTimeout(function () { pushToGas(false); }, immediate ? 200 : 1200);
+      syncTimer = setTimeout(function () { pushToGas(false); }, immediate ? 200 : 800);
     };
     try { window.saveState = wrappedSaveState; } catch (e) {}
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     var localEmpty = (!state.records || state.records.length === 0) && (!state.archive || state.archive.length === 0);
+    if (!getGasUserKey()) setSyncPill("로그인필요", "idle");
     setTimeout(function () { pullFromGas(true, localEmpty); }, 350);
   });
   window.__gasPullNow = pullFromGas;
+  window.__gasPushNow = pushToGas;
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden) pullFromGas(true);
+    else if (hasUserEdited) pushToGas(false);
   });
 
   window.addEventListener("click", function (e) {
