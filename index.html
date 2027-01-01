@@ -676,13 +676,13 @@ table.ot-table td input {
 }
 table.ot-table td.note-cell input { text-align: left; padding-left: 3px; }
 
-.sheet-bottom-wrap { display: grid; grid-template-columns: 1.48fr 0.72fr; gap: 12px; margin-top: 6px; align-items: start; }
-.settle-grid { width: 100%; border-collapse: collapse; font-size: 10px; color: #000000; }
+.sheet-bottom-wrap { display: grid; grid-template-columns: 1.65fr 0.65fr; gap: 10px; margin-top: 8px; align-items: start; }
+.settle-grid { width: 100%; border-collapse: collapse; font-size: 9.5px; color: #000000; table-layout: fixed; }
 .settle-grid th, .settle-grid td { border: none; padding: 3px 2px; vertical-align: bottom; }
-.settle-grid th { text-align: left; font-weight: 800; white-space: nowrap; }
-.settle-grid td { border-bottom: 1px solid #000000; }
+.settle-grid th { text-align: left; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.settle-grid td { border-bottom: 1px solid #000000; min-width: 0; }
 .settle-grid td.no-line { border-bottom: none; }
-.settle-grid input { width: 100%; border: none; text-align: right; font-size: 10px; font-weight: 800; color: #000000; background: transparent; outline: none; }
+.settle-grid input { width: 100%; min-width: 0; border: none; text-align: right; font-size: 9.5px; font-weight: 800; color: #000000; background: transparent; outline: none; font-variant-numeric: tabular-nums; letter-spacing: -0.3px; padding: 0 1px; }
 
 .final-box { border: 2px solid #000000; text-align: center; padding: 0; margin-top: 8px; }
 .final-box-title { font-size: 10px; font-weight: 800; border-bottom: 1.2px solid #000000; padding: 3px 4px; margin: 0; }
@@ -1233,20 +1233,25 @@ body.dark .capture-modal {
   margin-top: 0 !important;
 }
 
-/* ===== v21: PDF 저장(@media print) A4 세로 전용 ===== */
+/* ===== v27.2: PDF 저장(@media print) A4 세로 1장 완벽 맞춤 ===== */
 @page {
   size: A4 portrait;
-  margin: 8mm;
+  margin: 6mm;
 }
 @media print {
   .app-header, .bottom-nav, .no-print, .footer-credit, .capture-close-btn {
     display: none !important;
   }
-  body {
+  html, body {
     background: #ffffff !important;
     color: #000000 !important;
     margin: 0 !important;
     padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .container {
     max-width: 100% !important;
@@ -1264,13 +1269,64 @@ body.dark .capture-modal {
     box-shadow: none !important;
     padding: 0 !important;
     margin: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
     background: #ffffff !important;
   }
   #sheet-fit-inner {
     width: 100% !important;
+    height: auto !important;
     transform: none !important;
     margin: 0 !important;
     padding: 0 !important;
+  }
+  .sheet-title {
+    font-size: 16px !important;
+    margin: 0 0 6px !important;
+  }
+  .sheet-meta-table {
+    margin-bottom: 4px !important;
+    font-size: 10px !important;
+  }
+  table.ot-table {
+    font-size: 9.5px !important;
+  }
+  table.ot-table th,
+  table.ot-table td {
+    height: 14px !important;
+    padding: 1px 2px !important;
+    line-height: 1.1 !important;
+  }
+  table.ot-table td input {
+    font-size: 9.5px !important;
+    line-height: 1.1 !important;
+  }
+  .sheet-bottom-wrap {
+    display: grid !important;
+    grid-template-columns: 1.65fr 0.65fr !important;
+    gap: 8px !important;
+    margin-top: 6px !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  .settle-grid {
+    font-size: 9px !important;
+  }
+  .settle-grid th,
+  .settle-grid td {
+    padding: 2px 2px !important;
+  }
+  .settle-grid input {
+    font-size: 9px !important;
+  }
+  .final-box {
+    margin-top: 2px !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  .final-box input {
+    padding: 6px 4px !important;
+    font-size: 12px !important;
   }
   .capture-modal.open {
     position: static !important;
@@ -1441,7 +1497,7 @@ body.dark .admin-notice-badge { color: #fcd34d; }
   <div class="hdr-top-row">
     <div class="hdr-left" style="flex-wrap:wrap; row-gap:4px;">
       <h1 class="app-title" id="hdr-title">지게차 작업 계산기</h1>
-      <span class="hdr-ver-pill" id="hdr-ver-pill">v26.0</span>
+      <span class="hdr-ver-pill" id="hdr-ver-pill">v27.0</span>
       <span class="hdr-ver-pill" id="hdr-admin-pill" style="display:none; background:rgba(245,158,11,0.35); color:#fef3c7; border-color:rgba(252,211,77,0.75);">관리자 센터</span>
       <span class="hdr-ver-pill" id="hdr-sync-pill" style="background:rgba(148,163,184,0.28); color:#f1f5f9; border-color:rgba(148,163,184,0.45);">동기화 대기</span>
     </div>
@@ -1482,6 +1538,17 @@ body.dark .admin-notice-badge { color: #fcd34d; }
       <button type="button" class="btn-sm btn-primary" id="btn-add-driver-calc">기사 추가</button>
       <select id="calc-driver-select" class="input-box" style="width:130px; height:36px;"></select>
       <button type="button" class="btn-mini-del" id="btn-del-driver-calc">기사 삭제</button>
+    </div>
+
+    <div class="driver-bar biz-only" id="calc-forklift-bar">
+      <input type="text" id="new-forklift-ton-input" placeholder="지게차 톤수 (예: 3톤, 5톤)">
+      <button type="button" class="btn-sm btn-primary" id="btn-add-forklift-calc">지게차 추가</button>
+      <select id="calc-forklift-select" class="input-box" style="width:110px; height:36px;"></select>
+      <label style="display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:800; color:var(--text); cursor:pointer; white-space:nowrap;">
+        <input type="checkbox" id="calc-boom3-chk" style="width:16px; height:16px;">
+        <span>3단붐</span>
+      </label>
+      <button type="button" class="btn-mini-del" id="btn-del-forklift-calc">삭제</button>
     </div>
 
     <div class="unit-toggle">
@@ -1654,7 +1721,7 @@ body.dark .admin-notice-badge { color: #fcd34d; }
               <th style="width:9%;">연장</th>
               <th style="width:8%;">철야</th>
               <th style="width:12%;">휴일(특근)</th>
-              <th style="width:34%; white-space:nowrap; font-size:9px;">비고(결근,수리내역,유류비 등)</th>
+              <th style="width:34%; white-space:normal; word-break:keep-all; font-size:8px; line-height:1.15;">비고(결근,수리내역,유류비 등)</th>
             </tr>
           </thead>
           <tbody id="sheet-tbody"></tbody>
@@ -1675,9 +1742,9 @@ body.dark .admin-notice-badge { color: #fcd34d; }
         <div class="sheet-bottom-wrap">
           <table class="settle-grid">
             <tr>
-              <th style="width:18%;">기본급 :</th>
-              <td style="width:24%;"><input type="text" id="settle-base"></td>
-              <th style="width:28%; padding-left:8px;">조출,연장,OT 수당 :</th>
+              <th style="width:16%;">기본급 :</th>
+              <td style="width:28%;"><input type="text" id="settle-base"></td>
+              <th style="width:26%; padding-left:6px;">조출·연장·OT :</th>
               <td style="width:30%;"><input type="text" id="settle-extra"></td>
             </tr>
             <tr>
@@ -1827,6 +1894,10 @@ body.dark .admin-notice-badge { color: #fcd34d; }
           </span>
         </button>
         <div class="collapse-body" id="body-cal-biz-rate">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+            <span style="font-size:12px; font-weight:800; color:var(--muted);">톤수별 단가 선택:</span>
+            <select id="cbrt-forklift-select" class="input-box" style="width:130px; height:34px; font-size:12.5px;"></select>
+          </div>
           <div style="overflow-x:auto;">
             <table class="rate-table">
               <thead>
@@ -1858,6 +1929,54 @@ body.dark .admin-notice-badge { color: #fcd34d; }
           <div style="display:flex; gap:6px; justify-content:flex-end; margin-top:10px; flex-wrap:wrap;">
             <button type="button" class="btn-sm btn-outline" id="btn-cal-biz-rate-reset">기본값 복원</button>
             <button type="button" class="btn-sm btn-primary" id="btn-cal-biz-apply-sheet">월별표에 반영</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card cal-side-card biz-only" id="cal-boom3-rate-card">
+        <button type="button" class="collapse-head" id="toggle-cal-boom3-rate" aria-expanded="false" aria-controls="body-cal-boom3-rate">
+          <span class="section-title">3단붐 작업 단가표 (톤수별 · 자동계산)</span>
+          <span class="collapse-toggle-meta">
+            <span id="cal-boom3-rate-total-hint">합계 0원</span>
+            <span class="collapse-arrow" id="arrow-cal-boom3-rate">▼</span>
+          </span>
+        </button>
+        <div class="collapse-body" id="body-cal-boom3-rate">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+            <span style="font-size:12px; font-weight:800; color:var(--muted);">3단붐 톤수 선택:</span>
+            <select id="b3rt-forklift-select" class="input-box" style="width:130px; height:34px; font-size:12.5px;"></select>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="rate-table">
+              <thead>
+                <tr>
+                  <th style="width:20%;">구분</th>
+                  <th style="width:16%;">개수</th>
+                  <th style="width:32%;">단가(원)</th>
+                  <th style="width:32%;">금액(원)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>주간</strong></td><td class="rate-sub" id="b3rt-cnt-day">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="b3rate-day" placeholder="0"></td><td class="rate-amt" id="b3rt-amt-day">0</td></tr>
+                <tr><td><strong>OT</strong></td><td class="rate-sub" id="b3rt-cnt-ot">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="b3rate-ot" placeholder="40,000"></td><td class="rate-amt" id="b3rt-amt-ot">0</td></tr>
+                <tr><td><strong>연장</strong></td><td class="rate-sub" id="b3rt-cnt-ext">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="b3rate-ext" placeholder="40,000"></td><td class="rate-amt" id="b3rt-amt-ext">0</td></tr>
+                <tr><td><strong>조출</strong></td><td class="rate-sub" id="b3rt-cnt-early">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="b3rate-early" placeholder="40,000"></td><td class="rate-amt" id="b3rt-amt-early">0</td></tr>
+                <tr><td><strong>철야</strong></td><td class="rate-sub" id="b3rt-cnt-night">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="b3rate-night" placeholder="60,000"></td><td class="rate-amt" id="b3rt-amt-night">0</td></tr>
+                <tr><td><strong>일대</strong></td><td class="rate-sub" id="b3rt-cnt-fullday">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="b3rate-fullday" placeholder="0"></td><td class="rate-amt" id="b3rt-amt-fullday">0</td></tr>
+                <tr><td><strong>반일대</strong></td><td class="rate-sub" id="b3rt-cnt-halfday">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="b3rate-halfday" placeholder="0"></td><td class="rate-amt" id="b3rt-amt-halfday">0</td></tr>
+                <tr><td><strong>휴일</strong></td><td class="rate-sub" id="b3rt-cnt-holiday">0</td><td><input type="text" inputmode="numeric" class="rate-input" id="b3rate-holiday" placeholder="250,000"></td><td class="rate-amt" id="b3rt-amt-holiday">0</td></tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3" style="text-align:right; font-weight:900;">3단붐 단가 합계</td>
+                  <td class="rate-amt" id="b3rt-amt-total" style="color:var(--primary);">0</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <div style="display:flex; gap:6px; justify-content:flex-end; margin-top:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-sm btn-outline" id="btn-cal-boom3-rate-reset">기본값 복원</button>
+            <button type="button" class="btn-sm btn-primary" id="btn-cal-boom3-apply-sheet">월별표에 반영</button>
           </div>
         </div>
       </div>
@@ -3218,7 +3337,7 @@ body.dark .admin-notice-badge { color: #fcd34d; }
     var dateW = 100 - cols.reduce(function (a, c) { return a + colWidths[c]; }, 0);
 
     var theadHtml = '<tr><th style="width:' + dateW + '%;">일자</th>' + cols.map(function (c) {
-      var style = 'width:' + colWidths[c] + '%;' + (c === "note" ? ' white-space:nowrap; font-size:9px;' : '');
+      var style = 'width:' + colWidths[c] + '%;' + (c === "note" ? ' white-space:normal; word-break:keep-all; font-size:8px; line-height:1.15;' : '');
       return '<th style="' + style + '">' + colLabels[c] + '</th>';
     }).join("") + '</tr>';
     var tfootHtml = '<tr style="font-weight:800;"><td>합계</td>' + cols.map(function (c) {
@@ -3897,9 +4016,24 @@ body.dark .admin-notice-badge { color: #fcd34d; }
         var prevTitle = document.title;
         var smEl = document.getElementById("sheet-month");
         var ym = (smEl && smEl.value) ? smEl.value : "월별";
+        var wrap = document.getElementById("sheet-wrap");
+        var inner = document.getElementById("sheet-fit-inner");
+        var prevWrapH = wrap ? wrap.style.height : "";
+        var prevTransform = inner ? inner.style.transform : "";
+
+        // 인쇄 전 축소/고정높이 해제 -> 31일 + 합계 + 세부사항 + 최종청구금액 모두 노출
+        if (wrap) { wrap.style.height = "auto"; wrap.style.overflow = "visible"; }
+        if (inner) { inner.style.transform = "none"; }
+
         document.title = "근무내역서_" + ym;
         window.print();
-        setTimeout(function () { document.title = prevTitle; }, 500);
+
+        setTimeout(function () {
+          document.title = prevTitle;
+          if (wrap) { wrap.style.height = prevWrapH; wrap.style.overflow = ""; }
+          if (inner) { inner.style.transform = prevTransform; }
+          fitSheetToView();
+        }, 500);
       });
     }
 
@@ -5523,6 +5657,235 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
     });
 
     setTimeout(function () { window.__openGlobalNoticePopup(false); }, 500);
+  });
+})();
+</script>
+
+
+<script>
+(function () {
+  "use strict";
+  var STORE_KEY = "worktime_calc_state_v20";
+  var DEFAULT_FL = [
+    { id: "fl_3", name: "3톤" },
+    { id: "fl_45", name: "4.5톤" },
+    { id: "fl_7", name: "7톤" }
+  ];
+  var DEFAULT_STD_RATES = { day: 0, ot: 30000, ext: 30000, early: 30000, night: 50000, fullday: 0, halfday: 0, holiday: 200000 };
+  var DEFAULT_B3_RATES  = { day: 0, ot: 40000, ext: 40000, early: 40000, night: 60000, fullday: 0, halfday: 0, holiday: 250000 };
+  var KEYS = ["day", "ot", "ext", "early", "night", "fullday", "halfday", "holiday"];
+
+  function parseMoney(v) {
+    var n = Number(String(v || "").replace(/[^0-9-]/g, ""));
+    return isNaN(n) ? 0 : n;
+  }
+  function fmtMoney(n) {
+    return Number(n || 0).toLocaleString("ko-KR");
+  }
+  function loadState() {
+    try {
+      var s = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+      if (!Array.isArray(s.forklifts) || !s.forklifts.length) s.forklifts = DEFAULT_FL.slice();
+      if (!s.forkliftRates || typeof s.forkliftRates !== "object") s.forkliftRates = {};
+      if (!s.boom3Rates || typeof s.boom3Rates !== "object") s.boom3Rates = {};
+      return s;
+    } catch (e) {
+      return { forklifts: DEFAULT_FL.slice(), forkliftRates: {}, boom3Rates: {} };
+    }
+  }
+  function saveState(s) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  function ensureRates(s, flId, isBoom3) {
+    var map = isBoom3 ? s.boom3Rates : s.forkliftRates;
+    var def = isBoom3 ? DEFAULT_B3_RATES : DEFAULT_STD_RATES;
+    if (!map[flId] || typeof map[flId] !== "object") {
+      map[flId] = Object.assign({}, def);
+    }
+    return map[flId];
+  }
+
+  function autoFitSettleInputs() {
+    document.querySelectorAll(".settle-grid input").forEach(function (inp) {
+      var val = inp.value || "";
+      if (!val) return;
+      if (val.length >= 9) inp.style.fontSize = "8px";
+      else if (val.length >= 7) inp.style.fontSize = "8.8px";
+      else inp.style.fontSize = "9.5px";
+    });
+  }
+
+  function renderForkliftSelects(activeId) {
+    var s = loadState();
+    var opts = s.forklifts.map(function (fl) {
+      return '<option value="' + fl.id + '"' + (fl.id === activeId ? ' selected' : '') + '>' + fl.name + '</option>';
+    }).join("");
+    ["calc-forklift-select", "cbrt-forklift-select", "b3rt-forklift-select"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.innerHTML = opts;
+    });
+  }
+
+  function getSelectedFlId(selectId) {
+    var s = loadState();
+    var el = document.getElementById(selectId);
+    if (el && el.value) return el.value;
+    return (s.forklifts[0] && s.forklifts[0].id) || "fl_3";
+  }
+
+  function loadRateInputs(isBoom3) {
+    var s = loadState();
+    var flId = getSelectedFlId(isBoom3 ? "b3rt-forklift-select" : "cbrt-forklift-select");
+    var rates = ensureRates(s, flId, isBoom3);
+    var prefix = isBoom3 ? "b3rate-" : "cbrate-";
+    KEYS.forEach(function (k) {
+      var inp = document.getElementById(prefix + k);
+      if (inp) inp.value = fmtMoney(rates[k] || 0);
+    });
+    updateBoom3Table();
+  }
+
+  function updateBoom3Table() {
+    var s = loadState();
+    var flId = getSelectedFlId("b3rt-forklift-select");
+    var rates = ensureRates(s, flId, true);
+    var total = 0;
+    KEYS.forEach(function (k) {
+      var cntEl = document.getElementById("cbrt-cnt-" + k);
+      var cnt = cntEl ? (parseInt(cntEl.textContent, 10) || 0) : 0;
+      var amt = cnt * parseMoney(rates[k]);
+      total += amt;
+      var b3Cnt = document.getElementById("b3rt-cnt-" + k);
+      var b3Amt = document.getElementById("b3rt-amt-" + k);
+      if (b3Cnt) b3Cnt.textContent = cnt;
+      if (b3Amt) b3Amt.textContent = fmtMoney(amt);
+    });
+    var totEl = document.getElementById("b3rt-amt-total");
+    var hintEl = document.getElementById("cal-boom3-rate-total-hint");
+    if (totEl) totEl.textContent = fmtMoney(total) + "원";
+    if (hintEl) hintEl.textContent = "합계 " + fmtMoney(total) + "원";
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var s = loadState();
+    renderForkliftSelects((s.forklifts[0] && s.forklifts[0].id) || "fl_3");
+
+    // Collapsible toggle for 3단붐 단가표
+    var tBtn = document.getElementById("toggle-cal-boom3-rate");
+    var tBody = document.getElementById("body-cal-boom3-rate");
+    var tArr = document.getElementById("arrow-cal-boom3-rate");
+    if (tBtn && tBody) {
+      tBtn.addEventListener("click", function () {
+        var open = tBody.classList.toggle("open");
+        tBtn.classList.toggle("open", open);
+        tBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (tArr) tArr.textContent = open ? "▲" : "▼";
+        if (open) loadRateInputs(true);
+      });
+    }
+
+    // Add forklift tonnage
+    var addBtn = document.getElementById("btn-add-forklift-calc");
+    if (addBtn) {
+      addBtn.addEventListener("click", function () {
+        var inp = document.getElementById("new-forklift-ton-input");
+        var name = (inp && inp.value || "").trim();
+        if (!name) { alert("추가할 지게차 톤수를 입력하세요. (예: 3톤, 5톤, 7톤)"); return; }
+        var st = loadState();
+        if (st.forklifts.some(function (f) { return f.name === name; })) {
+          alert("이미 등록된 지게차 톤수입니다.");
+          return;
+        }
+        var newId = "fl_" + Date.now();
+        st.forklifts.push({ id: newId, name: name });
+        st.forkliftRates[newId] = Object.assign({}, DEFAULT_STD_RATES);
+        st.boom3Rates[newId] = Object.assign({}, DEFAULT_B3_RATES);
+        saveState(st);
+        inp.value = "";
+        renderForkliftSelects(newId);
+        loadRateInputs(false);
+        loadRateInputs(true);
+      });
+    }
+
+    // Delete forklift tonnage
+    var delBtn = document.getElementById("btn-del-forklift-calc");
+    if (delBtn) {
+      delBtn.addEventListener("click", function () {
+        var st = loadState();
+        if (st.forklifts.length <= 1) { alert("최소 1대의 지게차는 남아 있어야 합니다."); return; }
+        var id = getSelectedFlId("calc-forklift-select");
+        var fl = st.forklifts.find(function (f) { return f.id === id; });
+        if (!fl || !confirm("'" + fl.name + "' 지게차와 해당 단가표를 삭제할까요?")) return;
+        st.forklifts = st.forklifts.filter(function (f) { return f.id !== id; });
+        delete st.forkliftRates[id];
+        delete st.boom3Rates[id];
+        saveState(st);
+        renderForkliftSelects(st.forklifts[0].id);
+        loadRateInputs(false);
+        loadRateInputs(true);
+      });
+    }
+
+    // Select change sync
+    var cbrtSel = document.getElementById("cbrt-forklift-select");
+    if (cbrtSel) cbrtSel.addEventListener("change", function () { loadRateInputs(false); });
+    var b3rtSel = document.getElementById("b3rt-forklift-select");
+    if (b3rtSel) b3rtSel.addEventListener("change", function () { loadRateInputs(true); });
+
+    // Input listeners for per-tonnage standard & 3단붐 rates
+    KEYS.forEach(function (k) {
+      var cbInp = document.getElementById("cbrate-" + k);
+      if (cbInp) {
+        cbInp.addEventListener("input", function () {
+          var st = loadState();
+          var flId = getSelectedFlId("cbrt-forklift-select");
+          ensureRates(st, flId, false)[k] = parseMoney(this.value);
+          saveState(st);
+        });
+      }
+      var b3Inp = document.getElementById("b3rate-" + k);
+      if (b3Inp) {
+        b3Inp.addEventListener("input", function () {
+          var st = loadState();
+          var flId = getSelectedFlId("b3rt-forklift-select");
+          ensureRates(st, flId, true)[k] = parseMoney(this.value);
+          saveState(st);
+          updateBoom3Table();
+        });
+        b3Inp.addEventListener("blur", function () { this.value = fmtMoney(parseMoney(this.value)); });
+      }
+    });
+
+    // Reset & Apply buttons for 3단붐
+    var b3Reset = document.getElementById("btn-cal-boom3-rate-reset");
+    if (b3Reset) {
+      b3Reset.addEventListener("click", function () {
+        var st = loadState();
+        var flId = getSelectedFlId("b3rt-forklift-select");
+        st.boom3Rates[flId] = Object.assign({}, DEFAULT_B3_RATES);
+        saveState(st);
+        loadRateInputs(true);
+      });
+    }
+    var b3Apply = document.getElementById("btn-cal-boom3-apply-sheet");
+    if (b3Apply) {
+      b3Apply.addEventListener("click", function () {
+        var st = loadState();
+        var flId = getSelectedFlId("b3rt-forklift-select");
+        st.bizRates = Object.assign({}, ensureRates(st, flId, true));
+        saveState(st);
+        alert("선택한 톤수의 3단붐 단가가 월별표 계산 단가로 반영되었습니다.");
+        var navSheet = document.querySelector('.nav-btn[data-tab="sheet"]');
+        if (navSheet) navSheet.click();
+      });
+    }
+
+    // Auto-fit settlement inputs on capture click & sheet refresh
+    var capBtn = document.getElementById("btn-sheet-capture");
+    if (capBtn) capBtn.addEventListener("click", function () { setTimeout(autoFitSettleInputs, 10); });
+    setTimeout(autoFitSettleInputs, 300);
+    setTimeout(updateBoom3Table, 300);
   });
 })();
 </script>
