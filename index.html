@@ -132,9 +132,21 @@ button:active {
   white-space: nowrap;
 }
 
+.hdr-mode-bar {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 3px;
+}
+.hdr-mode-bar .mode-btn {
+  padding: 7px 8px;
+  font-size: 12.5px;
+  text-align: center;
+}
 .header-actions {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 6px;
   width: 100%;
 }
@@ -1273,7 +1285,120 @@ body.dark .capture-modal {
     transform: none !important;
   }
 }
+
+
+/* ===== v22: 관리자 패널 & 전체 팝업 공지 ===== */
+.admin-panel-box {
+  width: 100%;
+  max-width: 480px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--card);
+  color: var(--text);
+  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  padding: 16px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35);
+}
+.admin-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.admin-tab-btn {
+  height: 36px;
+  font-size: 12.5px;
+  font-weight: 800;
+  border-radius: 9px;
+  background: var(--card-sub);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.admin-tab-btn.active {
+  background: #d97706;
+  color: #ffffff;
+  border-color: #d97706;
+}
+.admin-section { display: none; }
+.admin-section.active { display: block; }
+.admin-notice-item {
+  background: var(--card-sub);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+}
+.admin-notice-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.admin-notice-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(217, 119, 6, 0.16);
+  color: #b45309;
+}
+body.dark .admin-notice-badge { color: #fcd34d; }
+.admin-user-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--card-sub);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.popup-notice-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--card);
+  color: var(--text);
+  border-radius: 18px;
+  border: 2px solid #f59e0b;
+  padding: 18px 16px 14px;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.4);
+}
+.popup-notice-title {
+  font-size: 16px;
+  font-weight: 900;
+  margin: 0 0 8px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.popup-notice-body {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text);
+  white-space: pre-wrap;
+  background: var(--card-sub);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  max-height: 45vh;
+  overflow-y: auto;
+}
+.popup-notice-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
 #hdr-admin-pill { cursor: pointer; }
+
 </style>
 </head>
 <body>
@@ -1313,22 +1438,23 @@ body.dark .capture-modal {
 
 <header class="app-header">
   <div class="hdr-top-row">
-    <div class="hdr-left">
+    <div class="hdr-left" style="flex-wrap:wrap; row-gap:4px;">
       <h1 class="app-title" id="hdr-title">지게차 작업 계산기</h1>
-      <span class="hdr-ver-pill" id="hdr-ver-pill">v22</span>
+      <span class="hdr-ver-pill" id="hdr-ver-pill">v23</span>
       <span class="hdr-ver-pill" id="hdr-admin-pill" style="display:none; background:rgba(245,158,11,0.35); color:#fef3c7; border-color:rgba(252,211,77,0.75);">관리자 모드</span>
       <span class="hdr-ver-pill" id="hdr-sync-pill" style="background:rgba(148,163,184,0.28); color:#f1f5f9; border-color:rgba(148,163,184,0.45);">동기화 대기</span>
-      <span class="hdr-date-pill" id="hdr-date-pill">2027-01-01</span>
     </div>
-    <div class="mode-switch" id="mode-switch" role="group" aria-label="기사용 사업자용 전환">
-      <button type="button" class="mode-btn active" data-mode="driver" id="btn-mode-driver">기사용</button>
-      <button type="button" class="mode-btn" data-mode="biz" id="btn-mode-biz">사업자용</button>
-    </div>
+    <span class="hdr-date-pill" id="hdr-date-pill">2027-01-01</span>
+  </div>
+  <div class="mode-switch hdr-mode-bar" id="mode-switch" role="group" aria-label="기사용 사업자용 전환">
+    <button type="button" class="mode-btn active" data-mode="driver" id="btn-mode-driver">기사용</button>
+    <button type="button" class="mode-btn" data-mode="biz" id="btn-mode-biz">사업자용</button>
   </div>
   <div class="header-actions">
     <button type="button" class="hdr-btn" id="btn-open-backup">백업</button>
     <button type="button" class="hdr-btn" id="btn-lock-app">로그인</button>
     <button type="button" class="hdr-btn" id="btn-toggle-dark">다크</button>
+    <button type="button" class="hdr-btn" id="btn-hdr-notice" style="background:rgba(245,158,11,0.22); border-color:rgba(252,211,77,0.55); color:#fef3c7;">공지</button>
   </div>
 </header>
 
@@ -1865,6 +1991,76 @@ body.dark .capture-modal {
     </div>
   </div>
 </div>
+
+
+<div class="modal-backdrop" id="admin-panel-modal" style="z-index: 190;">
+  <div class="admin-panel-box">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+      <h3 style="margin:0; font-size:16px; font-weight:900;">🛠️ 관리자 전용 패널</h3>
+      <button type="button" class="btn-sm btn-danger" id="btn-admin-panel-close">닫기</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button type="button" class="admin-tab-btn active" data-atab="notice">📢 팝업 공지 관리</button>
+      <button type="button" class="admin-tab-btn" data-atab="users">👥 아이디/데이터 전환</button>
+    </div>
+
+    <div class="admin-section active" id="admin-sec-notice">
+      <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">
+        등록한 공지는 앱 접속 시 <strong>팝업</strong>으로 표시되며, 아래 목록에서 언제든 수정·삭제할 수 있습니다.
+      </div>
+      <div style="margin-bottom:6px;">
+        <input type="text" id="admin-notice-title" class="input-box" placeholder="공지 제목 (예: 업데이트 안내)">
+      </div>
+      <div style="margin-bottom:8px;">
+        <textarea id="admin-notice-body" placeholder="공지 내용을 입력하세요 (줄바꿈 가능)" style="width:100%; height:90px; border:1px solid var(--border); border-radius:10px; background:var(--card-sub); color:var(--text); padding:8px; font-size:13px; resize:vertical;"></textarea>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+        <label style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; cursor:pointer;">
+          <input type="checkbox" id="admin-notice-popup" checked style="width:16px; height:16px;">
+          <span>접속 시 팝업으로 띄우기</span>
+        </label>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-sm btn-outline" id="btn-admin-notice-preview">미리보기</button>
+          <button type="button" class="btn-sm btn-primary" id="btn-admin-notice-add">공지 등록</button>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+        <span style="font-size:12.5px; font-weight:800;">등록된 공지 목록</span>
+        <button type="button" class="btn-mini-del" id="btn-admin-notice-clear">전체 삭제</button>
+      </div>
+      <div id="admin-notice-list"></div>
+    </div>
+
+    <div class="admin-section" id="admin-sec-users">
+      <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">
+        원하는 아이디를 입력해 서버(구글 시트) 데이터를 바로 불러오거나, 최근 접속 아이디로 원클릭 전환할 수 있습니다.
+      </div>
+      <div style="display:flex; gap:6px; margin-bottom:10px;">
+        <input type="text" id="admin-target-id" class="input-box" placeholder="불러올 아이디 입력">
+        <button type="button" class="btn-sm btn-primary" id="btn-admin-load-user" style="white-space:nowrap;">불러오기</button>
+      </div>
+      <div style="font-size:12.5px; font-weight:800; margin-bottom:6px;">최근 전환한 아이디</div>
+      <div id="admin-recent-users"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="popup-notice-modal" style="z-index: 250;">
+  <div class="popup-notice-card">
+    <h3 class="popup-notice-title"><span>📢</span><span id="popup-notice-title-text">공지사항</span></h3>
+    <div style="font-size:11px; color:var(--muted); margin-bottom:8px;" id="popup-notice-date-text"></div>
+    <div class="popup-notice-body" id="popup-notice-body-text"></div>
+    <div class="popup-notice-footer">
+      <label style="display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--muted); cursor:pointer;">
+        <input type="checkbox" id="popup-notice-hide-today" style="width:15px; height:15px;">
+        <span>오늘 하루 보지 않기</span>
+      </label>
+      <button type="button" class="btn-sm btn-primary" id="btn-popup-notice-close">확인</button>
+    </div>
+  </div>
+</div>
+
 <div class="capture-modal" id="capture-modal">
   <button type="button" class="capture-close-btn" id="btn-capture-close">닫기</button>
   <div class="capture-stage" id="capture-stage"></div>
@@ -4148,6 +4344,35 @@ body.dark .capture-modal {
 
     var adminNoticeBtn = document.getElementById("btn-auth-admin-notice");
     var noticeAdminModal = document.getElementById("notice-admin-modal");
+    function openNoticeAdminModal() {
+      if (!isAdminSession()) return;
+      var cur = loadGlobalNotice();
+      document.getElementById("notice-inp-title").value = (cur && cur.title) || "";
+      document.getElementById("notice-inp-days").value = (cur && cur.days) || 3;
+      document.getElementById("notice-inp-body").value = (cur && cur.body) || "";
+      hideAuthOverlay();
+      var ahModal = document.getElementById("admin-hub-modal");
+      if (ahModal) ahModal.classList.remove("open");
+      if (noticeAdminModal) noticeAdminModal.classList.add("open");
+    }
+    var hdrNoticeBtn = document.getElementById("btn-hdr-notice");
+    if (hdrNoticeBtn) {
+      hdrNoticeBtn.addEventListener("click", function () {
+        if (isAdminSession()) {
+          openNoticeAdminModal();
+        } else {
+          var n = loadGlobalNotice();
+          if (isNoticeActive(n)) openNoticePopup(true);
+          else alert("현재 등록된 전체공지가 없습니다.");
+        }
+      });
+    }
+    var ahOpenNoticeBtn = document.getElementById("btn-ah-open-notice");
+    if (ahOpenNoticeBtn) {
+      ahOpenNoticeBtn.addEventListener("click", function () {
+        openNoticeAdminModal();
+      });
+    }
     if (adminNoticeBtn && noticeAdminModal) {
       adminNoticeBtn.addEventListener("click", function () {
         if (!isAdminSession()) return;
@@ -4245,18 +4470,6 @@ body.dark .capture-modal {
     var ADMIN_SNAP_KEY = "worktime_calc_admin_snapshot_v1";
     var adminHubModal = document.getElementById("admin-hub-modal");
     var adminHubBtn = document.getElementById("btn-auth-admin-hub");
-    var hdrAdminPill = document.getElementById("hdr-admin-pill");
-    if (hdrAdminPill && adminHubModal) {
-      hdrAdminPill.title = "클릭하여 관리자 통합 관리 열기";
-      hdrAdminPill.addEventListener("click", function () {
-        if (!isAdminSession()) return;
-        renderAdminHubAccounts();
-        renderAdminHubSettle();
-        renderAdminHubRates();
-        renderAdminHubSnapInfo();
-        adminHubModal.classList.add("open");
-      });
-    }
 
     function renderAdminHubAccounts() {
       var wrap = document.getElementById("ah-accounts-list");
@@ -4743,7 +4956,236 @@ body.dark .capture-modal {
 })();
 
   
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", safeInit);
+(function () {
+  var NOTICE_STORE_KEY = "worktime_calc_notices_v22";
+  var NOTICE_HIDE_KEY = "worktime_calc_notice_hide_v22";
+  var RECENT_USERS_KEY = "worktime_calc_admin_recent_users_v22";
+  var AUTH_KEY_REF = "worktime_calc_auth_v1";
+  var ADMIN_PW_REF = "skqldi0564";
+
+  function todayYmd() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function loadNotices() {
+    try {
+      var raw = localStorage.getItem(NOTICE_STORE_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveNotices(arr) {
+    try { localStorage.setItem(NOTICE_STORE_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+  function loadHideDate() {
+    try { return localStorage.getItem(NOTICE_HIDE_KEY) || ""; } catch (e) { return ""; }
+  }
+  function saveHideDate(d) {
+    try { localStorage.setItem(NOTICE_HIDE_KEY, d); } catch (e) {}
+  }
+  function loadRecentUsers() {
+    try {
+      var raw = localStorage.getItem(RECENT_USERS_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function pushRecentUser(uid) {
+    var clean = String(uid || "").trim();
+    if (!clean) return;
+    var arr = loadRecentUsers().filter(function (x) { return x.toLowerCase() !== clean.toLowerCase(); });
+    arr.unshift(clean);
+    if (arr.length > 10) arr = arr.slice(0, 10);
+    try { localStorage.setItem(RECENT_USERS_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+  function isAdmin() {
+    try {
+      var a = JSON.parse(localStorage.getItem(AUTH_KEY_REF) || "null");
+      return !!(a && a.unlocked && a.isAdmin);
+    } catch (e) { return false; }
+  }
+  function escHtml(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function renderAdminNoticeList() {
+    var wrap = document.getElementById("admin-notice-list");
+    if (!wrap) return;
+    var arr = loadNotices();
+    if (!arr.length) {
+      wrap.innerHTML = '<div style="text-align:center; padding:12px; color:var(--muted); font-size:12px;">등록된 공지가 없습니다.</div>';
+      return;
+    }
+    wrap.innerHTML = arr.map(function (n, idx) {
+      return '<div class="admin-notice-item">' +
+        '<div class="admin-notice-head">' +
+          '<span style="font-weight:800;">' + escHtml(n.title || "공지사항") + '</span>' +
+          '<span class="admin-notice-badge">' + (n.popup ? "팝업 ON" : "팝업 OFF") + '</span>' +
+        '</div>' +
+        '<div style="font-size:11px; color:var(--muted); margin-bottom:4px;">' + escHtml(n.date || "") + '</div>' +
+        '<div style="white-space:pre-wrap; margin-bottom:8px;">' + escHtml(n.body || "") + '</div>' +
+        '<div style="display:flex; gap:6px; justify-content:flex-end;">' +
+          '<button type="button" class="btn-sm btn-outline" data-ntoggle="' + idx + '" style="padding:4px 8px; font-size:11px;">' + (n.popup ? "팝업 끄기" : "팝업 켜기") + '</button>' +
+          '<button type="button" class="btn-mini-del" data-ndel="' + idx + '">삭제</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function renderRecentUsers() {
+    var wrap = document.getElementById("admin-recent-users");
+    if (!wrap) return;
+    var arr = loadRecentUsers();
+    if (!arr.length) {
+      wrap.innerHTML = '<div style="text-align:center; padding:12px; color:var(--muted); font-size:12px;">최근 전환한 아이디가 없습니다.</div>';
+      return;
+    }
+    wrap.innerHTML = arr.map(function (u) {
+      return '<div class="admin-user-row">' +
+        '<span>' + escHtml(u) + '</span>' +
+        '<button type="button" class="btn-sm btn-primary" data-switch-uid="' + escHtml(u) + '" style="padding:4px 10px; font-size:11px;">불러오기</button>' +
+      '</div>';
+    }).join("");
+  }
+
+  function openPopupNotice(notice) {
+    if (!notice) return;
+    document.getElementById("popup-notice-title-text").textContent = notice.title || "공지사항";
+    document.getElementById("popup-notice-date-text").textContent = notice.date || "";
+    document.getElementById("popup-notice-body-text").textContent = notice.body || "";
+    document.getElementById("popup-notice-hide-today").checked = false;
+    document.getElementById("popup-notice-modal").classList.add("open");
+  }
+
+  function maybeShowPopupNotice() {
+    if (loadHideDate() === todayYmd()) return;
+    var active = loadNotices().find(function (n) { return n.popup; });
+    if (active) openPopupNotice(active);
+  }
+
+  function switchAdminTargetUser(targetId) {
+    var clean = String(targetId || "").trim();
+    if (!clean) { alert("아이디를 입력해주세요."); return; }
+    if (!isAdmin()) { alert("관리자 모드에서만 사용할 수 있습니다."); return; }
+    try {
+      localStorage.setItem(AUTH_KEY_REF, JSON.stringify({ id: clean, pw: ADMIN_PW_REF, auto: true, unlocked: true, isAdmin: true }));
+    } catch (e) {}
+    pushRecentUser(clean);
+    renderRecentUsers();
+    document.getElementById("admin-panel-modal").classList.remove("open");
+    if (typeof window.__gasPullNow === "function") window.__gasPullNow(true, true);
+    alert("관리자 모드로 [" + clean + "] 데이터를 불러옵니다.");
+  }
+
+  function openAdminPanel() {
+    if (!isAdmin()) return;
+    renderAdminNoticeList();
+    renderRecentUsers();
+    document.getElementById("admin-panel-modal").classList.add("open");
+  }
+
+  function bindAdminPanel() {
+    var pill = document.getElementById("hdr-admin-pill");
+    if (pill) {
+      pill.title = "클릭하여 관리자 패널 열기";
+      pill.addEventListener("click", openAdminPanel);
+    }
+
+    var closeBtn = document.getElementById("btn-admin-panel-close");
+    if (closeBtn) closeBtn.addEventListener("click", function () {
+      document.getElementById("admin-panel-modal").classList.remove("open");
+    });
+
+    document.querySelectorAll(".admin-tab-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var tab = this.getAttribute("data-atab");
+        document.querySelectorAll(".admin-tab-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        document.getElementById("admin-sec-notice").classList.toggle("active", tab === "notice");
+        document.getElementById("admin-sec-users").classList.toggle("active", tab === "users");
+      });
+    });
+
+    var addBtn = document.getElementById("btn-admin-notice-add");
+    if (addBtn) addBtn.addEventListener("click", function () {
+      var title = (document.getElementById("admin-notice-title").value || "").trim() || "공지사항";
+      var body = (document.getElementById("admin-notice-body").value || "").trim();
+      var popup = !!document.getElementById("admin-notice-popup").checked;
+      if (!body) { alert("공지 내용을 입력해주세요."); return; }
+      var arr = loadNotices();
+      arr.unshift({ id: Date.now(), title: title, body: body, popup: popup, date: todayYmd() });
+      saveNotices(arr);
+      saveHideDate("");
+      document.getElementById("admin-notice-title").value = "";
+      document.getElementById("admin-notice-body").value = "";
+      renderAdminNoticeList();
+      alert("공지가 등록되었습니다.");
+    });
+
+    var previewBtn = document.getElementById("btn-admin-notice-preview");
+    if (previewBtn) previewBtn.addEventListener("click", function () {
+      var title = (document.getElementById("admin-notice-title").value || "").trim() || "공지사항";
+      var body = (document.getElementById("admin-notice-body").value || "").trim() || "미리보기 내용입니다.";
+      openPopupNotice({ title: title, body: body, date: todayYmd() });
+    });
+
+    var clearBtn = document.getElementById("btn-admin-notice-clear");
+    if (clearBtn) clearBtn.addEventListener("click", function () {
+      if (!confirm("등록된 모든 공지를 삭제할까요?")) return;
+      saveNotices([]);
+      renderAdminNoticeList();
+    });
+
+    var nList = document.getElementById("admin-notice-list");
+    if (nList) nList.addEventListener("click", function (e) {
+      var delIdx = e.target.getAttribute("data-ndel");
+      if (delIdx !== null) {
+        if (!confirm("이 공지를 삭제할까요?")) return;
+        var arr = loadNotices();
+        arr.splice(parseInt(delIdx, 10), 1);
+        saveNotices(arr);
+        renderAdminNoticeList();
+        return;
+      }
+      var togIdx = e.target.getAttribute("data-ntoggle");
+      if (togIdx !== null) {
+        var arr2 = loadNotices();
+        var i = parseInt(togIdx, 10);
+        if (arr2[i]) {
+          arr2[i].popup = !arr2[i].popup;
+          saveNotices(arr2);
+          renderAdminNoticeList();
+        }
+      }
+    });
+
+    var loadUserBtn = document.getElementById("btn-admin-load-user");
+    if (loadUserBtn) loadUserBtn.addEventListener("click", function () {
+      switchAdminTargetUser(document.getElementById("admin-target-id").value);
+    });
+
+    var recentWrap = document.getElementById("admin-recent-users");
+    if (recentWrap) recentWrap.addEventListener("click", function (e) {
+      var uid = e.target.getAttribute("data-switch-uid");
+      if (uid) switchAdminTargetUser(uid);
+    });
+
+    var popClose = document.getElementById("btn-popup-notice-close");
+    if (popClose) popClose.addEventListener("click", function () {
+      if (document.getElementById("popup-notice-hide-today").checked) {
+        saveHideDate(todayYmd());
+      }
+      document.getElementById("popup-notice-modal").classList.remove("open");
+    });
+
+    // 접속 시 팝업 공지 자동 표시 (활성 팝업 공지가 있을 때)
+    setTimeout(maybeShowPopupNotice, 450);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindAdminPanel);
+  else bindAdminPanel();
+})();
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", safeInit);
   else safeInit();
 })();
 </script>
@@ -4812,6 +5254,7 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
       <h3 style="margin:0; font-size:16px; font-weight:900;" id="admin-hub-title">관리자 통합 관리</h3>
       <span class="notice-crown-pill">👑 관리자</span>
     </div>
+    <button type="button" class="btn-sm btn-primary" id="btn-ah-open-notice" style="width:100%; margin-top:10px; height:38px; background:rgba(245,158,11,0.2); color:#b45309; border:1px solid rgba(245,158,11,0.55); font-weight:900;">📢 전체공지 팝업 설정 (작성·수정·기간)</button>
     <div class="admin-hub-tabs">
       <button type="button" class="admin-hub-tab active" data-ah-tab="accounts">계정/기사</button>
       <button type="button" class="admin-hub-tab" data-ah-tab="settle">정산현황</button>
