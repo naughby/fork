@@ -1003,6 +1003,132 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
   letter-spacing: 0.2px;
 }
 
+
+/* ===== v21: 데스크톱(PC) 전용 UI 최적화 (모바일 1023px 이하 유지) ===== */
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 20px 28px 96px !important;
+  }
+  .app-header {
+    padding: 12px 28px !important;
+  }
+  .app-header-inner,
+  .bottom-nav-inner {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+  }
+  .card,
+  .sheet-wrap {
+    padding: 20px 24px !important;
+    border-radius: 16px !important;
+  }
+  .cal-grid {
+    gap: 8px !important;
+  }
+  .cal-cell {
+    min-height: 92px !important;
+    padding: 8px !important;
+  }
+  button, input, select {
+    font-size: 14px;
+  }
+  .btn-sm {
+    padding: 7px 14px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* ===== v21: 캡처 모드 A4 비율 보정 ===== */
+.capture-modal {
+  background: #e2e8f0 !important;
+  overflow: auto !important;
+  justify-content: flex-start !important;
+  padding: calc(56px + var(--safe-top)) 16px calc(24px + var(--safe-bottom)) !important;
+}
+body.dark .capture-modal {
+  background: #0f172a !important;
+}
+.capture-stage {
+  width: 100%;
+  min-height: 100%;
+  height: auto !important;
+  display: flex;
+  align-items: flex-start !important;
+  justify-content: center;
+  overflow: visible !important;
+}
+.capture-clone {
+  width: 210mm !important;
+  min-height: 297mm !important;
+  padding: 12mm 12mm !important;
+  box-sizing: border-box !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25) !important;
+  transform-origin: top center !important;
+}
+.capture-clone table {
+  width: 100% !important;
+}
+.capture-clone .sheet-title {
+  margin-top: 0 !important;
+}
+
+/* ===== v21: PDF 저장(@media print) A4 세로 전용 ===== */
+@page {
+  size: A4 portrait;
+  margin: 8mm;
+}
+@media print {
+  .app-header, .bottom-nav, .no-print, .footer-credit, .capture-close-btn {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .tab-panel {
+    display: none !important;
+  }
+  #tab-sheet {
+    display: block !important;
+  }
+  .sheet-wrap {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+  #sheet-fit-inner {
+    width: 100% !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .capture-modal.open {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  .capture-clone {
+    width: 100% !important;
+    min-height: auto !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1213,6 +1339,7 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
         <button type="button" class="btn-sm btn-outline" id="btn-sheet-refresh">자동집계</button>
         <button type="button" class="btn-sm btn-accent" id="btn-sheet-copy-summary">요약복사</button>
         <button type="button" class="btn-sm btn-primary" id="btn-sheet-capture">캡처</button>
+        <button type="button" class="btn-sm btn-outline" id="btn-sheet-pdf">PDF 저장</button>
       </div>
     </div>
 
@@ -3453,13 +3580,29 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
       captureStage.appendChild(clone);
       captureModal.classList.add("open");
       setTimeout(function () {
-        var scale = Math.min((window.innerWidth - 16) / (clone.scrollWidth || 360), (window.innerHeight - 24) / (clone.scrollHeight || 640), 1.15);
+        var cw = clone.offsetWidth || clone.scrollWidth || 794;
+        var ch = clone.offsetHeight || clone.scrollHeight || 1123;
+        var availW = Math.max(280, window.innerWidth - 32);
+        var availH = Math.max(360, window.innerHeight - 88);
+        var scale = Math.min(availW / cw, availH / ch, 1);
         clone.style.transform = "scale(" + scale.toFixed(3) + ")";
-      }, 20);
+        captureStage.style.minHeight = Math.ceil(ch * scale + 24) + "px";
+      }, 30);
     });
     document.getElementById("btn-capture-close").addEventListener("click", function () {
-      captureModal.classList.remove("open"); captureStage.innerHTML = "";
+      captureModal.classList.remove("open"); captureStage.innerHTML = ""; captureStage.style.minHeight = "";
     });
+    var btnSheetPdf = document.getElementById("btn-sheet-pdf");
+    if (btnSheetPdf) {
+      btnSheetPdf.addEventListener("click", function () {
+        var prevTitle = document.title;
+        var smEl = document.getElementById("sheet-month");
+        var ym = (smEl && smEl.value) ? smEl.value : "월별";
+        document.title = "근무내역서_" + ym;
+        window.print();
+        setTimeout(function () { document.title = prevTitle; }, 500);
+      });
+    }
 
     document.getElementById("sheet-tbody").addEventListener("input", function (e) {
       var skey = e.target.getAttribute("data-skey"), scol = e.target.getAttribute("data-scol");
