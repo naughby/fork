@@ -1235,20 +1235,23 @@ body.dark .capture-modal {
   margin-top: 0 !important;
 }
 
-/* ===== v27.2: PDF 저장(@media print) A4 세로 1장 완벽 맞춤 ===== */
+/* ===== v27.3: PDF 저장(@media print) A4 세로 1장 완벽 맞춤 & 다크모드 배경 제거 ===== */
 @page {
   size: A4 portrait;
-  margin: 6mm;
+  margin: 10mm 8mm;
 }
 @media print {
-  .app-header, .bottom-nav, .no-print, .footer-credit, .capture-close-btn {
+  .app-header, .bottom-nav, .no-print, .footer-credit, .capture-close-btn,
+  .modal-backdrop, .auth-overlay, .notice-modal-backdrop {
     display: none !important;
   }
-  html, body {
+  html, body, html.dark, body.dark {
     background: #ffffff !important;
+    background-color: #ffffff !important;
     color: #000000 !important;
     margin: 0 !important;
     padding: 0 !important;
+    width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
     overflow: visible !important;
@@ -1257,20 +1260,24 @@ body.dark .capture-modal {
   }
   .container {
     max-width: 100% !important;
+    width: 100% !important;
     padding: 0 !important;
     margin: 0 !important;
+    background: #ffffff !important;
   }
   .tab-panel {
     display: none !important;
   }
   #tab-sheet {
     display: block !important;
+    background: #ffffff !important;
   }
   .sheet-wrap {
     border: none !important;
     box-shadow: none !important;
     padding: 0 !important;
     margin: 0 !important;
+    width: 100% !important;
     height: auto !important;
     overflow: visible !important;
     background: #ffffff !important;
@@ -1281,54 +1288,93 @@ body.dark .capture-modal {
     transform: none !important;
     margin: 0 !important;
     padding: 0 !important;
+    background: #ffffff !important;
   }
   .sheet-title {
-    font-size: 16px !important;
-    margin: 0 0 6px !important;
+    font-size: 20px !important;
+    font-weight: 900 !important;
+    margin: 0 0 14px !important;
+    text-align: center !important;
+    color: #000000 !important;
   }
   .sheet-meta-table {
-    margin-bottom: 4px !important;
-    font-size: 10px !important;
+    width: 100% !important;
+    margin-bottom: 6px !important;
+    font-size: 11.5px !important;
+    color: #000000 !important;
+  }
+  .sheet-meta-table td {
+    padding: 3px 2px !important;
+  }
+  .sheet-meta-line {
+    font-size: 11.5px !important;
+    color: #000000 !important;
   }
   table.ot-table {
-    font-size: 9.5px !important;
+    width: 100% !important;
+    font-size: 10.5px !important;
+    border: 1.8px solid #000000 !important;
   }
   table.ot-table th,
   table.ot-table td {
-    height: 14px !important;
-    padding: 1px 2px !important;
-    line-height: 1.1 !important;
+    height: 22px !important;
+    padding: 2px 2px !important;
+    line-height: 1.2 !important;
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
+  }
+  table.ot-table th {
+    height: 24px !important;
+    font-size: 10.5px !important;
+    font-weight: 800 !important;
+    background: #ffffff !important;
   }
   table.ot-table td input {
-    font-size: 9.5px !important;
-    line-height: 1.1 !important;
+    font-size: 10.5px !important;
+    line-height: 1.2 !important;
+    color: #000000 !important;
+  }
+  table.ot-table tfoot tr {
+    height: 24px !important;
+    border-top: 1.6px solid #000000 !important;
+    border-bottom: 1.6px solid #000000 !important;
   }
   .sheet-bottom-wrap {
     display: grid !important;
     grid-template-columns: 1.65fr 0.65fr !important;
-    gap: 8px !important;
-    margin-top: 6px !important;
+    gap: 12px !important;
+    margin-top: 12px !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
   .settle-grid {
-    font-size: 9px !important;
+    font-size: 10.5px !important;
+    color: #000000 !important;
   }
   .settle-grid th,
   .settle-grid td {
-    padding: 2px 2px !important;
+    padding: 5px 2px !important;
   }
   .settle-grid input {
-    font-size: 9px !important;
+    font-size: 10.5px !important;
+    color: #000000 !important;
   }
   .final-box {
-    margin-top: 2px !important;
+    margin-top: 6px !important;
+    border: 2px solid #000000 !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
+  .final-box-title {
+    font-size: 11px !important;
+    padding: 4px 4px !important;
+    border-bottom: 1.2px solid #000000 !important;
+  }
   .final-box input {
-    padding: 6px 4px !important;
-    font-size: 12px !important;
+    padding: 12px 4px !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    color: #000000 !important;
   }
   .capture-modal.open {
     position: static !important;
@@ -1341,6 +1387,7 @@ body.dark .capture-modal {
     box-shadow: none !important;
     padding: 0 !important;
     transform: none !important;
+    background: #ffffff !important;
   }
 }
 
@@ -1499,7 +1546,7 @@ body.dark .admin-notice-badge { color: #fcd34d; }
   <div class="hdr-top-row">
     <div class="hdr-left" style="flex-wrap:wrap; row-gap:4px;">
       <h1 class="app-title" id="hdr-title">지게차 작업 계산기</h1>
-      <span class="hdr-ver-pill" id="hdr-ver-pill">v27.0</span>
+      <span class="hdr-ver-pill" id="hdr-ver-pill">v27.3</span>
       <span class="hdr-ver-pill" id="hdr-admin-pill" style="display:none; background:rgba(245,158,11,0.35); color:#fef3c7; border-color:rgba(252,211,77,0.75);">관리자 센터</span>
       <span class="hdr-ver-pill" id="hdr-sync-pill" style="background:rgba(148,163,184,0.28); color:#f1f5f9; border-color:rgba(148,163,184,0.45);">동기화 대기</span>
     </div>
@@ -4023,6 +4070,11 @@ body.dark .admin-notice-badge { color: #fcd34d; }
         var prevWrapH = wrap ? wrap.style.height : "";
         var prevTransform = inner ? inner.style.transform : "";
 
+        var hadHtmlDark = document.documentElement.classList.contains("dark");
+        var hadBodyDark = document.body.classList.contains("dark");
+        if (hadHtmlDark) document.documentElement.classList.remove("dark");
+        if (hadBodyDark) document.body.classList.remove("dark");
+
         // 인쇄 전 축소/고정높이 해제 -> 31일 + 합계 + 세부사항 + 최종청구금액 모두 노출
         if (wrap) { wrap.style.height = "auto"; wrap.style.overflow = "visible"; }
         if (inner) { inner.style.transform = "none"; }
@@ -4036,6 +4088,8 @@ body.dark .admin-notice-badge { color: #fcd34d; }
           }
           setTimeout(function () {
             document.title = prevTitle;
+            if (hadHtmlDark) document.documentElement.classList.add("dark");
+            if (hadBodyDark) document.body.classList.add("dark");
             if (wrap) { wrap.style.height = prevWrapH; wrap.style.overflow = ""; }
             if (inner) { inner.style.transform = prevTransform; }
             fitSheetToView();
