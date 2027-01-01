@@ -95,10 +95,17 @@ button:active {
   color: #ffffff;
   padding: calc(10px + var(--safe-top)) 14px 10px;
   display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
+}
+
+.hdr-top-row {
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
+  width: 100%;
 }
 
 .hdr-left {
@@ -126,20 +133,22 @@ button:active {
 }
 
 .header-actions {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: 100%;
 }
 
 .hdr-btn {
-  padding: 6px 8px;
-  font-size: 11.5px;
+  padding: 7px 8px;
+  font-size: 12px;
+  font-weight: 700;
   background: rgba(255, 255, 255, 0.12);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 8px;
   white-space: nowrap;
+  text-align: center;
 }
 
 .mode-switch {
@@ -852,9 +861,10 @@ body.dark .nav-btn.active { background: var(--primary); }
 }
 .auth-card {
   position: fixed;
-  top: calc(56px + var(--safe-top));
-  right: 12px;
-  width: min(320px, calc(100vw - 24px));
+  top: calc(96px + var(--safe-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(340px, calc(100vw - 24px));
   background: var(--card);
   border: 1.5px solid var(--border);
   border-radius: 16px;
@@ -863,9 +873,10 @@ body.dark .nav-btn.active { background: var(--primary); }
 }
 .auth-card::before {
   content: "";
-  position: fixed;
-  top: calc(48px + var(--safe-top));
-  right: 76px;
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  margin-left: -6px;
   width: 12px;
   height: 12px;
   background: var(--card);
@@ -965,6 +976,33 @@ body.dark .auth-btn { background: var(--primary); }
   color: var(--danger);
   text-align: center;
 }
+
+.cal-head.sun, .cal-day.sun > span:first-child { color: #dc2626; }
+.cal-head.sat, .cal-day.sat > span:first-child { color: #2563eb; }
+.cal-day.holiday > span:first-child { color: #dc2626; font-weight: 900; }
+.cal-hol-label { font-size: 9px; color: #dc2626; font-weight: 800; line-height: 1.1; margin-top: 1px; }
+body.dark .cal-head.sun, body.dark .cal-day.sun > span:first-child, body.dark .cal-day.holiday > span:first-child { color: #f87171; }
+body.dark .cal-head.sat, body.dark .cal-day.sat > span:first-child { color: #60a5fa; }
+body.dark .cal-hol-label { color: #f87171; }
+.pay-status-btn { padding: 3px 8px; font-size: 11px; font-weight: 800; border-radius: 999px; border: 1px solid var(--border); background: var(--card-sub); color: var(--muted); }
+.pay-status-btn.billed { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.pay-status-btn.paid { background: #dcfce7; color: #166534; border-color: #86efac; }
+body.dark .pay-status-btn.billed { background: #78350f; color: #fef3c7; }
+body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
+
+
+.hdr-ver-pill {
+  font-size: 10px;
+  font-weight: 800;
+  background: rgba(59, 130, 246, 0.28);
+  color: #dbeafe;
+  border: 1px solid rgba(147, 197, 253, 0.45);
+  padding: 2px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+
 </style>
 </head>
 <body>
@@ -974,7 +1012,7 @@ body.dark .auth-btn { background: var(--primary); }
       <h2 class="auth-title" id="auth-title">로그인</h2>
       <span class="auth-badge" id="auth-status-badge">미설정</span>
     </div>
-    <p class="auth-sub" id="auth-sub">회원가입 없이 원하는 아이디·비밀번호를 입력하면 저장됩니다.</p>
+    <p class="auth-sub" id="auth-sub">회원가입 없이 원하는 아이디·비밀번호를 입력하면 이 기기에 저장됩니다.<br><strong>왜 로그인 창이 있나요?</strong> 다른 사람이 내 작업 기록을 보거나 수정하지 못하도록 잠그고, 기록을 안전하게 저장·관리하기 위한 용도입니다.</p>
     <div class="auth-field">
       <label class="auth-label" for="auth-id">아이디</label>
       <input type="text" id="auth-id" class="auth-input" placeholder="아이디 입력" autocomplete="username">
@@ -999,15 +1037,18 @@ body.dark .auth-btn { background: var(--primary); }
 </div>
 
 <header class="app-header">
-  <div class="hdr-left">
-    <h1 class="app-title" id="hdr-title">지게차 작업 계산기</h1>
-    <span class="hdr-date-pill" id="hdr-date-pill">2027-01-01</span>
-  </div>
-  <div class="header-actions">
+  <div class="hdr-top-row">
+    <div class="hdr-left">
+      <h1 class="app-title" id="hdr-title">지게차 작업 계산기</h1>
+      <span class="hdr-ver-pill" id="hdr-ver-pill">v14</span>
+      <span class="hdr-date-pill" id="hdr-date-pill">2027-01-01</span>
+    </div>
     <div class="mode-switch" id="mode-switch" role="group" aria-label="기사용 사업자용 전환">
       <button type="button" class="mode-btn active" data-mode="driver" id="btn-mode-driver">기사용</button>
       <button type="button" class="mode-btn" data-mode="biz" id="btn-mode-biz">사업자용</button>
     </div>
+  </div>
+  <div class="header-actions">
     <button type="button" class="hdr-btn" id="btn-open-backup">백업</button>
     <button type="button" class="hdr-btn" id="btn-lock-app">로그인</button>
     <button type="button" class="hdr-btn" id="btn-toggle-dark">다크</button>
@@ -1175,7 +1216,8 @@ body.dark .auth-btn { background: var(--primary); }
 
     <div class="deduct-bar no-print">
       <span id="deduct-status-text">공제: 미적용</span>
-      <div style="display:flex; gap:6px;">
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <button type="button" class="pay-status-btn" id="btn-settlement-status">미정산</button>
         <button type="button" class="btn-sm btn-outline" id="btn-open-deduct">공제 선택 (3.3% / 4대보험)</button>
       </div>
     </div>
@@ -1453,7 +1495,9 @@ body.dark .auth-btn { background: var(--primary); }
     <h3 style="margin:0 0 6px; font-size:16px;">데이터 백업 / 복원</h3>
     <textarea id="backup-textarea" placeholder="여기에 백업 JSON을 붙여넣거나 내보내기를 누르세요."></textarea>
     <div style="display:flex; gap:6px; justify-content:flex-end;">
-      <button type="button" class="btn-sm btn-outline" id="btn-backup-export">내보내기</button>
+      <button type="button" class="btn-sm btn-accent" id="btn-backup-download">파일 저장(.json)</button>
+      <label class="btn-sm btn-outline" style="cursor:pointer; display:inline-flex; align-items:center;">파일 불러오기<input type="file" id="backup-file-input" accept=".json,application/json" style="display:none;"></label>
+      <button type="button" class="btn-sm btn-outline" id="btn-backup-export">복사</button>
       <button type="button" class="btn-sm btn-primary" id="btn-backup-import">복원</button>
       <button type="button" class="btn-sm btn-danger" id="btn-backup-close">닫기</button>
     </div>
@@ -1584,6 +1628,7 @@ body.dark .auth-btn { background: var(--primary); }
     sheetOverrides: {},
     sheetMeta: { worker: "", phone: "", car: "", site: "", base: "", meal: "", room: "", etc: "", extra: "", night: "", other: "", deduct: "", total: "" },
     deduction: { mode: "none", insRate: 9.4, insManual: "" },
+    settlementStatus: {},
     bizRates: Object.assign({}, DEFAULT_BIZ_RATES),
     driverRates: Object.assign({}, DEFAULT_DRIVER_RATES)
   };
@@ -1719,13 +1764,32 @@ body.dark .auth-btn { background: var(--primary); }
     runMidnightArchiveCheck();
   }
 
-  function saveState() {
+  var _saveTimer = null;
+  var _lastSafetyAt = 0;
+  function writeStateNow(forceSafety) {
     try {
       var payload = JSON.stringify(state);
       localStorage.setItem(STORE_KEY, payload);
-      localStorage.setItem(SAFETY_KEY, payload);
+      var now = Date.now();
+      if (forceSafety || now - _lastSafetyAt > 30000) {
+        localStorage.setItem(SAFETY_KEY, payload);
+        _lastSafetyAt = now;
+      }
     } catch (e) {}
   }
+  function saveState(immediate) {
+    if (immediate) {
+      if (_saveTimer) { clearTimeout(_saveTimer); _saveTimer = null; }
+      writeStateNow(true);
+      return;
+    }
+    if (_saveTimer) clearTimeout(_saveTimer);
+    _saveTimer = setTimeout(function () {
+      _saveTimer = null;
+      writeStateNow(false);
+    }, 250);
+  }
+  window.addEventListener("beforeunload", function () { writeStateNow(true); });
 
   function allRecords() { return state.records.concat(state.archive); }
 
@@ -1740,7 +1804,7 @@ body.dark .auth-btn { background: var(--primary); }
       alert("삭제할 기사를 선택하거나 이름을 입력하세요.");
       return false;
     }
-    if (!confirm("'" + name + "' 기사와 해당 기사의 모든 기록(저장기록·보관함·수동입력)을 함께 삭제하시겠습니까?\n이 작업은 되돌릴 수 없습니다.")) return false;
+    if (!confirm("[주의] '" + name + "' 기사를 삭제하면 해당 기사의 모든 기록(저장기록·보관함·수동입력)이 전부 삭제되어 복구할 수 없습니다.\n정말 삭제하시겠습니까?")) return false;
     state.drivers = state.drivers.filter(function (d) { return d !== name; });
     state.records = state.records.filter(function (r) { return (r.worker || "").trim() !== name; });
     state.archive = state.archive.filter(function (r) { return (r.worker || "").trim() !== name; });
@@ -1989,141 +2053,6 @@ body.dark .auth-btn { background: var(--primary); }
         document.getElementById("end-time").value = "";
         document.getElementById("company-name").value = "";
     
-    var AUTH_KEY = "worktime_calc_auth_v1";
-    var authOverlay = document.getElementById("auth-overlay");
-    var authCard = document.getElementById("auth-card");
-    var authIdInp = document.getElementById("auth-id");
-    var authPwInp = document.getElementById("auth-pw");
-    var authAutoChk = document.getElementById("auth-auto");
-    var authErr = document.getElementById("auth-err");
-    var authTitle = document.getElementById("auth-title");
-    var authBadge = document.getElementById("auth-status-badge");
-    var authSub = document.getElementById("auth-sub");
-    var authSubmitBtn = document.getElementById("btn-auth-submit");
-    var authCloseBtn = document.getElementById("btn-auth-close");
-    var authResetBtn = document.getElementById("btn-auth-reset");
-    var lockBtn = document.getElementById("btn-lock-app");
-
-    function loadAuth() {
-      try {
-        var raw = localStorage.getItem(AUTH_KEY);
-        if (!raw) return null;
-        var p = JSON.parse(raw);
-        return (p && p.id && p.pw) ? p : null;
-      } catch (e) { return null; }
-    }
-    function saveAuth(obj) {
-      try { localStorage.setItem(AUTH_KEY, JSON.stringify(obj)); } catch (e) {}
-    }
-    function syncLockButtonLabel() {
-      if (!lockBtn) return;
-      var saved = loadAuth();
-      if (!saved) lockBtn.textContent = "로그인";
-      else lockBtn.textContent = saved.unlocked ? "잠금" : "로그인";
-    }
-    function showAuthOverlay(focusInput) {
-      var saved = loadAuth();
-      authErr.textContent = "";
-      if (!saved) {
-        authTitle.textContent = "로그인 설정";
-        authBadge.textContent = "미설정";
-        authSub.textContent = "회원가입 없이 원하는 아이디·비번을 입력하면 저장됩니다.";
-        authSubmitBtn.textContent = "저장하고 로그인";
-        authResetBtn.style.display = "none";
-        authIdInp.value = "";
-        authPwInp.value = "";
-        authAutoChk.checked = true;
-      } else {
-        authTitle.textContent = saved.unlocked ? "계정 관리" : "로그인";
-        authBadge.textContent = saved.unlocked ? "로그인됨" : "잠김";
-        authSub.textContent = saved.unlocked
-          ? ("현재 아이디: " + saved.id + " · 잠그려면 아래 버튼을 누르세요.")
-          : "저장된 아이디와 비밀번호를 입력하세요.";
-        authSubmitBtn.textContent = saved.unlocked ? "잠금 전환" : "로그인";
-        authResetBtn.style.display = "inline-block";
-        authIdInp.value = saved.id || "";
-        authPwInp.value = "";
-        authAutoChk.checked = !!saved.auto;
-      }
-      authOverlay.classList.add("open");
-      syncLockButtonLabel();
-      if (focusInput !== false) {
-        setTimeout(function () {
-          if (saved && saved.unlocked) authPwInp.focus();
-          else authIdInp.focus();
-        }, 30);
-      }
-    }
-    function hideAuthOverlay() {
-      authOverlay.classList.remove("open");
-      authErr.textContent = "";
-    }
-    function doAuthSubmit() {
-      var saved = loadAuth();
-      if (saved && saved.unlocked) {
-        saved.unlocked = false;
-        saveAuth(saved);
-        showAuthOverlay(true);
-        return;
-      }
-      var idVal = (authIdInp.value || "").trim();
-      var pwVal = (authPwInp.value || "").trim();
-      if (!idVal || !pwVal) {
-        authErr.textContent = "아이디와 비밀번호를 모두 입력해주세요.";
-        return;
-      }
-      if (!saved) {
-        saveAuth({ id: idVal, pw: pwVal, auto: !!authAutoChk.checked, unlocked: true });
-        hideAuthOverlay();
-        syncLockButtonLabel();
-      } else {
-        if (saved.id === idVal && saved.pw === pwVal) {
-          saved.auto = !!authAutoChk.checked;
-          saved.unlocked = true;
-          saveAuth(saved);
-          hideAuthOverlay();
-          syncLockButtonLabel();
-        } else {
-          authErr.textContent = "아이디 또는 비밀번호가 일치하지 않습니다.";
-        }
-      }
-    }
-    authSubmitBtn.addEventListener("click", doAuthSubmit);
-    authCloseBtn.addEventListener("click", hideAuthOverlay);
-    authOverlay.addEventListener("click", function (e) {
-      if (e.target === authOverlay) hideAuthOverlay();
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && authOverlay.classList.contains("open")) hideAuthOverlay();
-    });
-    authIdInp.addEventListener("keydown", function (e) { if (e.key === "Enter") authPwInp.focus(); });
-    authPwInp.addEventListener("keydown", function (e) { if (e.key === "Enter") doAuthSubmit(); });
-    authResetBtn.addEventListener("click", function () {
-      if (!confirm("저장된 아이디/비밀번호를 재설정하시겠습니까?\n(작업 기록은 그대로 유지됩니다)")) return;
-      try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
-      syncLockButtonLabel();
-      showAuthOverlay(true);
-    });
-    if (lockBtn) {
-      lockBtn.addEventListener("click", function () {
-        if (authOverlay.classList.contains("open")) {
-          hideAuthOverlay();
-          return;
-        }
-        var saved = loadAuth();
-        if (saved && saved.unlocked) {
-          saved.unlocked = false;
-          saveAuth(saved);
-        }
-        showAuthOverlay(true);
-      });
-    }
-    syncLockButtonLabel();
-    var curAuth = loadAuth();
-    if (!curAuth || (!curAuth.auto && !curAuth.unlocked)) {
-      showAuthOverlay(false);
-    }
-
     updateCalcUI();
       };
     }
@@ -2489,7 +2418,7 @@ body.dark .auth-btn { background: var(--primary); }
       saveState(); renderMiniLists();
     };
     var delAll = document.getElementById("btn-mini-del-all-rec");
-    if (delAll) delAll.onclick = function () { if (!confirm("오늘 저장 기록을 모두 삭제하시겠습니까?")) return; state.records = []; saveState(); renderMiniLists(); };
+    if (delAll) delAll.onclick = function () { if (!confirm("[전체 삭제 확인]\n오늘 저장 기록을 모두 삭제합니다. 되돌릴 수 없습니다.\n정말 삭제하시겠습니까?")) return; state.records = []; saveState(); renderMiniLists(); };
     var selAll = document.getElementById("mini-select-all-rec");
     if (selAll) selAll.onchange = function () {
       var checked = this.checked;
@@ -2520,7 +2449,7 @@ body.dark .auth-btn { background: var(--primary); }
     };
     var delAllArc = document.getElementById("btn-mini-del-all-arc");
     if (delAllArc) delAllArc.onclick = function () {
-      if (!confirm("선택한 조건의 보관 기록을 모두 삭제하시겠습니까?")) return;
+      if (!confirm("[전체 삭제 확인]\n선택한 조건의 보관함 기록을 모두 삭제합니다. 되돌릴 수 없습니다.\n정말 삭제하시겠습니까?")) return;
       state.archive = state.archive.filter(function (r) {
         var sameM = (r.date || "").slice(0, 7) === selectedArchiveMonth;
         var sameD = matchDriver(r, state.appMode === "biz" ? selectedArchiveDriver : "ALL");
@@ -2927,8 +2856,19 @@ body.dark .auth-btn { background: var(--primary); }
       }
     });
 
-    var html = ["일", "월", "화", "수", "목", "금", "토"].map(function (h) {
-      return '<div class="cal-head">' + h + "</div>";
+    var KR_HOLIDAYS = {
+      "2026-01-01": "신정", "2026-02-16": "설날", "2026-02-17": "설날", "2026-02-18": "설날",
+      "2026-03-01": "삼일절", "2026-03-02": "대체휴일", "2026-05-05": "어린이날", "2026-05-24": "석가탄신일", "2026-05-25": "대체휴일",
+      "2026-06-06": "현충일", "2026-08-15": "광복절", "2026-08-17": "대체휴일",
+      "2026-09-24": "추석", "2026-09-25": "추석", "2026-09-26": "추석", "2026-10-03": "개천절", "2026-10-05": "대체휴일", "2026-10-09": "한글날", "2026-12-25": "성탄절",
+      "2027-01-01": "신정", "2027-02-06": "설날", "2027-02-07": "설날", "2027-02-08": "설날", "2027-02-09": "대체휴일",
+      "2027-03-01": "삼일절", "2027-05-05": "어린이날", "2027-05-13": "석가탄신일",
+      "2027-06-06": "현충일", "2027-08-15": "광복절", "2027-08-16": "대체휴일",
+      "2027-09-14": "추석", "2027-09-15": "추석", "2027-09-16": "추석", "2027-10-03": "개천절", "2027-10-04": "대체휴일", "2027-10-09": "한글날", "2027-10-11": "대체휴일", "2027-12-25": "성탄절", "2027-12-27": "대체휴일"
+    };
+    var html = ["일", "월", "화", "수", "목", "금", "토"].map(function (h, i) {
+      var cls = i === 0 ? " sun" : (i === 6 ? " sat" : "");
+      return '<div class="cal-head' + cls + '">' + h + "</div>";
     });
     for (var b = 0; b < firstDay; b++) html.push("<div></div>");
 
@@ -2955,9 +2895,13 @@ body.dark .auth-btn { background: var(--primary); }
       var badges = items.length ? '<div class="cal-badges">' + items.join("") + '</div>' : '';
 
       var isSel = calSelectMode && calSelectedDates[dateStr];
+      var dow = new Date(y, m - 1, d).getDay();
+      var holName = KR_HOLIDAYS[dateStr] || "";
+      var dayCls = (dow === 0 ? " sun" : (dow === 6 ? " sat" : "")) + (holName ? " holiday" : "");
+      var holHtml = holName ? '<span class="cal-hol-label">' + holName + '</span>' : '';
       html.push(
-        '<button type="button" class="cal-day' + (isSel ? ' selected' : '') + '" data-cal-date="' + dateStr + '">' +
-          "<span>" + d + "</span>" + badges +
+        '<button type="button" class="cal-day' + dayCls + (isSel ? ' selected' : '') + '" data-cal-date="' + dateStr + '">' +
+          '<span>' + d + holHtml + '</span>' + badges +
         "</button>"
       );
     }
@@ -3438,7 +3382,7 @@ body.dark .auth-btn { background: var(--primary); }
       saveState(); renderRecords(); renderMiniLists();
     });
     document.getElementById("btn-delete-all").addEventListener("click", function () {
-      if (!confirm("저장 기록을 모두 삭제하시겠습니까?")) return;
+      if (!confirm("[전체 삭제 확인]\n저장 기록과 월별 보관함의 모든 기록이 삭제됩니다. 되돌릴 수 없습니다.\n정말 삭제하시겠습니까?")) return;
       state.records = []; state.archive = [];
       saveState(); renderRecords(); renderMiniLists();
     });
@@ -3558,8 +3502,15 @@ body.dark .auth-btn { background: var(--primary); }
           ["day", "early", "ot", "ext", "night", "fullday", "halfday"].forEach(function (k) { state.sheetOverrides[clrKey][k] = ""; });
         }
       });
-      state.records = state.records.filter(function (r) { return !dateSet[r.date]; });
-      state.archive = state.archive.filter(function (r) { return !dateSet[r.date]; });
+      var onlyTargetDriver = (state.appMode === "biz" && selectedCalDriver && selectedCalDriver !== "ALL");
+      state.records = state.records.filter(function (r) {
+        if (!dateSet[r.date]) return true;
+        return onlyTargetDriver ? !matchDriver(r, selectedCalDriver) : false;
+      });
+      state.archive = state.archive.filter(function (r) {
+        if (!dateSet[r.date]) return true;
+        return onlyTargetDriver ? !matchDriver(r, selectedCalDriver) : false;
+      });
       calSelectedDates = {}; calSelectMode = false;
       saveState(); updateCalBulkBar(); renderCalendar(); renderSheet(); renderMiniLists(); renderRecords();
     });
@@ -3640,6 +3591,204 @@ body.dark .auth-btn { background: var(--primary); }
     window.addEventListener("resize", function () {
       if (document.getElementById("tab-sheet").classList.contains("active")) fitSheetToView();
     });
+
+    var AUTH_KEY = "worktime_calc_auth_v1";
+    var authOverlay = document.getElementById("auth-overlay");
+    var authCard = document.getElementById("auth-card");
+    var authIdInp = document.getElementById("auth-id");
+    var authPwInp = document.getElementById("auth-pw");
+    var authAutoChk = document.getElementById("auth-auto");
+    var authErr = document.getElementById("auth-err");
+    var authTitle = document.getElementById("auth-title");
+    var authBadge = document.getElementById("auth-status-badge");
+    var authSub = document.getElementById("auth-sub");
+    var authSubmitBtn = document.getElementById("btn-auth-submit");
+    var authCloseBtn = document.getElementById("btn-auth-close");
+    var authResetBtn = document.getElementById("btn-auth-reset");
+    var lockBtn = document.getElementById("btn-lock-app");
+
+    function loadAuth() {
+      try {
+        var raw = localStorage.getItem(AUTH_KEY);
+        if (!raw) return null;
+        var p = JSON.parse(raw);
+        return (p && p.id && p.pw) ? p : null;
+      } catch (e) { return null; }
+    }
+    function saveAuth(obj) {
+      try { localStorage.setItem(AUTH_KEY, JSON.stringify(obj)); } catch (e) {}
+    }
+    function syncLockButtonLabel() {
+      if (!lockBtn) return;
+      var saved = loadAuth();
+      if (!saved) lockBtn.textContent = "로그인";
+      else lockBtn.textContent = saved.unlocked ? "잠금" : "로그인";
+    }
+    function showAuthOverlay(focusInput) {
+      var saved = loadAuth();
+      authErr.textContent = "";
+      if (!saved) {
+        authTitle.textContent = "로그인 설정";
+        authBadge.textContent = "미설정";
+        authSub.innerHTML =
+          "회원가입 없이 원하는 아이디·비밀번호를 입력하면 이 기기에 저장됩니다.<br>" +
+          "<strong>왜 로그인 창이 있나요?</strong> 다른 사람이 내 작업 기록을 보거나 수정하지 못하도록 잠그고, 기록을 안전하게 저장·관리하기 위한 용도입니다.";
+        authSubmitBtn.textContent = "저장하고 로그인";
+        authResetBtn.style.display = "none";
+        authIdInp.value = "";
+        authPwInp.value = "";
+        authAutoChk.checked = true;
+      } else {
+        authTitle.textContent = saved.unlocked ? "계정 관리" : "로그인";
+        authBadge.textContent = saved.unlocked ? "로그인됨" : "잠김";
+        authSub.innerHTML = saved.unlocked
+          ? ("현재 아이디: <strong>" + saved.id + "</strong> · 작업 기록은 이 기기에 자동 저장되며, 잠그려면 아래 버튼을 누르세요.")
+          : "<strong>왜 로그인 창이 있나요?</strong> 회원가입 없는 개인 저장·잠금용입니다.<br>저장된 아이디와 비밀번호를 입력하면 잠금이 해제됩니다.";
+        authSubmitBtn.textContent = saved.unlocked ? "잠금 전환" : "로그인";
+        authResetBtn.style.display = "inline-block";
+        authIdInp.value = saved.id || "";
+        authPwInp.value = "";
+        authAutoChk.checked = !!saved.auto;
+      }
+      authOverlay.classList.add("open");
+      syncLockButtonLabel();
+      if (focusInput !== false) {
+        setTimeout(function () {
+          if (saved && saved.unlocked) authPwInp.focus();
+          else authIdInp.focus();
+        }, 30);
+      }
+    }
+    function hideAuthOverlay() {
+      authOverlay.classList.remove("open");
+      authErr.textContent = "";
+    }
+    function doAuthSubmit() {
+      var saved = loadAuth();
+      if (saved && saved.unlocked) {
+        saved.unlocked = false;
+        saveAuth(saved);
+        showAuthOverlay(true);
+        return;
+      }
+      var idVal = (authIdInp.value || "").trim();
+      var pwVal = (authPwInp.value || "").trim();
+      if (!idVal || !pwVal) {
+        authErr.textContent = "아이디와 비밀번호를 모두 입력해주세요.";
+        return;
+      }
+      if (!saved) {
+        saveAuth({ id: idVal, pw: pwVal, auto: !!authAutoChk.checked, unlocked: true });
+        hideAuthOverlay();
+        syncLockButtonLabel();
+      } else {
+        if (saved.id === idVal && saved.pw === pwVal) {
+          saved.auto = !!authAutoChk.checked;
+          saved.unlocked = true;
+          saveAuth(saved);
+          hideAuthOverlay();
+          syncLockButtonLabel();
+        } else {
+          authErr.textContent = "아이디 또는 비밀번호가 일치하지 않습니다.";
+        }
+      }
+    }
+    authSubmitBtn.addEventListener("click", doAuthSubmit);
+    authCloseBtn.addEventListener("click", hideAuthOverlay);
+    authOverlay.addEventListener("click", function (e) {
+      if (e.target === authOverlay) hideAuthOverlay();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && authOverlay.classList.contains("open")) hideAuthOverlay();
+    });
+    authIdInp.addEventListener("keydown", function (e) { if (e.key === "Enter") authPwInp.focus(); });
+    authPwInp.addEventListener("keydown", function (e) { if (e.key === "Enter") doAuthSubmit(); });
+    authResetBtn.addEventListener("click", function () {
+      if (!confirm("저장된 아이디/비밀번호를 재설정하시겠습니까?\n(작업 기록은 그대로 유지됩니다)")) return;
+      try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+      syncLockButtonLabel();
+      showAuthOverlay(true);
+    });
+    if (lockBtn) {
+      lockBtn.addEventListener("click", function () {
+        if (authOverlay.classList.contains("open")) {
+          hideAuthOverlay();
+          return;
+        }
+        var saved = loadAuth();
+        if (saved && saved.unlocked) {
+          saved.unlocked = false;
+          saveAuth(saved);
+        }
+        showAuthOverlay(true);
+      });
+    }
+    syncLockButtonLabel();
+    var curAuth = loadAuth();
+    if (!curAuth || (!curAuth.auto && !curAuth.unlocked)) {
+      showAuthOverlay(false);
+    }
+
+
+
+    var dlBtn = document.getElementById("btn-backup-download");
+    if (dlBtn) {
+      dlBtn.addEventListener("click", function () {
+        try {
+          var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "forklift-backup-" + todayStr() + ".json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        } catch (e) { alert("파일 저장 중 오류가 발생했습니다."); }
+      });
+    }
+    var fileInp = document.getElementById("backup-file-input");
+    if (fileInp) {
+      fileInp.addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          document.getElementById("backup-textarea").value = String(ev.target.result || "");
+        };
+        reader.readAsText(f, "utf-8");
+        this.value = "";
+      });
+    }
+    function settlementKey() {
+      var ym = (document.getElementById("sheet-month") && document.getElementById("sheet-month").value) || todayStr().slice(0, 7);
+      var drv = (state.appMode === "biz" && selectedSheetDriver !== "ALL") ? selectedSheetDriver : "ALL";
+      return ym + "__" + drv;
+    }
+    function renderSettlementBtn() {
+      var btn = document.getElementById("btn-settlement-status");
+      if (!btn) return;
+      if (!state.settlementStatus) state.settlementStatus = {};
+      var st = state.settlementStatus[settlementKey()] || "unpaid";
+      btn.classList.remove("billed", "paid");
+      if (st === "billed") { btn.classList.add("billed"); btn.textContent = "청구완료"; }
+      else if (st === "paid") { btn.classList.add("paid"); btn.textContent = "입금완료"; }
+      else { btn.textContent = "미정산"; }
+    }
+    var settleBtn = document.getElementById("btn-settlement-status");
+    if (settleBtn) {
+      settleBtn.addEventListener("click", function () {
+        if (!state.settlementStatus) state.settlementStatus = {};
+        var k = settlementKey();
+        var cur = state.settlementStatus[k] || "unpaid";
+        var next = cur === "unpaid" ? "billed" : (cur === "billed" ? "paid" : "unpaid");
+        state.settlementStatus[k] = next;
+        saveState(true);
+        renderSettlementBtn();
+      });
+    }
+    renderSettlementBtn();
+    var sheetMonthEl = document.getElementById("sheet-month");
+    if (sheetMonthEl) sheetMonthEl.addEventListener("change", renderSettlementBtn);
 
     updateCalcUI();
     updateDeductionStatusUI();
