@@ -1032,6 +1032,7 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
       <button type="button" class="auth-btn" id="btn-auth-submit">저장하고 로그인</button>
       <button type="button" class="auth-close-btn" id="btn-auth-close">닫기</button>
     </div>
+    <button type="button" class="auth-close-btn" id="btn-auth-fork" style="display:none; width:100%; margin-top:6px; background:rgba(22,163,74,0.12); color:var(--green); border-color:rgba(22,163,74,0.35);">현재 기록을 새 아이디로 분리 저장</button>
     <div class="auth-err" id="auth-err"></div>
   </div>
 </div>
@@ -3626,6 +3627,7 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
     var authSubmitBtn = document.getElementById("btn-auth-submit");
     var authCloseBtn = document.getElementById("btn-auth-close");
     var authResetBtn = document.getElementById("btn-auth-reset");
+    var authForkBtn = document.getElementById("btn-auth-fork");
     var lockBtn = document.getElementById("btn-lock-app");
 
     function loadAuth() {
@@ -3656,6 +3658,7 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
           "<strong>왜 로그인 창이 있나요?</strong> 다른 사람이 내 작업 기록을 보거나 수정하지 못하도록 잠그고, 기록을 안전하게 저장·관리하기 위한 용도입니다.";
         authSubmitBtn.textContent = "저장하고 로그인";
         authResetBtn.style.display = "none";
+        if (authForkBtn) authForkBtn.style.display = "none";
         authIdInp.value = "";
         authPwInp.value = "";
         authAutoChk.checked = true;
@@ -3663,10 +3666,11 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
         authTitle.textContent = saved.unlocked ? "계정 관리" : "로그인";
         authBadge.textContent = saved.unlocked ? "로그인됨" : "잠김";
         authSub.innerHTML = saved.unlocked
-          ? ("현재 아이디: <strong>" + saved.id + "</strong> · 작업 기록은 이 기기에 자동 저장되며, 잠그려면 아래 버튼을 누르세요.")
+          ? ("현재 아이디: <strong>" + saved.id + "</strong> · 불러온 기록을 유지한 채 내 아이디로 따로 관리하려면 아래 <b>분리 저장</b>을 누르세요.")
           : "<strong>다른 기기/브라우저에서도 바로 이어받기:</strong> 사용하던 아이디·비밀번호를 입력하면 서버(시트)에서 해당 기록을 즉시 불러옵니다.";
         authSubmitBtn.textContent = saved.unlocked ? "잠금 전환" : "로그인";
         authResetBtn.style.display = "inline-block";
+        if (authForkBtn) authForkBtn.style.display = saved.unlocked ? "block" : "none";
         authIdInp.value = saved.id || "";
         authPwInp.value = "";
         authAutoChk.checked = !!saved.auto;
@@ -3719,6 +3723,31 @@ body.dark .pay-status-btn.paid { background: #14532d; color: #dcfce7; }
     });
     authIdInp.addEventListener("keydown", function (e) { if (e.key === "Enter") authPwInp.focus(); });
     authPwInp.addEventListener("keydown", function (e) { if (e.key === "Enter") doAuthSubmit(); });
+    if (authForkBtn) {
+      authForkBtn.addEventListener("click", function () {
+        var saved = loadAuth();
+        var oldId = saved ? saved.id : "";
+        var newId = (authIdInp.value || "").trim();
+        var newPw = (authPwInp.value || "").trim();
+        if (!newId || newId === oldId) {
+          newId = (prompt("현재 불러온 기록을 저장할 새 아이디를 입력하세요:") || "").trim();
+          if (!newId) return;
+        }
+        if (newId === oldId) {
+          authErr.textContent = "현재와 다른 새 아이디를 입력해주세요.";
+          return;
+        }
+        if (!newPw) {
+          newPw = (prompt("새 아이디(" + newId + ")의 비밀번호를 입력하세요:") || "").trim();
+          if (!newPw) return;
+        }
+        saveAuth({ id: newId, pw: newPw, auto: !!authAutoChk.checked, unlocked: true });
+        hideAuthOverlay();
+        syncLockButtonLabel();
+        if (typeof window.__gasPushNow === "function") window.__gasPushNow(true);
+        alert("현재 기록을 새 아이디(" + newId + ")로 분리 저장했습니다.");
+      });
+    }
     authResetBtn.addEventListener("click", function () {
       if (!confirm("저장된 아이디/비밀번호를 재설정하시겠습니까?\n(작업 기록은 그대로 유지됩니다)")) return;
       try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
