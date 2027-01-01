@@ -1698,13 +1698,31 @@ body.dark .nav-btn.active { background: var(--primary); }
 
   function renderSlots(res) {
     var wrap = document.getElementById("mini-panel-slots");
+    var company = (document.getElementById("company-name").value || "").trim();
+    var worker = (document.getElementById("worker-name").value || "").trim();
+    var sVal = (document.getElementById("start-time").value || "").trim();
+    var eVal = (document.getElementById("end-time").value || "").trim();
+    var rangeText = (sVal || eVal) ? ((sVal || "--:--") + "~" + (eVal || "--:--")) : "";
+
     if (!res.valid || !res.slots.length) {
       wrap.innerHTML = '<div style="text-align:center; padding:14px; color:var(--muted); font-size:13px;">시작과 종료 시간을 입력하면 타임씩 끊어서 보여줍니다.</div>';
       return;
     }
-    wrap.innerHTML = res.slots.map(function (s, idx) {
+
+    var metaParts = [];
+    if (company) metaParts.push("업체: " + company);
+    if (worker) metaParts.push("작업자: " + worker);
+    if (rangeText) metaParts.push("구간: " + rangeText);
+
+    var metaHtml = metaParts.length
+      ? '<div class="slot-item" style="font-weight:800;"><span>' + metaParts.join(" · ") + '</span><span>' + unitLabel(state.unit) + '</span></div>'
+      : "";
+
+    var listHtml = res.slots.map(function (s, idx) {
       return '<div class="slot-item"><span>' + (idx + 1) + '건 · ' + s.label + '</span><span>' + bandKor(s.band) + '</span></div>';
     }).join("");
+
+    wrap.innerHTML = metaHtml + listHtml;
   }
 
   function updateCalcUI() {
@@ -1730,7 +1748,8 @@ body.dark .nav-btn.active { background: var(--primary); }
 
   function applyUnitUI() {
     var uLbl = unitLabel(state.unit);
-    document.getElementById("note-unit").textContent = uLbl;
+    var noteUnitEl = document.getElementById("note-unit");
+    if (noteUnitEl) noteUnitEl.textContent = uLbl;
     document.getElementById("mtab-slots").textContent = uLbl + " 상세내역";
     document.getElementById("btn-unit-40").classList.toggle("active", state.unit === 40);
     document.getElementById("btn-unit-60").classList.toggle("active", state.unit === 60);
@@ -2725,7 +2744,8 @@ body.dark .nav-btn.active { background: var(--primary); }
 
     document.getElementById("start-time").addEventListener("input", updateCalcUI);
     document.getElementById("end-time").addEventListener("input", updateCalcUI);
-    document.getElementById("worker-name").addEventListener("input", function () { state.worker = this.value; saveState(); });
+    document.getElementById("company-name").addEventListener("input", updateCalcUI);
+    document.getElementById("worker-name").addEventListener("input", function () { state.worker = this.value; saveState(); updateCalcUI(); });
 
     document.getElementById("btn-save-record").addEventListener("click", function () {
       var res = calculateWork();
