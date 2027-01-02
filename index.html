@@ -146,7 +146,7 @@ button:active {
 }
 .header-actions {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 6px;
   width: 100%;
 }
@@ -1596,6 +1596,66 @@ body.dark .admin-notice-badge { color: #fcd34d; }
 }
 
 </style>
+
+<style id="v27-5-enhancements">
+/* v27.5: 추가 기능 UI (검색·CSV·정산통계) */
+.v275-search-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+.v275-search-input {
+  flex: 1;
+  height: 38px;
+  padding: 0 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-sub);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+}
+.v275-search-input:focus { border-color: var(--primary); }
+.v275-csv-btn {
+  height: 38px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 800;
+  background: #0f766e;
+  color: #ffffff;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.v275-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.v275-stat-card {
+  background: var(--card-sub);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 6px;
+  text-align: center;
+}
+.v275-stat-card .lbl {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.v275-stat-card .val {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--text);
+  margin-top: 2px;
+}
+</style>
+
 </head>
 <body>
 <div class="auth-overlay" id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title">
@@ -1637,7 +1697,7 @@ body.dark .admin-notice-badge { color: #fcd34d; }
   <div class="hdr-top-row">
     <div class="hdr-left" style="flex-wrap:wrap; row-gap:4px;">
       <h1 class="app-title" id="hdr-title">지게차 작업 계산기</h1>
-      <span class="hdr-ver-pill" id="hdr-ver-pill">v27.4</span>
+      <span class="hdr-ver-pill" id="hdr-ver-pill">v27.6</span>
       <span class="hdr-ver-pill" id="hdr-admin-pill" style="display:none; background:rgba(245,158,11,0.35); color:#fef3c7; border-color:rgba(252,211,77,0.75);">관리자 센터</span>
       <span class="hdr-ver-pill" id="hdr-sync-pill" style="background:rgba(148,163,184,0.28); color:#f1f5f9; border-color:rgba(148,163,184,0.45);">동기화 대기</span>
     </div>
@@ -1651,6 +1711,7 @@ body.dark .admin-notice-badge { color: #fcd34d; }
     <button type="button" class="hdr-btn" id="btn-open-backup">백업</button>
     <button type="button" class="hdr-btn" id="btn-lock-app">로그인</button>
     <button type="button" class="hdr-btn" id="btn-toggle-dark">다크</button>
+    <button type="button" class="hdr-btn" id="btn-add-shortcut" style="background:rgba(37,99,235,0.28); border-color:rgba(147,197,253,0.55); color:#dbeafe;">바로가기</button>
     <button type="button" class="hdr-btn" id="btn-hdr-notice" style="background:rgba(245,158,11,0.22); border-color:rgba(252,211,77,0.55); color:#fef3c7;">공지</button>
   </div>
 </header>
@@ -4491,7 +4552,7 @@ body.dark .admin-notice-badge { color: #fcd34d; }
       } else if (prevAcctPw) {
         keepPw = prevAcctPw;
       }
-      saveAuth({ id: idVal, pw: keepPw, auto: !!authAutoChk.checked, unlocked: true, isAdmin: isAdminLogin });
+      saveAuth({ id: idVal, pw: keepPw, auto: true, unlocked: true, manualLock: false, isAdmin: isAdminLogin });
       hideAuthOverlay();
       syncLockButtonLabel();
       syncAdminUI();
@@ -4980,6 +5041,7 @@ body.dark .admin-notice-badge { color: #fcd34d; }
         var saved = loadAuth();
         if (saved && saved.unlocked) {
           saved.unlocked = false;
+          saved.manualLock = true;
           saveAuth(saved);
         }
         showAuthOverlay(true);
@@ -4988,7 +5050,16 @@ body.dark .admin-notice-badge { color: #fcd34d; }
     syncLockButtonLabel();
     syncAdminUI();
     var curAuth = loadAuth();
-    if (!curAuth || (!curAuth.auto && !curAuth.unlocked)) {
+    if (curAuth && curAuth.id && curAuth.pw) {
+      if (!curAuth.manualLock) {
+        curAuth.auto = true;
+        curAuth.unlocked = true;
+        saveAuth(curAuth);
+        hideAuthOverlay();
+      } else {
+        showAuthOverlay(false);
+      }
+    } else {
       showAuthOverlay(false);
     }
 
@@ -6323,6 +6394,186 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
     }
     if (flSel) flSel.addEventListener("change", syncCalcForkliftToRates);
     if (b3Chk) b3Chk.addEventListener("change", syncCalcForkliftToRates);
+  });
+})();
+</script>
+
+
+<script id="v27-5-enhancements-js">
+(function () {
+  "use strict";
+  var STORE_KEY = "worktime_calc_state_v20";
+
+  function loadAllRecords() {
+    try {
+      var st = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+      var r = Array.isArray(st.records) ? st.records : [];
+      var a = Array.isArray(st.archive) ? st.archive : [];
+      return r.concat(a);
+    } catch (e) { return []; }
+  }
+
+  function unitLabel(u) {
+    if (u === "fullday") return "일대";
+    if (u === "halfday") return "반일대";
+    return (u || 40) + "분";
+  }
+
+  function exportCsv() {
+    var mSel = document.getElementById("rec-month-filter");
+    var dSel = document.getElementById("rec-driver-filter");
+    var qInp = document.getElementById("v275-rec-search");
+    var ym = mSel ? mSel.value : "ALL";
+    var drv = dSel ? dSel.value : "ALL";
+    var q = (qInp ? qInp.value : "").trim().toLowerCase();
+
+    var list = loadAllRecords().filter(function (r) {
+      if (ym && ym !== "ALL" && (r.date || "").slice(0, 7) !== ym) return false;
+      var w = (r.worker || "").trim();
+      if (drv && drv !== "ALL") {
+        if (drv === "__EMPTY__" && w !== "") return false;
+        if (drv !== "__EMPTY__" && w !== drv) return false;
+      }
+      if (q) {
+        var hay = [r.date || "", r.company || "", r.worker || "", unitLabel(r.unit)].join(" ").toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    }).sort(function (a, b) { return (a.date || "").localeCompare(b.date || ""); });
+
+    if (!list.length) {
+      alert("내보낼 기록이 없습니다.");
+      return;
+    }
+
+    var headers = ["날짜", "업체명", "작업자", "기준", "총타임", "주간", "조출", "OT", "연장", "철야", "일대", "반일대", "상세시간"];
+    var rows = list.map(function (r) {
+      var b = r.bands || {};
+      var slotTxt = (r.slots || []).map(function (s) { return s.label; }).join(" / ");
+      return [
+        r.date || "",
+        r.company || "",
+        r.worker || "",
+        unitLabel(r.unit),
+        r.totalTimes || 0,
+        b.day || 0,
+        b.early || 0,
+        b.ot || 0,
+        b.ext || 0,
+        b.night || 0,
+        b.fullday || 0,
+        b.halfday || 0,
+        slotTxt
+      ].map(function (v) {
+        return '"' + String(v).replace(/"/g, '""') + '"';
+      }).join(",");
+    });
+
+    var csv = "\uFEFF" + [headers.join(",")].concat(rows).join("\r\n");
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "지게차_작업기록_" + (ym && ym !== "ALL" ? ym : "전체") + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  function applySearchFilter() {
+    var qInp = document.getElementById("v275-rec-search");
+    var q = (qInp ? qInp.value : "").trim().toLowerCase();
+    var container = document.getElementById("records-list");
+    if (!container) return;
+    var items = container.querySelectorAll(".record-item");
+    items.forEach(function (item) {
+      if (!q) {
+        item.style.display = "";
+        return;
+      }
+      var text = (item.textContent || "").toLowerCase();
+      item.style.display = text.indexOf(q) !== -1 ? "" : "none";
+    });
+  }
+
+  function injectRecordsToolbar() {
+    var tabRec = document.getElementById("tab-records");
+    if (!tabRec || document.getElementById("v275-search-bar")) return;
+    var card = tabRec.querySelector(".card");
+    if (!card) return;
+    var recList = document.getElementById("records-list");
+    if (!recList) return;
+
+    var bar = document.createElement("div");
+    bar.id = "v275-search-bar";
+    bar.className = "v275-search-bar";
+    bar.innerHTML =
+      '<input type="search" id="v275-rec-search" class="v275-search-input" placeholder="업체명·작업자·날짜 빠른 검색...">' +
+      '<button type="button" class="v275-csv-btn" id="v275-btn-export-csv">CSV 저장</button>';
+
+    card.insertBefore(bar, recList);
+
+    document.getElementById("v275-rec-search").addEventListener("input", applySearchFilter);
+    document.getElementById("v275-btn-export-csv").addEventListener("click", exportCsv);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    injectRecordsToolbar();
+    // Keep search filter updated when tab changes
+    document.querySelectorAll('.nav-btn[data-tab="records"]').forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setTimeout(function () {
+          injectRecordsToolbar();
+          applySearchFilter();
+        }, 60);
+      });
+    });
+  });
+})();
+</script>
+
+
+<script id="v27-6-shortcut-js">
+(function () {
+  "use strict";
+  var deferredPrompt = null;
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var btn = document.getElementById("btn-add-shortcut");
+    if (!btn) return;
+
+    btn.addEventListener("click", function () {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.finally(function () {
+          deferredPrompt = null;
+        });
+        return;
+      }
+
+      var ua = (navigator.userAgent || "").toLowerCase();
+      var isIOS = /iphone|ipad|ipod/.test(ua);
+      if (isIOS) {
+        alert(
+          "[아이폰 홈 화면 바로가기 만들기]\n\n" +
+          "1. 하단 가운데 '공유(□↑)' 버튼을 누르세요.\n" +
+          "2. 목록에서 '홈 화면에 추가'를 선택하세요.\n" +
+          "3. 우측 상단 '추가'를 누르면 바탕화면에 아이콘이 생성됩니다."
+        );
+      } else {
+        alert(
+          "[안드로이드(크롬) 바탕화면 바로가기 만들기]\n\n" +
+          "1. 브라우저 우측 상단 '점 3개(⋮)' 메뉴를 누르세요.\n" +
+          "2. '홈 화면에 추가' 또는 '설치 및 바로가기 만들기'를 누르세요.\n" +
+          "3. '바로가기 만들기'를 선택하면 바탕화면에 아이콘이 생성됩니다."
+        );
+      }
+    });
   });
 })();
 </script>
