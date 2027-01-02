@@ -1656,6 +1656,154 @@ body.dark .admin-notice-badge { color: #fcd34d; }
 }
 </style>
 
+
+<style id="v27-7-floating-css">
+/* v27.8: 하단 이동형 작은 창(플로팅/팝업) 안내 카드 - 어르신 맞춤 */
+.v278-bottom-tools-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  margin: 14px 0 6px;
+}
+.v278-bottom-tools-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0 0 4px;
+  text-align: center;
+}
+.v278-bottom-tools-desc {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 10px;
+  text-align: center;
+  line-height: 1.4;
+}
+.v277-sw-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 0;
+}
+.v277-tool-btn {
+  min-height: 46px;
+  font-size: 12.5px;
+  font-weight: 800;
+  border-radius: 11px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 8px;
+  white-space: normal;
+  line-height: 1.25;
+  text-align: center;
+}
+.v277-tool-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.88;
+}
+.v277-btn-pip {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  border: 1px solid rgba(147, 197, 253, 0.35);
+}
+.v277-btn-galaxy {
+  background: var(--card-sub);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+}
+.v277-mini-float {
+  display: none;
+  position: fixed;
+  right: 12px;
+  bottom: calc(74px + var(--safe-bottom));
+  width: 224px;
+  z-index: 180;
+  background: #0f172a;
+  color: #ffffff;
+  border: 1.5px solid rgba(96, 165, 250, 0.65);
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.45);
+  touch-action: none;
+  user-select: none;
+}
+.v277-mini-float.open { display: block; }
+.v277-mf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+  cursor: move;
+}
+.v277-mf-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: #93c5fd;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v277-mf-close {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.v277-mf-time {
+  font-size: 28px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  letter-spacing: 0.5px;
+  line-height: 1.15;
+  margin: 2px 0 8px;
+}
+.v277-mf-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.v277-mf-btns button {
+  height: 32px;
+  font-size: 11.5px;
+  font-weight: 800;
+  border-radius: 8px;
+  color: #ffffff;
+}
+.v277-guide-step {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  background: var(--card-sub);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 10px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.v277-step-num {
+  flex: 0 0 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+</style>
+
 </head>
 <body>
 <div class="auth-overlay" id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title">
@@ -1697,7 +1845,7 @@ body.dark .admin-notice-badge { color: #fcd34d; }
   <div class="hdr-top-row">
     <div class="hdr-left" style="flex-wrap:wrap; row-gap:4px;">
       <h1 class="app-title" id="hdr-title">지게차 작업 계산기</h1>
-      <span class="hdr-ver-pill" id="hdr-ver-pill">v27.6</span>
+      <span class="hdr-ver-pill" id="hdr-ver-pill">v27.8</span>
       <span class="hdr-ver-pill" id="hdr-admin-pill" style="display:none; background:rgba(245,158,11,0.35); color:#fef3c7; border-color:rgba(252,211,77,0.75);">관리자 센터</span>
       <span class="hdr-ver-pill" id="hdr-sync-pill" style="background:rgba(148,163,184,0.28); color:#f1f5f9; border-color:rgba(148,163,184,0.45);">동기화 대기</span>
     </div>
@@ -6573,6 +6721,278 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
           "3. '바로가기 만들기'를 선택하면 바탕화면에 아이콘이 생성됩니다."
         );
       }
+    });
+  });
+})();
+</script>
+
+
+<!-- v27.7: 인앱 드래그 플로팅 미니 스톱워치 -->
+<div class="v277-mini-float" id="v277-mini-float" role="region" aria-label="플로팅 스톱워치">
+  <div class="v277-mf-head" id="v277-mf-handle">
+    <span class="v277-mf-title" id="v277-mf-title">스톱워치 #1</span>
+    <button type="button" class="v277-mf-close" id="v277-mf-close">✕</button>
+  </div>
+  <div class="v277-mf-time" id="v277-mf-time">00:00:00</div>
+  <div class="v277-mf-btns">
+    <button type="button" id="v277-mf-toggle" style="background:#2563eb;">시작</button>
+    <button type="button" id="v277-mf-apply" style="background:#16a34a;">종료 반영</button>
+  </div>
+</div>
+
+<!-- v27.8: 어르신 맞춤 - 카톡/문자 위에 시계 띄우는 법 안내 -->
+<div class="modal-backdrop" id="v277-galaxy-modal" role="dialog" aria-modal="true" aria-labelledby="v277-gx-title">
+  <div class="modal-box">
+    <h3 id="v277-gx-title" style="margin:0 0 6px; font-size:16.5px;">📱 카톡·문자 보면서 시계 띄우는 법</h3>
+    <p style="margin:0 0 10px; font-size:13px; color:var(--muted); line-height:1.5;">
+      복잡하지 않습니다. 아래 순서대로 <strong>3번만</strong> 눌러주시면 됩니다.
+    </p>
+    <div class="v277-guide-step" style="font-size:13.5px;"><span class="v277-step-num">1</span><div>휴대폰 맨 아래 왼쪽에 있는 <strong>줄 3개 버튼( ||| )</strong>을 누르세요.</div></div>
+    <div class="v277-guide-step" style="font-size:13.5px;"><span class="v277-step-num">2</span><div>이 계산기 화면 <strong>맨 위 가운데 동그란 그림</strong>을 살짝 누르세요.</div></div>
+    <div class="v277-guide-step" style="font-size:13.5px;"><span class="v277-step-num">3</span><div>메뉴에서 <strong>[팝업 화면으로 열기]</strong>를 누르면 작은 창으로 바뀝니다.</div></div>
+    <div style="font-size:12px; color:var(--muted); margin:6px 0 12px; line-height:1.45;">
+      ※ 위 방법이 어려우시면 아래 파란 버튼(<b>지금 작은 시계 열기</b>)을 누르셔도 됩니다.
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <button type="button" class="btn-sm btn-primary" id="v277-gx-open-mini" style="height:44px; font-size:13px;">지금 작은 시계 열기</button>
+      <button type="button" class="btn-sm btn-danger" id="v277-gx-close" style="height:44px; font-size:13px;">닫기</button>
+    </div>
+  </div>
+</div>
+
+
+<script id="v27-7-floating-js">
+(function () {
+  "use strict";
+  var MULTI_SW_KEY = "worktime_calc_multi_sw_v1";
+  var pipWin = null;
+  var pipTimer = null;
+  var mfTimer = null;
+
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function fmtMs(ms) {
+    var totalSec = Math.max(0, Math.floor((ms || 0) / 1000));
+    return pad2(Math.floor(totalSec / 3600)) + ":" +
+           pad2(Math.floor((totalSec % 3600) / 60)) + ":" +
+           pad2(totalSec % 60);
+  }
+  function loadSwList() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(MULTI_SW_KEY) || "[]");
+      if (Array.isArray(arr) && arr.length) return arr;
+    } catch (e) {}
+    return [];
+  }
+  function getActiveSw(arr) {
+    if (!arr.length) return null;
+    var running = arr.find(function (x) { return x && x.running; });
+    return running || arr[0];
+  }
+  function getElapsed(item) {
+    if (!item) return 0;
+    if (item.running && item.startedAt) return (item.elapsed || 0) + (Date.now() - item.startedAt);
+    return item.elapsed || 0;
+  }
+  function triggerMainSwAction(itemId, action) {
+    var btn = document.querySelector('#sw-list [data-sw-id="' + itemId + '"][data-sw-act="' + action + '"]');
+    if (btn) btn.click();
+  }
+
+  function updateMiniFloatUI() {
+    var mf = document.getElementById("v277-mini-float");
+    if (!mf || !mf.classList.contains("open")) return;
+    var arr = loadSwList();
+    var item = getActiveSw(arr);
+    var tEl = document.getElementById("v277-mf-title");
+    var dEl = document.getElementById("v277-mf-time");
+    var togBtn = document.getElementById("v277-mf-toggle");
+    if (item) {
+      var idx = arr.indexOf(item) + 1;
+      var label = "스톱워치 #" + (idx || 1);
+      if (item.company) label += " · " + item.company;
+      if (tEl) tEl.textContent = label;
+      if (dEl) dEl.textContent = fmtMs(getElapsed(item));
+      if (togBtn) togBtn.textContent = item.running ? "일시정지" : "시작";
+    } else {
+      var fallbackDisp = document.getElementById("sw-display");
+      if (dEl && fallbackDisp) dEl.textContent = fallbackDisp.textContent;
+    }
+  }
+
+  function openInAppMiniFloat() {
+    var mf = document.getElementById("v277-mini-float");
+    if (!mf) return;
+    mf.classList.add("open");
+    updateMiniFloatUI();
+    if (!mfTimer) mfTimer = setInterval(updateMiniFloatUI, 250);
+  }
+
+  function openDocumentPiP() {
+    if (!("documentPictureInPicture" in window)) {
+      openInAppMiniFloat();
+      alert(
+        "화면에 작은 시계를 띄웠습니다.\n\n" +
+        "카톡이나 문자를 보면서 쓰시려면 바로 옆 [카톡 위 띄우는 법] 버튼을 눌러보세요."
+      );
+      return;
+    }
+    if (pipWin && !pipWin.closed) {
+      pipWin.focus();
+      return;
+    }
+    window.documentPictureInPicture.requestWindow({ width: 290, height: 185 }).then(function (win) {
+      pipWin = win;
+      var doc = win.document;
+      doc.body.style.cssText =
+        "margin:0;padding:12px;background:#0f172a;color:#fff;" +
+        "font-family:-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;" +
+        "display:flex;flex-direction:column;justify-content:space-between;height:100vh;box-sizing:border-box;";
+      doc.body.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+          '<span id="pip-title" style="font-size:12px;font-weight:800;color:#93c5fd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">스톱워치 #1</span>' +
+          '<span id="pip-badge" style="font-size:10.5px;font-weight:800;color:#4ade80;">대기</span>' +
+        '</div>' +
+        '<div id="pip-time" style="font-size:38px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:1px;line-height:1.1;margin:4px 0;">00:00:00</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">' +
+          '<button id="pip-toggle" style="height:36px;border:none;border-radius:9px;background:#2563eb;color:#fff;font-size:12px;font-weight:800;cursor:pointer;">시작</button>' +
+          '<button id="pip-apply" style="height:36px;border:none;border-radius:9px;background:#16a34a;color:#fff;font-size:12px;font-weight:800;cursor:pointer;">종료반영</button>' +
+          '<button id="pip-reset" style="height:36px;border:none;border-radius:9px;background:#475569;color:#fff;font-size:12px;font-weight:800;cursor:pointer;">초기화</button>' +
+        '</div>';
+
+      function syncPiP() {
+        if (!pipWin || pipWin.closed) {
+          if (pipTimer) { clearInterval(pipTimer); pipTimer = null; }
+          return;
+        }
+        var arr = loadSwList();
+        var item = getActiveSw(arr);
+        if (!item) return;
+        var idx = arr.indexOf(item) + 1;
+        var tEl = doc.getElementById("pip-title");
+        var bEl = doc.getElementById("pip-badge");
+        var dEl = doc.getElementById("pip-time");
+        var tog = doc.getElementById("pip-toggle");
+        if (tEl) tEl.textContent = "스톱워치 #" + idx + (item.company ? " · " + item.company : "");
+        if (bEl) bEl.textContent = item.running ? "측정 중" : (item.status || "대기");
+        if (dEl) dEl.textContent = fmtMs(getElapsed(item));
+        if (tog) tog.textContent = item.running ? "일시정지" : "시작";
+      }
+
+      doc.getElementById("pip-toggle").addEventListener("click", function () {
+        var item = getActiveSw(loadSwList());
+        if (item) triggerMainSwAction(item.id, "toggle");
+        syncPiP();
+      });
+      doc.getElementById("pip-apply").addEventListener("click", function () {
+        var item = getActiveSw(loadSwList());
+        if (item) triggerMainSwAction(item.id, "apply");
+        syncPiP();
+      });
+      doc.getElementById("pip-reset").addEventListener("click", function () {
+        var item = getActiveSw(loadSwList());
+        if (item) triggerMainSwAction(item.id, "reset");
+        syncPiP();
+      });
+
+      syncPiP();
+      pipTimer = setInterval(syncPiP, 250);
+      win.addEventListener("pagehide", function () {
+        if (pipTimer) { clearInterval(pipTimer); pipTimer = null; }
+        pipWin = null;
+      });
+    }).catch(function () {
+      openInAppMiniFloat();
+    });
+  }
+
+  function makeDraggable(el, handle) {
+    if (!el || !handle) return;
+    var sx = 0, sy = 0, ox = 0, oy = 0, dragging = false;
+    handle.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("button")) return;
+      dragging = true;
+      var rect = el.getBoundingClientRect();
+      el.style.right = "auto";
+      el.style.bottom = "auto";
+      el.style.left = rect.left + "px";
+      el.style.top = rect.top + "px";
+      sx = e.clientX; sy = e.clientY;
+      ox = rect.left; oy = rect.top;
+      if (handle.setPointerCapture) handle.setPointerCapture(e.pointerId);
+    });
+    handle.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var nx = Math.max(4, Math.min(window.innerWidth - el.offsetWidth - 4, ox + (e.clientX - sx)));
+      var ny = Math.max(4, Math.min(window.innerHeight - el.offsetHeight - 4, oy + (e.clientY - sy)));
+      el.style.left = nx + "px";
+      el.style.top = ny + "px";
+    });
+    function endDrag() { dragging = false; }
+    handle.addEventListener("pointerup", endDrag);
+    handle.addEventListener("pointercancel", endDrag);
+  }
+
+  function injectToolbar() {
+    var footer = document.querySelector(".footer-credit");
+    if (!footer || document.getElementById("v278-bottom-tools-card")) return;
+    var card = document.createElement("div");
+    card.id = "v278-bottom-tools-card";
+    card.className = "v278-bottom-tools-card no-print";
+    card.innerHTML =
+      '<div class="v278-bottom-tools-title">⏰ 다른 화면 보면서 스톱워치 쓰기</div>' +
+      '<div class="v278-bottom-tools-desc">필요하신 분만 누르세요. 카톡이나 문자를 보면서 시간을 잴 수 있습니다.</div>' +
+      '<div class="v277-sw-toolbar" id="v277-sw-toolbar">' +
+        '<button type="button" class="v277-tool-btn v277-btn-pip" id="v277-btn-pip">' +
+          '<span>📺 작은 창으로 띄우기</span>' +
+          '<span class="v277-tool-sub">화면에 미니 시계 고정</span>' +
+        '</button>' +
+        '<button type="button" class="v277-tool-btn v277-btn-galaxy" id="v277-btn-galaxy">' +
+          '<span>📱 카톡 위 띄우는 법</span>' +
+          '<span class="v277-tool-sub">쉬운 그림 설명 보기</span>' +
+        '</button>' +
+      '</div>';
+    footer.parentNode.insertBefore(card, footer);
+
+    document.getElementById("v277-btn-pip").addEventListener("click", openDocumentPiP);
+    document.getElementById("v277-btn-galaxy").addEventListener("click", function () {
+      var m = document.getElementById("v277-galaxy-modal");
+      if (m) m.classList.add("open");
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    injectToolbar();
+
+    var gxModal = document.getElementById("v277-galaxy-modal");
+    var gxClose = document.getElementById("v277-gx-close");
+    var gxOpenMini = document.getElementById("v277-gx-open-mini");
+    if (gxClose && gxModal) gxClose.addEventListener("click", function () { gxModal.classList.remove("open"); });
+    if (gxModal) gxModal.addEventListener("click", function (e) { if (e.target === gxModal) gxModal.classList.remove("open"); });
+    if (gxOpenMini && gxModal) gxOpenMini.addEventListener("click", function () {
+      gxModal.classList.remove("open");
+      openInAppMiniFloat();
+    });
+
+    var mf = document.getElementById("v277-mini-float");
+    var mfHandle = document.getElementById("v277-mf-handle");
+    makeDraggable(mf, mfHandle);
+
+    var mfClose = document.getElementById("v277-mf-close");
+    if (mfClose) mfClose.addEventListener("click", function () {
+      mf.classList.remove("open");
+      if (mfTimer) { clearInterval(mfTimer); mfTimer = null; }
+    });
+    var mfToggle = document.getElementById("v277-mf-toggle");
+    if (mfToggle) mfToggle.addEventListener("click", function () {
+      var item = getActiveSw(loadSwList());
+      if (item) triggerMainSwAction(item.id, "toggle");
+      updateMiniFloatUI();
+    });
+    var mfApply = document.getElementById("v277-mf-apply");
+    if (mfApply) mfApply.addEventListener("click", function () {
+      var item = getActiveSw(loadSwList());
+      if (item) triggerMainSwAction(item.id, "apply");
+      updateMiniFloatUI();
     });
   });
 })();
